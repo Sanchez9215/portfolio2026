@@ -31,7 +31,7 @@ export function AllRequestsScreen() {
     [dataset],
   );
   const dataEnd = useMemo(() => startOfDay(REQUESTS_AS_OF), []);
-  const [range, setRange] = useState<DateRange>({ from: dataStart, to: dataEnd });
+  const [range, setRange] = useState<DateRange>({ from: dataEnd, to: dataEnd });
   const [selectedId, setSelectedId] = useState<string | undefined>(dataset.scriptedRequestId);
   // The open item's drill-down; it replaces the request detail until you go back up or pick another request.
   const [selectedItemId, setSelectedItemId] = useState<string | undefined>(undefined);
@@ -65,17 +65,18 @@ export function AllRequestsScreen() {
       fillViewport
     >
       <div
+        className={styles.toolbar}
         style={{
           display: "flex",
           alignItems: "flex-end",
-          justifyContent: "space-between",
+          justifyContent: "flex-start",
+          gap: "var(--xops-spacing-16)",
         }}
       >
-        <Button variant="secondary" icon={<Icon name="Filter" />}>
+        <DateRangePicker value={range} onChange={setRange} min={dataStart} max={dataEnd} today={dataEnd} />
+        <Button variant="secondary" size="large" icon={<Icon name="Filter" />}>
           Filters
-          <Icon name="keyboard_arrow_down" />
         </Button>
-        <DateRangePicker value={range} onChange={setRange} min={dataStart} max={dataEnd} />
       </div>
       <Grid className={styles.grid}>
         <GridItem colSpan={3}>
@@ -97,7 +98,7 @@ export function AllRequestsScreen() {
         <GridItem colSpan={9} className={styles.detail}>
           {selected && selectedItem && (
             <SectionStack>
-              <Section>
+              <Section className={styles.aboveEventLog}>
                 <RequestDetailHeader
                   {...requestHeader(dataset, selected)}
                   runbookName={selectedItem.runbookName}
@@ -123,7 +124,7 @@ export function AllRequestsScreen() {
                 <RequestDetailHeader {...requestHeader(dataset, selected)} />
               </Section>
               {graph && (
-                <Section>
+                <Section className={styles.aboveEventLog}>
                   <OrchestrationGraph lanes={graph.lanes} events={graph.events} entrance={!entrancePlayed} onEntranceComplete={() => setEntrancePlayed(true)} />
                 </Section>
               )}

@@ -36,7 +36,7 @@
 }
 
 .exception {
-  fill: var(--xops-status-danger-solid);
+  fill: var(--xops-status-danger-icon);
 }
 
 .size12 {

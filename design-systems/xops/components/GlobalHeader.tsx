@@ -5,9 +5,11 @@ import styles from "./GlobalHeader.module.css";
 export type GlobalHeaderProps = {
   userName: string;
   notificationCount?: number;
+  /** Avatar photo; defaults to the work portrait. */
+  avatarSrc?: string;
 };
 
-export default function GlobalHeader({ userName, notificationCount }: GlobalHeaderProps) {
+export default function GlobalHeader({ userName, notificationCount, avatarSrc = "/xops/images/work_portrait.jpg" }: GlobalHeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -32,6 +34,7 @@ export default function GlobalHeader({ userName, notificationCount }: GlobalHead
 
         <div className={styles.profile}>
           <span className={styles.avatar} aria-hidden="true">
+            <img className={styles.avatarImage} src={avatarSrc} alt="" />
             <span className={styles.onlineDot} />
           </span>
           <span className={styles.userName}>{userName}</span>

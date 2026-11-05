@@ -2,14 +2,25 @@
   display: flex;
   flex-direction: column;
   width: 210px;
-  background-color: var(--xops-white);
-  border-right: var(--xops-border-width-1) solid var(--xops-border-divider);
+  padding-inline: var(--xops-spacing-8);
 }
 
 .logo {
   display: flex;
   align-items: center;
   padding: var(--xops-spacing-16);
+}
+
+.logoDark {
+  display: none;
+}
+
+:global([data-theme='dark']) .logoLight {
+  display: none;
+}
+
+:global([data-theme='dark']) .logoDark {
+  display: block;
 }
 
 .menu {
@@ -26,8 +37,10 @@
   padding: var(--xops-spacing-16);
   background: none;
   border: none;
+  border-radius: var(--xops-radius-6);
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
   font-family: var(--xops-font-family);
 }
 
@@ -45,21 +58,24 @@
     var(--xops-state-focus-ring);
 }
 
-.itemActive .label {
-  color: var(--xops-brand-primary);
-}
-
 .itemLeft {
   display: flex;
   align-items: center;
   gap: var(--xops-spacing-8);
+  /* The icon is a currentColor mask, so it follows this color. */
+  color: var(--xops-text-secondary);
+}
+
+.itemActive .itemLeft,
+.itemActive .label {
+  color: var(--xops-text-selected);
 }
 
 .label {
   font-weight: var(--xops-font-weight-medium);
   font-size: var(--xops-typography-body-14-font-size);
   line-height: var(--xops-typography-body-14-line-height);
-  color: var(--xops-text-primary);
+  color: var(--xops-text-secondary);
   white-space: nowrap;
 }
 
@@ -87,11 +103,12 @@
   font-weight: var(--xops-font-weight-regular);
   font-size: var(--xops-typography-body-14-font-size);
   line-height: var(--xops-typography-body-14-line-height);
-  color: var(--xops-text-primary);
+  color: var(--xops-text-secondary);
   text-decoration: none;
   /* button-variant reset (onNavigate embed mode renders this as a <button>) */
   background: none;
   border: none;
+  border-radius: var(--xops-radius-6);
   cursor: pointer;
   text-align: left;
 }
@@ -101,6 +118,6 @@
 }
 
 .submenuItemActive {
-  background-color: var(--xops-nav-background-active);
-  color: var(--xops-brand-primary);
+  background-color: var(--xops-surface-selected-strong);
+  color: var(--xops-text-selected);
 }

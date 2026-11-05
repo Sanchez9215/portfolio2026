@@ -10,13 +10,13 @@
   gap: var(--xops-spacing-8);
   height: var(--xops-control-height-medium);
   padding-inline: var(--xops-spacing-12) var(--xops-spacing-8);
-  background-color: var(--xops-white);
-  border: var(--xops-border-width-1) solid var(--xops-border-divider);
+  background-color: var(--xops-surface-control);
+  border: var(--xops-border-width-1) solid var(--xops-border-control);
   border-radius: var(--xops-radius-6);
   font-family: var(--xops-font-family);
   font-size: var(--xops-typography-body-14-font-size);
   line-height: var(--xops-typography-body-14-line-height);
-  color: var(--xops-text-primary);
+  color: var(--xops-text-control);
   cursor: pointer;
 }
 

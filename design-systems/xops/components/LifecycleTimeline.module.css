@@ -39,7 +39,7 @@
   gap: var(--xops-spacing-4);
   width: 280px;
   padding: var(--xops-spacing-6) var(--xops-spacing-12);
-  border: var(--xops-border-width-1) solid var(--xops-border-divider);
+  border: var(--xops-border-width-1) solid var(--xops-border-control);
   border-radius: var(--xops-radius-6);
 }
 

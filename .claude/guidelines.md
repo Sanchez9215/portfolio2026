@@ -10,8 +10,26 @@ These are strict prohibitions derived from real mistakes, written at the level o
 
 ## Session Start
 
-**Never respond to the first task without reading the active project's full doc set and design-system source of truth.**
-That means: the project's own build-state doc (e.g. `progress.md`), this file, its component registry, and its token/style source of truth — plus any skill files that define build gates or checklists for the kind of work being done. Skipping any of these causes process violations mid-session.
+**When the user pastes a resume phrase — or starts any build task — the FIRST thing in your reply is the Session Start checklist below. Do no building, no analysis and no questions until every box is checked.** This is critical: skipping or skimming any item causes process violations mid-session.
+
+**How to run it**
+1. Print the checklist first, as a markdown task list with every item unchecked (`- [ ]`).
+2. Read every item **completely**. No skimming and no partial reads: do not use offset/limit to skip content, and if a file is long or truncated keep reading in chunks until the last line. A file is "read" only once you have seen its end.
+3. Re-print the list with each box checked (`- [x]`) and **one line per item** on what it told you that affects this session — not a dump.
+4. Then state three things: where the last session left off, the next task, and any open questions from Resume Context — and **wait for the user to confirm** before doing any work.
+5. Never mark an item checked unless you read it in this session. If a file is missing, say so on that line.
+
+**The checklist** (for an XOPS session; for a portfolio page, swap in that project's files from CLAUDE.md "Project Doc Sets" and the portfolio design system)
+- [ ] `CLAUDE.md`
+- [ ] `.claude/guidelines.md` (this file)
+- [ ] `.claude/projects/<project>/progress.md` — every section, especially **Resume Context**
+- [ ] `.claude/projects/<project>/PLAN.md`
+- [ ] `.claude/projects/<project>/DECISIONS.md`
+- [ ] the component registry (`design-systems/xops/components/built-components.md`, or `components/built-components.md` for the portfolio)
+- [ ] the token source of truth (`design-systems/xops/tokens.css` and `tokens.json`; portfolio: `styles/globals.css` and `design-system/tokens.json`)
+- [ ] the component-building skill file (`.claude/skills/component-builder/SKILL.md`) and any skill the task names — read as reference, not invoked
+- [ ] **every source file Resume Context names** (components, data, stories, screens) and the files the next task will touch — whole files
+- [ ] the auto-memory index (`MEMORY.md`) and any memory it points to that applies to the task
 
 ---
 

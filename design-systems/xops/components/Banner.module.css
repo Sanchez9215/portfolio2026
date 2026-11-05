@@ -7,7 +7,7 @@
 
 .danger {
   background-color: var(--xops-status-danger-tint);
-  --banner-icon-color: var(--xops-status-danger-solid);
+  --banner-icon-color: var(--xops-status-danger-icon);
 }
 
 /* Reuses caution's color — no separate "risk" tokens exist; caution already

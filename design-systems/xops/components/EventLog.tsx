@@ -53,7 +53,7 @@ export function EventLog({ events, laneOptions, lockedLane }: EventLogProps) {
       <header className={[styles.header, lockedLane && styles.headerInline].filter(Boolean).join(" ")}>
         <h3 className={styles.heading}>Events</h3>
         <div className={[styles.controls, lockedLane && styles.controlsEnd].filter(Boolean).join(" ")}>
-          {!lockedLane && <Dropdown value={lane} options={options} onChange={setLane} ariaLabel="Filter events by item" openDirection="down" />}
+          {!lockedLane && <Dropdown size="large" value={lane} options={options} onChange={setLane} ariaLabel="Filter events by item" openDirection="down" />}
           <Button
             variant="text-secondary"
             size="medium"

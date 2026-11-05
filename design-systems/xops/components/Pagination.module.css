@@ -50,7 +50,7 @@
   padding-inline: var(--xops-spacing-4);
   text-align: center;
   background-color: var(--xops-white);
-  border: var(--xops-border-width-1) solid var(--xops-border-divider);
+  border: var(--xops-border-width-1) solid var(--xops-border-control);
   border-radius: var(--xops-radius-6);
   font-family: var(--xops-font-family);
   font-size: var(--xops-typography-body-12-font-size);

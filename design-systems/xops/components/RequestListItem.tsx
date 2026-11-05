@@ -54,7 +54,7 @@ export function RequestListItem({
 
   return (
     <div className={[styles.container, selected && styles.selected].filter(Boolean).join(" ")}>
-      <button type="button" className={styles.summary} onClick={onSelect} aria-pressed={selected}>
+      <button type="button" className={styles.summary} onClick={selected && expanded && !selectedItemId ? onToggleExpanded : onSelect} aria-pressed={selected}>
         <span className={styles.header}>
           <span className={styles.id}>{id}</span>
           <span className={styles.time}>{lastUpdated}</span>

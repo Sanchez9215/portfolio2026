@@ -8,5 +8,5 @@
 /* The divider sits on the bottom edge of every section but the last, as the profile's cards always did:
    16px of padding above it, then the gap and the next section's padding (32px) below it. */
 .stack > :not(:last-child) {
-  border-bottom: var(--xops-border-width-1) solid var(--xops-border-divider);
+  border-bottom: var(--xops-border-width-1) solid var(--xops-border-subtle);
 }

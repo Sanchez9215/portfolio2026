@@ -3,6 +3,7 @@
 ## Agent Behaviour
 
 - **Do not auto-invoke skills** unless the user explicitly asks for one by name (e.g. `/run`, `/component-builder`). Execute tasks directly with available tools. Exception: "build/add a new section" (or equivalent phrasing describing adding a section to a case study page) auto-invokes `section-builder` — no need to ask or wait for the literal `/section-builder` command.
+- **On a resume / continuation phrase, run the Session Start checklist before anything else.** Print the checklist in `.claude/guidelines.md` (Session Start), read **every** listed file completely — no skimming, no partial reads — tick each off with one line, and confirm the next task with the user before working. This is critical.
 - **Never build or make code changes until explicitly asked to.** Always ask clarifying questions first to verify alignment on intent and expected outcome before writing any code.
 - **Every concrete token value requires explicit confirmation before being written — not just new token categories.** Proposing *that* a dimension needs a token (e.g. a new spacing step, a state-color layer) is a structural conversation. Choosing *which* value fills it (a specific ramp step, a px number, an opacity, a duration) is an equally real decision and must be proposed with brief reasoning and confirmed before it's written — never assumed as an "obvious default," even something as small as "one step darker on the ramp" or a raw number copied straight from a Figma layer. This applies in any design-system project (portfolio's own, XOPS, or future ones).
 
@@ -80,6 +81,7 @@ A separate non-portfolio design-system effort (e.g. `xops`) gets its own distinc
 - `section-builder` — adds a section to a case study page using the grid system and existing components
 - `new-portfolio-page` — scaffolds a doc set for a new page in the main portfolio site (case study, About, Resume, Home addition); shares the existing design system
 - `new-nonportfolio` — scaffolds a doc set (+ forked component-builder) for a project needing its own separate design system, isolated from the portfolio's
+- `resume-tailor` — tailors the resume to a pasted job description for ATS and role fit; reports gaps, asks short questions, then gives rewritten text in chat (no files)
 - `design-system-analysis` — studies an external design system (docs site or source repo) to find structural gaps and organizational patterns for a target project's own design system, via a live in-conversation dialogue; never copies naming/values, doesn't persist findings to a log. Agnostic across projects.
 
 ## Conventions

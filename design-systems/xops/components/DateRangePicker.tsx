@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./DateRangePicker.module.css";
 import Icon from "./Icon";
+import Button from "./Button";
 
 export type DateRange = { from: Date; to: Date };
 
@@ -11,8 +12,8 @@ export type DateRangePickerProps = {
   min: Date;
   /** Last selectable day (inclusive). */
   max: Date;
-  fromLabel?: string;
-  toLabel?: string;
+  /** The day treated as "Today" for the label and the reset action (defaults to the real current day). */
+  today?: Date;
 };
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
@@ -21,6 +22,8 @@ const dayKey = (d: Date) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.get
 const isSameDay = (a: Date, b: Date) => dayKey(a) === dayKey(b);
 const pad = (n: number) => String(n).padStart(2, "0");
 const formatDate = (d: Date) => `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}`;
+const formatLabelDate = (d: Date) =>
+  d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const monthIndex = (d: Date) => d.getFullYear() * 12 + d.getMonth();
 
 export function DateRangePicker({
@@ -28,8 +31,7 @@ export function DateRangePicker({
   onChange,
   min,
   max,
-  fromLabel = "Date From",
-  toLabel = "Date To",
+  today: todayProp,
 }: DateRangePickerProps) {
   const [open, setOpen] = useState(false);
   const [pendingStart, setPendingStart] = useState<Date | null>(null);
@@ -37,7 +39,9 @@ export function DateRangePicker({
     () => new Date(value.from.getFullYear(), value.from.getMonth(), 1),
   );
   const rootRef = useRef<HTMLDivElement>(null);
-  const today = new Date();
+  const today = todayProp ?? new Date();
+  const isToday = isSameDay(value.from, today) && isSameDay(value.to, today);
+  const triggerLabel = isToday ? "Today" : `${formatLabelDate(value.from)} – ${formatLabelDate(value.to)}`;
 
   useEffect(() => {
     if (!open) return;
@@ -94,33 +98,16 @@ export function DateRangePicker({
 
   return (
     <div ref={rootRef} className={styles.root}>
-      <div className={styles.field}>
-        <span className={styles.label}>{fromLabel}</span>
-        <button
-          type="button"
-          className={styles.trigger}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          aria-label={`${fromLabel}: ${formatDate(value.from)}`}
-          onClick={openCalendar}
-        >
-          {formatDate(value.from)}
-        </button>
-      </div>
-      <span className={styles.separator}>to</span>
-      <div className={styles.field}>
-        <span className={styles.label}>{toLabel}</span>
-        <button
-          type="button"
-          className={styles.trigger}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          aria-label={`${toLabel}: ${formatDate(value.to)}`}
-          onClick={openCalendar}
-        >
-          {formatDate(value.to)}
-        </button>
-      </div>
+      <Button
+        variant="secondary"
+        size="large"
+        icon={<Icon name="calendar_month" />}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={openCalendar}
+      >
+        {triggerLabel}
+      </Button>
 
       {open && (
         <div className={styles.panel} role="dialog" aria-label="Choose date range">
@@ -204,6 +191,19 @@ export function DateRangePicker({
                 </button>
               );
             })}
+          </div>
+          <div className={styles.footer}>
+            <Button
+              variant="text"
+              size="small"
+              onClick={() => {
+                onChange({ from: today, to: today });
+                setPendingStart(null);
+                setOpen(false);
+              }}
+            >
+              Reset to Today
+            </Button>
           </div>
         </div>
       )}

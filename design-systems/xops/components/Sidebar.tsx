@@ -79,14 +79,19 @@ export default function Sidebar({
   activeRequestsItem,
   onNavigate,
 }: SidebarProps) {
-  const softwareExpanded = Boolean(activeSoftwareItem);
-  const controlCenterExpanded = Boolean(activeControlCenterItem);
-  const requestsExpanded = Boolean(activeRequestsItem);
+  // Routed mode (no onNavigate): every group stays expanded and its header links to
+  // its first screen, so the standalone prototypes connect into one master flow.
+  // Embed mode (onNavigate set) keeps the original active-group-only behavior.
+  const connected = !onNavigate;
+  const softwareExpanded = connected || Boolean(activeSoftwareItem);
+  const controlCenterExpanded = connected || Boolean(activeControlCenterItem);
+  const requestsExpanded = connected || Boolean(activeRequestsItem);
 
   return (
     <nav className={styles.sidebar} aria-label="Primary">
       <div className={styles.logo}>
-        <img src="/xops/svg/XOPSLogo.svg" alt="XOPS" width={81} height={24} />
+        <img src="/xops/svg/XOPSLogo.svg" alt="XOPS" width={81} height={24} className={styles.logoLight} />
+        <img src="/xops/svg/XOPSLogoDark.svg" alt="XOPS" width={81} height={24} className={styles.logoDark} />
       </div>
       <ul className={styles.menu}>
         <NavGroup
@@ -96,6 +101,7 @@ export default function Sidebar({
           items={CONTROL_CENTER_SUB_ITEMS}
           routes={CONTROL_CENTER_SUB_ROUTES}
           activeKey={activeControlCenterItem}
+          headerHref={connected ? CONTROL_CENTER_SUB_ROUTES.insights : undefined}
         />
 
         {NAV_ITEMS.map((item) => (
@@ -111,6 +117,7 @@ export default function Sidebar({
           items={REQUESTS_SUB_ITEMS}
           routes={REQUESTS_SUB_ROUTES}
           activeKey={activeRequestsItem}
+          headerHref={connected ? REQUESTS_SUB_ROUTES["all-requests"] : undefined}
         />
 
         <NavGroup
@@ -121,6 +128,7 @@ export default function Sidebar({
           routes={SOFTWARE_SUB_ROUTES}
           activeKey={activeSoftwareItem}
           onNavigate={onNavigate}
+          headerHref={connected ? SOFTWARE_SUB_ROUTES.overview : undefined}
         />
 
         {NAV_ITEMS_AFTER_SOFTWARE.map((item) => (
@@ -144,6 +152,7 @@ function NavGroup<K extends string>({
   routes,
   activeKey,
   onNavigate,
+  headerHref,
 }: {
   icon: string;
   label: string;
@@ -152,10 +161,11 @@ function NavGroup<K extends string>({
   routes: Record<K, string>;
   activeKey?: K;
   onNavigate?: (screen: K) => void;
+  headerHref?: string;
 }) {
   return (
     <li>
-      <NavButton icon={icon} label={label} expanded={expanded} />
+      <NavButton icon={icon} label={label} expanded={expanded} href={headerHref} />
       {expanded && (
         <ul className={styles.submenu}>
           {items.map((item) => (
@@ -217,20 +227,19 @@ function NavButton({
   label,
   active,
   expanded,
+  href,
 }: {
   icon: string;
   label: string;
   active?: boolean;
   expanded?: boolean;
+  href?: string;
 }) {
-  return (
-    <button
-      type="button"
-      className={[styles.item, active ? styles.itemActive : ""].filter(Boolean).join(" ")}
-      aria-expanded={expanded}
-    >
+  const className = [styles.item, active ? styles.itemActive : ""].filter(Boolean).join(" ");
+  const content = (
+    <>
       <span className={styles.itemLeft}>
-        <Icon name={icon} color="var(--xops-text-secondary)" className={styles.icon} />
+        <Icon name={icon} />
         <span className={styles.label}>{label}</span>
       </span>
       <Icon
@@ -238,6 +247,15 @@ function NavButton({
         color="var(--xops-text-secondary)"
         className={[styles.chevron, expanded ? styles.chevronOpen : ""].filter(Boolean).join(" ")}
       />
+    </>
+  );
+  return href ? (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  ) : (
+    <button type="button" className={className} aria-expanded={expanded}>
+      {content}
     </button>
   );
 }

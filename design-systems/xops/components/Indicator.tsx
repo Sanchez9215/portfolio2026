@@ -21,7 +21,7 @@ export type IndicatorProps = {
 const statusColor: Record<TagStatus, string> = {
   success: "var(--xops-status-success-solid)",
   warning: "var(--xops-status-warning-solid)",
-  danger: "var(--xops-status-danger-solid)",
+  danger: "var(--xops-status-danger-icon)",
   neutral: "var(--xops-neutral-500)",
   caution: "var(--xops-status-caution-solid)",
   info: "var(--xops-status-info-solid)",

@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private resume reference (employment details; repo is public)
+.claude/skills/resume-tailor/experience-context.md
+.claude/skills/resume-tailor/career-brainstorm.md

@@ -50,8 +50,8 @@
   padding: 0 var(--xops-spacing-8) var(--xops-spacing-8);
   list-style: none;
   overflow-y: auto;
-  border: var(--xops-border-width-1) solid var(--xops-border-divider);
-  border-radius: var(--xops-radius-6);
+  border: var(--xops-border-width-1) solid var(--xops-border-subtle);
+  border-radius: var(--xops-radius-14);
 }
 
 .expanded {

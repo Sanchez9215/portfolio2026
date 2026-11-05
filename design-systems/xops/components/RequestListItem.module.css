@@ -7,7 +7,7 @@
   border: var(--xops-border-width-1) solid transparent;
   /* Always rounded, so the shape never jumps when the wash fades in. */
   border-radius: var(--xops-radius-6);
-  background-color: var(--xops-surface-page);
+  background-color: var(--xops-surface-request-list);
   font-family: var(--xops-font-family);
   /* The hover wash, the divider fading in and out, and the selected border ease over 250ms (trial value, quicker than
      the system's 300ms default so sweeping down the list keeps up with the pointer). */
@@ -29,6 +29,11 @@
 
 .selected {
   background-color: var(--xops-surface-selected);
+}
+
+/* Dark trial: with the item list open, hovering the parent (not an item row) swaps the selected color for the hover wash. */
+:global([data-theme='dark']) .container.selected:has(.drawerOpen):hover:not(:has(.items:hover)) {
+  background-color: var(--xops-surface-table-row-hover);
 }
 
 .summary {
@@ -93,7 +98,7 @@
   width: 100%;
   padding: var(--xops-spacing-6);
   border-radius: var(--xops-radius-6);
-  background-color: var(--xops-grey-50);
+  background-color: var(--xops-surface-request-panel);
   overflow: hidden;
   cursor: pointer;
 }

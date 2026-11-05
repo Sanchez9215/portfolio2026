@@ -12,7 +12,7 @@
   padding-inline: var(--xops-button-padding-x);
   border-radius: var(--xops-radius-full);
   border: var(--xops-button-border-width) solid var(--xops-button-border);
-  background-color: var(--xops-white);
+  background-color: var(--xops-surface-control);
   color: var(--xops-button-text-on-secondary);
   font-family: var(--xops-font-family);
   font-weight: var(--xops-font-weight-medium);
@@ -52,7 +52,7 @@
 }
 
 .selected {
-  background-color: var(--xops-nav-background-active);
+  background-color: var(--xops-surface-selected-strong);
   color: var(--xops-brand-primary);
   border-color: var(--xops-brand-primary);
 }

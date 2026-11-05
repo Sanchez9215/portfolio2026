@@ -43,7 +43,7 @@
 }
 
 .secondary {
-  background-color: var(--xops-white);
+  background-color: var(--xops-surface-control);
   color: var(--xops-button-text-on-secondary);
   border-color: var(--xops-button-border);
 }

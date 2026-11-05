@@ -1,7 +1,7 @@
 .shell {
   display: flex;
   min-height: 100vh;
-  background-color: var(--xops-grey-50);
+  background-color: var(--xops-surface-shell);
 }
 
 .body {
@@ -18,7 +18,9 @@
   gap: var(--xops-spacing-32);
   padding: var(--xops-grid-margin);
   padding-bottom: var(--xops-spacing-8);
-  background-color: var(--xops-surface-page);
+  border: var(--xops-border-width-1) solid var(--xops-border-main);
+  border-top-left-radius: var(--xops-radius-12);
+  background: var(--xops-surface-main);
 }
 
 .fillViewport {

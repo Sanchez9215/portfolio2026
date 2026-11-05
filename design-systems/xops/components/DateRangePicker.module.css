@@ -1,54 +1,7 @@
 .root {
   position: relative;
   display: inline-flex;
-  align-items: flex-end;
-  gap: var(--xops-spacing-8);
   font-family: var(--xops-font-family);
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--xops-spacing-4);
-}
-
-.label {
-  font-size: var(--xops-typography-body-12-font-size);
-  line-height: var(--xops-typography-body-12-line-height);
-  color: var(--xops-text-secondary);
-}
-
-.trigger {
-  display: inline-flex;
-  align-items: center;
-  height: var(--xops-control-height-large);
-  padding-inline: var(--xops-spacing-12);
-  background-color: var(--xops-white);
-  border: var(--xops-border-width-1) solid var(--xops-border-divider);
-  border-radius: var(--xops-radius-6);
-  font-family: var(--xops-font-family);
-  font-size: var(--xops-typography-body-14-font-size);
-  line-height: var(--xops-typography-body-14-line-height);
-  color: var(--xops-text-primary);
-  cursor: pointer;
-}
-
-.trigger:hover {
-  background-color: var(--xops-state-hover-on-surface);
-}
-
-.trigger:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--xops-state-focus-ring-width) var(--xops-state-focus-ring);
-}
-
-.separator {
-  display: flex;
-  align-items: center;
-  height: var(--xops-control-height-large);
-  font-size: var(--xops-typography-body-14-font-size);
-  line-height: var(--xops-typography-body-14-line-height);
-  color: var(--xops-text-secondary);
 }
 
 .panel {
@@ -172,4 +125,10 @@
   background-color: var(--xops-brand-primary);
   color: var(--xops-text-inverse);
   border-radius: var(--xops-radius-6);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--xops-spacing-8);
 }
