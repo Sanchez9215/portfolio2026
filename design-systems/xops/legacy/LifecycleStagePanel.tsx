@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Table, Column } from "../components/Table";
 import { LogoTile } from "../components/LogoTile";
 import { FilterTabs, FilterTabOption } from "../components/FilterTabs";
@@ -8,6 +8,7 @@ import { Pagination } from "../components/Pagination";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
 import { getDataset } from "../data/generate";
+import type { Dataset } from "../data/types";
 import {
   evaluationProducts,
   lifecycleProducts,
@@ -166,6 +167,8 @@ function formatDate(iso: string) {
 }
 
 export interface LifecycleStagePanelProps {
+  /** Filtered dataset (Overview Legacy's scope filters). Omit for the full dataset. */
+  dataset?: Dataset;
   /** Controlled active stage. Omit to let the panel own it (starts on `defaultStage`). */
   stage?: StageValue;
   defaultStage?: StageValue;
@@ -176,13 +179,14 @@ export interface LifecycleStagePanelProps {
 }
 
 export function LifecycleStagePanel({
+  dataset,
   stage: stageProp,
   defaultStage = "provisioning",
   onStageChange,
   onOpenAlerts,
   showLogos = true,
 }: LifecycleStagePanelProps) {
-  const ds = useMemo(() => getDataset(), []);
+  const ds = useMemo(() => dataset ?? getDataset(), [dataset]);
   const evaluationRows = useMemo(() => evaluationProducts(ds), [ds]);
   const rolloutRows = useMemo(() => lifecycleProducts(ds, "rollout"), [ds]);
   const operationalRows = useMemo(() => lifecycleProducts(ds, "operational"), [ds]);
@@ -205,6 +209,7 @@ export function LifecycleStagePanel({
   const stage = stageProp ?? internalStage;
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
+  useEffect(() => setPage(1), [ds]);
 
   const stageChange = (next: StageValue) => {
     setInternalStage(next);

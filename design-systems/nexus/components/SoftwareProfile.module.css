@@ -1,0 +1,263 @@
+.profile {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.headerSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+  width: 100%;
+}
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.description {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+}
+
+.summaryCard {
+  width: 100%;
+  border-radius: var(--nexus-radius-12);
+}
+
+.summaryCardContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+  width: 100%;
+  padding: var(--nexus-spacing-16);
+}
+
+.summaryCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.summaryCardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.summaryCardTitle {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-subheading-16-font-size);
+  line-height: var(--nexus-typography-subheading-16-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.summaryCardIcon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+}
+
+.summaryCardValue {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-subheading-16-font-size);
+  line-height: var(--nexus-typography-subheading-16-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.summaryCardTiles {
+  display: flex;
+  gap: var(--nexus-spacing-8);
+  width: 100%;
+}
+
+.licensesCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+}
+
+.utilizationCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+}
+
+.detailContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+}
+
+.detailHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-8);
+  width: 100%;
+}
+
+.breakdownOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.viewByGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.metricGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.breakdownLabel {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.unusedLicensesRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--nexus-spacing-6) var(--nexus-spacing-12);
+  background-color: var(--nexus-surface-stat);
+  border-radius: var(--nexus-radius-6);
+}
+
+.unusedLicensesLabel {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.unusedLicensesValueGroup {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--nexus-spacing-8);
+  flex-shrink: 0;
+}
+
+.unusedLicensesValue {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.unusedLicensesMeta {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.renewalStat {
+  flex: 0 0 auto;
+  width: 200px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-16);
+  min-width: 0;
+}
+
+.identityText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-4);
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-title-18-font-size);
+  line-height: var(--nexus-typography-title-18-line-height);
+  color: var(--nexus-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fullName {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-4);
+}
+
+.metaIcon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+}
+
+.metaText {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+.contactLink {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-brand-primary);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.contactLink:hover {
+  text-decoration: underline;
+}

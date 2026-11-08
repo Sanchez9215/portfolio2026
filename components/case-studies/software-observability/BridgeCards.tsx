@@ -13,6 +13,7 @@ import {
 } from "./questions-roles-prism-data";
 import { BRIDGE_TIP_VIEWPORT_POSITION } from "./bridgeScroll";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 import styles from "./BridgeCards.module.css";
 
 gsap.registerPlugin(Flip, ScrollTrigger);
@@ -43,6 +44,10 @@ const SCROLL_VIEWPORTS_PER_CATEGORY = 1;
 // fraction of one change's scroll length. Holds come before every change and
 // after the last category.
 const CATEGORY_HOLD = 0.5;
+
+// Where the pinned unit's top (the category label) sits below the viewport top
+// (--spacing-3xl).
+const PIN_TOP_OFFSET = 64;
 
 // Live-tweak. false = background cards show plain legible text (no pixel
 // effect); true brings the pixelate/resolve effect back.
@@ -214,6 +219,7 @@ export default function BridgeCards() {
   const diamondRef = useRef<HTMLSpanElement>(null);
   const leadRef = useRef<HTMLSpanElement>(null);
   const stemRef = useRef<HTMLSpanElement>(null);
+  const stemRideRef = useRef<HTMLSpanElement>(null);
   const exitRef = useRef<HTMLSpanElement>(null);
   // 1 = fully pixelated, 0 = sharp text. Background cards start at 1.
   const progress = useRef(
@@ -370,9 +376,10 @@ export default function BridgeCards() {
     const diamond = diamondRef.current;
     const lead = leadRef.current;
     const stem = stemRef.current;
+    const stemRide = stemRideRef.current;
     const exit = exitRef.current;
     if (!stage || !pin || !cards || !dome || !header) return;
-    if (!label || !diamond || !lead || !stem || !exit) return;
+    if (!label || !diamond || !lead || !stem || !stemRide || !exit) return;
 
     const lastIndex = CATEGORIES.length - 1;
     // Scroll length in "units": one unit per change, plus a hold per category.
@@ -390,6 +397,10 @@ export default function BridgeCards() {
     };
     const smooth = (t: number) => t * t * (3 - 2 * t);
 
+    // Static final state: no pin/scrub — the last category settled at the
+    // centre, with the exit line sized to the section's bottom.
+    let removeStaticListeners = () => {};
+
     const ctx = gsap.context(() => {
       const marginTop = parseFloat(getComputedStyle(stage).marginTop) || 0;
 
@@ -402,6 +413,13 @@ export default function BridgeCards() {
       const labelAbove =
         dome.getBoundingClientRect().top -
         (labelRect.top + labelRect.height / 2);
+      // The stem is a spoke of the same arc: it turns about the arc's centre with
+      // the diamond, so the two leave and arrive together.
+      const stemOriginY =
+        dome.getBoundingClientRect().top -
+        stemRide.getBoundingClientRect().top +
+        arcRadius;
+      gsap.set(stemRide, { transformOrigin: `50% ${stemOriginY}px` });
       gsap.set(diamond, { xPercent: -50, yPercent: -50, rotation: 45 });
       const rideArc = (radius: number, degrees: number) => {
         const angle = (degrees * Math.PI) / 180;
@@ -448,14 +466,38 @@ export default function BridgeCards() {
           rotation: 45 + degrees,
           opacity,
         });
+        gsap.set(stemRide, { rotation: degrees, opacity });
         gsap.set(cards.querySelectorAll(`.${styles.questionsWindow}`), {
           opacity,
         });
       };
 
+      if (isStaticFinal(stage)) {
+        render(lastIndex);
+        const staticSection = stage.closest("section");
+        const sizeStaticExit = () => {
+          if (!staticSection) return;
+          exit.style.height = `${
+            staticSection.getBoundingClientRect().bottom -
+            stage.getBoundingClientRect().bottom
+          }px`;
+        };
+        sizeStaticExit();
+        const observer = new ResizeObserver(sizeStaticExit);
+        if (staticSection) observer.observe(staticSection);
+        observer.observe(stage);
+        window.addEventListener("load", sizeStaticExit);
+        document.fonts?.ready?.then(sizeStaticExit);
+        removeStaticListeners = () => {
+          observer.disconnect();
+          window.removeEventListener("load", sizeStaticExit);
+        };
+        return;
+      }
+
       ScrollTrigger.create({
         trigger: pin,
-        start: () => `top ${marginTop}px`,
+        start: () => `top ${PIN_TOP_OFFSET}px`,
         end: () =>
           `+=${totalUnits * SCROLL_VIEWPORTS_PER_CATEGORY * window.innerHeight}`,
         pin: true,
@@ -472,7 +514,10 @@ export default function BridgeCards() {
 
       // The straight line above the header and the stem below it draw with the
       // page line (same tip point), finishing before the pin starts.
-      const gap = parseFloat(getComputedStyle(stem).top) - header.offsetHeight;
+      const stemGap =
+        parseFloat(getComputedStyle(stemRide).top) - header.offsetHeight;
+      const leadGap =
+        parseFloat(getComputedStyle(lead).bottom) - header.offsetHeight;
       const leadLength = lead.offsetHeight;
       const stemLength = stem.offsetHeight;
       const draw = gsap.timeline({
@@ -481,7 +526,7 @@ export default function BridgeCards() {
           trigger: stage,
           start: () => `top-=${marginTop} ${BRIDGE_TIP_VIEWPORT_POSITION}`,
           end: () =>
-            `top+=${header.offsetHeight + gap + stemLength} ${BRIDGE_TIP_VIEWPORT_POSITION}`,
+            `top+=${header.offsetHeight + stemGap + stemLength} ${BRIDGE_TIP_VIEWPORT_POSITION}`,
           scrub: true,
           invalidateOnRefresh: true,
         },
@@ -492,7 +537,7 @@ export default function BridgeCards() {
           stem,
           { scaleY: 0 },
           { scaleY: 1, duration: stemLength },
-          leadLength + header.offsetHeight + gap * 2,
+          leadLength + leadGap + header.offsetHeight + stemGap,
         );
 
       // Exit line: leaves the centre of the focused card's bottom edge (the
@@ -528,7 +573,10 @@ export default function BridgeCards() {
     }, stage);
     // The pin adds scroll length below this section, so re-measure the page.
     scheduleScrollTriggerRefresh();
-    return () => ctx.revert();
+    return () => {
+      removeStaticListeners();
+      ctx.revert();
+    };
   }, [gridsReady]);
 
   // Slide every card from where it was to its new slot with transforms only (no
@@ -572,7 +620,7 @@ export default function BridgeCards() {
   };
 
   return (
-    <div className={styles.stage} ref={stageRef}>
+    <div className={styles.stage} ref={stageRef} data-bridge-cards="true">
       <div className={styles.pin} ref={pinRef}>
         <div
           className={styles.header}
@@ -581,9 +629,15 @@ export default function BridgeCards() {
         >
           <span className={styles.lead} ref={leadRef} aria-hidden="true" />
           <div ref={labelRef}>
-            <Label size="xl">{CATEGORIES[category].label}</Label>
+            <Label size="lg">{CATEGORIES[category].label}</Label>
           </div>
-          <span className={styles.stem} ref={stemRef} aria-hidden="true" />
+          <span
+            className={styles.stemRide}
+            ref={stemRideRef}
+            aria-hidden="true"
+          >
+            <span className={styles.stem} ref={stemRef} />
+          </span>
         </div>
         <div className={styles.dome} ref={domeRef}>
           <span

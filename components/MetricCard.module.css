@@ -54,3 +54,29 @@
   text-align: center;
   padding-left: var(--metric-label-padding-left, 0);
 }
+
+/* ── compact variant (Figma 3016:353) ───────────────────────── */
+/* Left-aligned; 32px number on the label-2xl tier, 14px regular label on the
+   body-sm tier, both grey-50. Declared after .value/.label so these win at
+   equal specificity-plus-one via the .compact ancestor. */
+.compact {
+  align-items: flex-start;
+  padding: var(--spacing-md);
+  padding-top: 28px; /* user-specified; no spacing token at 28px */
+}
+
+.compact .value {
+  font-size: var(--text-label-2xl-size);
+  line-height: var(--text-label-2xl-lh);
+  letter-spacing: var(--text-label-2xl-ls);
+  color: var(--text-primary-strong);
+}
+
+.compact .label {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-lh);
+  letter-spacing: var(--text-body-sm-ls);
+  color: var(--text-primary-strong);
+  text-align: left;
+}

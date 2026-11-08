@@ -1,0 +1,107 @@
+.timeline {
+  /* Three rows: search, stage filter, then the event log + year/month nav as two
+     columns — so the nav's top lines up with the log's top edge. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  column-gap: var(--nexus-spacing-16);
+  row-gap: var(--nexus-spacing-24);
+  align-items: start;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Flattened into the grid above. */
+.main {
+  display: contents;
+}
+
+/* Search and the stage filter each span the full width (a row apiece). */
+.main > * {
+  grid-column: 1 / -1;
+}
+
+/* The event log and the nav share the third row as two columns. */
+.main > .log {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.timeline > :last-child {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-4);
+  width: 280px;
+  padding: var(--nexus-spacing-6) var(--nexus-spacing-12);
+  border: var(--nexus-border-width-1) solid var(--nexus-border-control);
+  border-radius: var(--nexus-radius-6);
+}
+
+.searchIcon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.searchInput::placeholder {
+  color: var(--nexus-text-disabled);
+}
+
+.log {
+  align-self: stretch;
+  border: var(--nexus-border-width-1) solid var(--nexus-border-divider);
+  border-radius: var(--nexus-radius-12);
+  padding: var(--nexus-spacing-16) var(--nexus-spacing-12);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.spine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+  position: relative;
+}
+
+/* Vertical connector running behind the markers — self-authored (no Figma asset), a plain
+   CSS line rather than an imported SVG. Centered through the date chip's midpoint. */
+.spine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--nexus-control-height-medium) / 2);
+  width: var(--nexus-border-width-1);
+  background-color: var(--nexus-border-divider);
+  z-index: 0;
+}
+
+.emptyState {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-disabled);
+  text-align: center;
+  padding: var(--nexus-spacing-24) 0;
+}

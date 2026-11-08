@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Label from "./Label";
 import Block from "./Block";
+import { isStaticFinal } from "./staticFinalState";
 import styles from "./LabelBlock.module.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -56,6 +57,7 @@ export default function LabelBlock(props: LabelBlockProps) {
     const statementEl = statementRef.current;
     const supportEl = supportRef.current;
     if (!containerEl || (!statementEl && !supportEl)) return;
+    if (isStaticFinal(containerEl)) return;
 
     // Resolve the primitive grey tokens to real colors up front — GSAP can't
     // tween to a raw `var(--token)` string, it just snaps at the end. Words
@@ -161,7 +163,7 @@ export default function LabelBlock(props: LabelBlockProps) {
         className={`${styles.labelBlock} ${styles.display}${inverse ? ` ${styles.inverse}` : ""}${className ? ` ${className}` : ""}`}
       >
         {label && (
-          <Label ref={labelRef} size="xl" color={inverse ? "inverse" : "default"}>
+          <Label ref={labelRef} size="xl" color={inverse ? "inverse" : "default"} className={styles.displayLabel}>
             {label}
           </Label>
         )}

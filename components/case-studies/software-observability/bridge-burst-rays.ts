@@ -59,3 +59,24 @@ export const BURST_RAYS: [number, number, number, number][] = FULL_BURST_RAYS.ma
     return outerIsFirst ? [tx, ty, ix, iy] : [ix, iy, tx, ty];
   },
 );
+
+// Square box around the rays as drawn (cut to BURST_RAY_LENGTH), centred on the
+// burst's centre, plus half a stroke on every side so nothing clips. The svg's
+// viewBox is cropped to this so the drawing is flush with its container (the
+// empty part is the gap in the ring); scale is unchanged (1248 units at
+// --burst-width).
+const BURST_BOUNDS_PAD = BURST_RAY_STROKE_WIDTH / 2;
+const burstReach = Math.max(
+  ...BURST_RAYS.flatMap(([x1, y1, x2, y2]) => [
+    Math.abs(x1 - BURST_CENTRE.x),
+    Math.abs(x2 - BURST_CENTRE.x),
+    Math.abs(y1 - BURST_CENTRE.y),
+    Math.abs(y2 - BURST_CENTRE.y),
+  ]),
+);
+const burstHalfSide = burstReach + BURST_BOUNDS_PAD;
+export const BURST_BOUNDS = {
+  x: BURST_CENTRE.x - burstHalfSide,
+  y: BURST_CENTRE.y - burstHalfSide,
+  size: burstHalfSide * 2,
+};

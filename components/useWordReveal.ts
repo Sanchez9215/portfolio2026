@@ -4,6 +4,7 @@ import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { isStaticFinal } from "./staticFinalState";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -21,6 +22,7 @@ export function useWordReveal(
   useEffect(() => {
     const el = ref.current;
     if (!enabled || !el) return;
+    if (isStaticFinal(el)) return;
 
     const startColor = getComputedStyle(el)
       .getPropertyValue("--color-grey-1000")

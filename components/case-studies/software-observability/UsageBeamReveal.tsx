@@ -9,6 +9,7 @@ import {
   type UsageBeamEyeDetail,
   type UsageBeamProgressDetail,
 } from "./usageBeamEvent";
+import { isStaticFinal } from "@/components/staticFinalState";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,6 +69,16 @@ export default function UsageBeamReveal() {
     ).matches;
     const ctx = gsap.context(() => {
       gsap.set(cells, { "--cell": grey });
+
+      // Static final state: squares in, settled to black / red. (The beam
+      // itself is drawn by FrameworkAdaptationEyes, currently off via
+      // SHOW_USAGE_BEAM, so no progress event is sent.)
+      if (isStaticFinal(grid)) {
+        gsap.set(cells, { opacity: 1, scale: 1 });
+        gsap.set(unusedCells, { "--cell": red });
+        gsap.set(goodCells, { "--cell": base });
+        return;
+      }
 
       if (reduced) {
         // No animation: jump between the two end states.

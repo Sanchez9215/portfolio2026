@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--nexus-grid-columns), 1fr);
+  gap: var(--nexus-grid-gutter-default);
+}
+
+.gutterTight {
+  gap: var(--nexus-grid-gutter-tight);
+}
+
+.item {
+  grid-column: span var(--nexus-grid-item-span, 12);
+}

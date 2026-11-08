@@ -1,0 +1,123 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 210px;
+  padding-inline: var(--nexus-spacing-8);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  padding: var(--nexus-spacing-16);
+}
+
+.logo :global(.logo-dark) {
+  display: none;
+}
+
+:global([data-theme='dark']) .logo :global(.logo-light) {
+  display: none;
+}
+
+:global([data-theme='dark']) .logo :global(.logo-dark) {
+  display: block;
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--nexus-spacing-16);
+  background: none;
+  border: none;
+  border-radius: var(--nexus-radius-6);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  font-family: var(--nexus-font-family);
+}
+
+.item:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.item:active {
+  background-color: var(--nexus-state-active-on-surface);
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--nexus-state-focus-ring-width)
+    var(--nexus-state-focus-ring);
+}
+
+.itemLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+  /* The icon is a currentColor mask, so it follows this color. */
+  color: var(--nexus-text-secondary);
+}
+
+.itemActive .itemLeft,
+.itemActive .label {
+  color: var(--nexus-text-selected);
+}
+
+.label {
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+.chevron {
+  transition: transform 0.15s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.submenuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--nexus-spacing-16) var(--nexus-spacing-16) var(--nexus-spacing-16)
+    var(--nexus-spacing-48);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+  text-decoration: none;
+  /* button-variant reset (onNavigate embed mode renders this as a <button>) */
+  background: none;
+  border: none;
+  border-radius: var(--nexus-radius-6);
+  cursor: pointer;
+  text-align: left;
+}
+
+.submenuItem:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.submenuItemActive {
+  background-color: var(--nexus-surface-selected-strong);
+  color: var(--nexus-text-selected);
+}

@@ -1,0 +1,257 @@
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nexus-control-height-medium);
+  padding-inline: var(--nexus-button-padding-x);
+  border-radius: var(--nexus-radius-full);
+  border: var(--nexus-button-border-width) solid var(--nexus-button-border);
+  background-color: var(--nexus-surface-control);
+  color: var(--nexus-button-text-on-secondary);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-button-label-font-size);
+  line-height: var(--nexus-typography-button-label-line-height);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover:not(:disabled):not(.selected) {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.tab:active:not(:disabled):not(.selected) {
+  background-color: var(--nexus-state-active-on-surface);
+}
+
+.tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+.tab:disabled {
+  background-color: var(--nexus-state-disabled-background);
+  color: var(--nexus-state-disabled-text);
+  border-color: var(--nexus-state-disabled-border);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tabLargeDisabled {
+  background-color: var(--nexus-state-disabled-background);
+  color: var(--nexus-state-disabled-text);
+  border-color: var(--nexus-state-disabled-border);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.selected {
+  background-color: var(--nexus-surface-selected-strong);
+  color: var(--nexus-brand-primary);
+  border-color: var(--nexus-brand-primary);
+}
+
+.small {
+  height: var(--nexus-control-height-small);
+}
+
+.large {
+  height: var(--nexus-control-height-large);
+}
+
+/* variant="large" — stat-card-shaped tab (label + info icon over a big value) */
+.groupLarge {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.tabLarge {
+  flex: 1 0 0%;
+  min-width: 0;
+  height: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--nexus-spacing-8);
+  padding: var(--nexus-spacing-8) var(--nexus-spacing-12);
+  border-radius: var(--nexus-radius-6);
+  border-color: var(--nexus-border-divider);
+  text-align: left;
+}
+
+.tabLarge.selected {
+  background-color: var(--nexus-surface-selected);
+  border-color: var(--nexus-brand-primary);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+  color: var(--nexus-text-secondary);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+}
+
+.statValue {
+  color: var(--nexus-text-primary);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-heading-20-font-size);
+  line-height: var(--nexus-typography-heading-20-line-height);
+}
+
+.selected .labelRow,
+.selected .statValue {
+  color: var(--nexus-brand-primary);
+}
+
+.tab:disabled .labelRow,
+.tab:disabled .statValue,
+.tabLargeDisabled .labelRow,
+.tabLargeDisabled .statValue {
+  color: var(--nexus-state-disabled-text);
+}
+
+/* variant="underline" — full-width text tabs sharing a bottom rule, active = brand underline */
+.groupUnderline {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: var(--nexus-spacing-16);
+  border-bottom: var(--nexus-border-width-1) solid var(--nexus-border-divider);
+}
+
+.tabUnderline {
+  flex: 1 0 0%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nexus-spacing-8) var(--nexus-spacing-8) var(--nexus-spacing-12);
+  background-color: transparent;
+  border: none;
+  border-bottom: var(--nexus-border-width-1) solid transparent;
+  /* pull the tab's own border onto the group's shared bottom rule */
+  margin-bottom: calc(-1 * var(--nexus-border-width-1));
+  color: var(--nexus-text-secondary);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabUnderline:hover:not(:disabled):not(.selected) {
+  color: var(--nexus-text-primary);
+}
+
+.tabUnderline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+.tabUnderline:disabled {
+  color: var(--nexus-state-disabled-text);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tabUnderline.selected {
+  background-color: transparent;
+  color: var(--nexus-brand-primary);
+  border-bottom-color: var(--nexus-brand-primary);
+}
+
+/* fullWidth={false} — content-hugging tabs instead of stretching to fill the row */
+.groupUnderlineHugging {
+  width: auto;
+  gap: 0;
+}
+
+.tabUnderlineHugging {
+  flex: 0 0 auto;
+  padding: var(--nexus-spacing-12);
+}
+
+/* variant="vertical" — vertical list of label+value rows, selected reuses tabLarge's border+tint recipe */
+.groupVertical {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: var(--nexus-spacing-8);
+}
+
+.tabVertical {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--nexus-spacing-8) var(--nexus-spacing-12);
+  border-radius: var(--nexus-radius-6);
+  border: var(--nexus-border-width-1) solid transparent;
+  background-color: transparent;
+  color: var(--nexus-text-primary);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tabVertical:hover:not(:disabled):not(.selected) {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.tabVertical:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+.tabVertical:disabled {
+  color: var(--nexus-state-disabled-text);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tabVertical.selected {
+  background-color: var(--nexus-surface-selected);
+  border-color: var(--nexus-brand-primary);
+}
+
+.infoIcon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+}
+
+.tabStat {
+  margin-left: var(--nexus-spacing-16);
+  color: inherit;
+  font-weight: var(--nexus-font-weight-regular);
+}
+
+.tabBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: var(--nexus-spacing-8);
+  padding: 0 var(--nexus-spacing-4);
+  border-radius: var(--nexus-radius-full);
+  background-color: var(--nexus-status-danger-solid);
+  color: var(--nexus-white);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+}

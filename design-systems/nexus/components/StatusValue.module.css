@@ -1,0 +1,36 @@
+.statusValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexus-spacing-6);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--nexus-radius-full);
+  flex-shrink: 0;
+}
+
+.success {
+  background-color: var(--nexus-status-success-solid);
+}
+
+.warning {
+  background-color: var(--nexus-status-warning-solid);
+}
+
+.danger {
+  background-color: var(--nexus-status-danger-solid);
+}
+
+.caution {
+  background-color: var(--nexus-status-caution-solid);
+}
+
+.value {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}

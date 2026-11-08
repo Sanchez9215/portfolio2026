@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 import styles from "./PageCenterLine.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -86,6 +87,7 @@ export default function PageCenterLine({
     const svg = svgRef.current;
     const path = pathRef.current;
     if (!svg || !path || !geometry) return;
+    if (isStaticFinal(svg)) return;
     const length = geometry.height;
     const ctx = gsap.context(() => {
       gsap.fromTo(

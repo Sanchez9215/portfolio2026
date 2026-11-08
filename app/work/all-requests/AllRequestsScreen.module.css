@@ -37,8 +37,3 @@
   margin-bottom: calc(-1 * var(--xops-spacing-16));
   border-bottom: none;
 }
-
-/* Dark trial: hide the divider sitting directly above the event log. */
-:global([data-theme='dark']) .detail .aboveEventLog {
-  border-bottom-color: transparent;
-}

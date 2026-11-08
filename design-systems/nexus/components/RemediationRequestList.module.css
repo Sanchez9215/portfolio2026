@@ -1,0 +1,37 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-8);
+  width: 100%;
+}
+
+.progressCell {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+  padding: var(--nexus-spacing-12);
+  /* Figma's bar is 111px, but ProgressBar has a deliberate 164px min-width floor
+     (see Table registry note) — this cell hugs that floor instead of fighting it.
+     Revisit alongside the "info" status cleanup. */
+  flex-shrink: 0;
+}
+
+.recordsCell {
+  padding: var(--nexus-spacing-12) var(--nexus-spacing-16) var(--nexus-spacing-12) var(--nexus-spacing-12);
+  width: 170px;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+.detail {
+  padding-left: var(--nexus-spacing-24);
+  padding-right: var(--nexus-spacing-16);
+  padding-top: var(--nexus-spacing-8);
+  width: 100%;
+}

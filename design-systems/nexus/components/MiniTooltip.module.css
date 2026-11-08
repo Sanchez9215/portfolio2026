@@ -1,0 +1,20 @@
+.root {
+  display: inline-flex;
+  position: relative;
+  min-width: 0;
+}
+
+.bubble {
+  position: fixed;
+  z-index: 1000;
+  white-space: nowrap;
+  background-color: var(--nexus-grey-900);
+  color: var(--nexus-text-inverse);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  padding: var(--nexus-spacing-4) var(--nexus-spacing-8);
+  border-radius: var(--nexus-radius-6);
+  pointer-events: none;
+}

@@ -11,6 +11,9 @@
 
 /* Pinned as one unit (BridgeCards.tsx): the header, its lines and the dome. */
 .pin {
+  --diamond-size: 16px;
+  /* Tip-to-tip height of the square once rotated 45° (side × √2). */
+  --diamond-diagonal: calc(var(--diamond-size) * 1.41421356);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,13 +43,44 @@
 /* Elbow end → 8px above the header: the stage's 160px margin-top (5xl + xl, net
    of the section row-gap) is measured from the elbow's end, minus the 8px gap. */
 .lead {
+  visibility: hidden; /* TEMP: hidden (still takes its height, so the draw timing is unchanged) — remove this line to restore */
   bottom: calc(100% + var(--spacing-sm));
   height: calc(var(--spacing-5xl) + var(--spacing-xl) - var(--spacing-sm));
 }
 
+/* Carries the stem around the arc with the diamond (BridgeCards.tsx); the stem
+   inside keeps its own scroll-drawn scale. */
+/* The diamond (centred on the arc's top, which sits 8px + 43.63px below the
+   header) is centred on this line: the line runs one 8px gap past each of the
+   diamond's tips, so it is the diamond's tip-to-tip height + 16px long. */
+.stemRide {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 43.63px - var(--diamond-diagonal) / 2);
+  width: 1px;
+  height: calc(var(--diamond-diagonal) + 2 * var(--spacing-sm));
+  /* The line doesn't exist inside the diamond: only the two 8px ends are
+     drawn, so nothing shows through the diamond while it fades. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 var(--spacing-sm),
+    transparent var(--spacing-sm),
+    transparent calc(100% - var(--spacing-sm)),
+    #000 calc(100% - var(--spacing-sm))
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 var(--spacing-sm),
+    transparent var(--spacing-sm),
+    transparent calc(100% - var(--spacing-sm)),
+    #000 calc(100% - var(--spacing-sm))
+  );
+}
+
 .stem {
-  top: calc(100% + var(--spacing-sm));
-  height: var(--spacing-4xl);
+  top: 0;
+  left: 0;
+  height: 100%;
 }
 
 /* Arc top → centre of the diamond: 8px stem gap + 21px + half the 45.25px
@@ -62,6 +96,7 @@
 
 /* The exported half circle, used as a mask so its color comes from the token. */
 .dome::before {
+  display: none; /* TEMP: previewing without the half circle — remove this line to restore */
   content: "";
   position: absolute;
   top: 0;
@@ -73,15 +108,15 @@
   mask: url("/SVG/half%20cir.svg") center / 100% 100% no-repeat;
 }
 
-/* 32px square rotated 45° (Figma), centred on the arc's top. Above the spine so
-   its fill hides the stem line behind it. */
+/* 16px square rotated 45° (Figma had 32px), centred on the arc's top. Above the
+   spine so its fill hides the stem line behind it. */
 .diamond {
   position: absolute;
   z-index: 1;
   top: 0;
   left: 50%;
-  width: 32px;
-  height: 32px;
+  width: var(--diamond-size);
+  height: var(--diamond-size);
   box-sizing: border-box;
   background-color: var(--surface-base);
   border: 1px solid var(--color-grey-500);

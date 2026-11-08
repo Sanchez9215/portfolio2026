@@ -1,0 +1,167 @@
+.panel {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-8);
+  width: var(--nexus-tooltip-width-medium);
+  padding: var(--nexus-spacing-12);
+  background-color: var(--nexus-white);
+  border: var(--nexus-border-width-1) solid var(--nexus-border-subtle);
+  border-radius: var(--nexus-radius-6);
+  box-shadow: var(--nexus-elevation-1);
+  text-align: left;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoryRow {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+/* A vertical pill bar in the category's color; the default height is one line of the category text. */
+.swatch {
+  flex-shrink: 0;
+  width: var(--nexus-swatch-bar-width);
+  height: var(--nexus-typography-body-14-line-height);
+  border-radius: var(--nexus-radius-full);
+}
+
+.category {
+  margin: 0;
+  font-family: var(--nexus-font-family);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  font-weight: var(--nexus-font-weight-medium);
+  color: var(--nexus-text-primary);
+}
+
+.divider {
+  height: 1px;
+  margin: 0;
+  border: none;
+  background-color: var(--nexus-border-subtle);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--nexus-spacing-6);
+}
+
+.rowLabel,
+.rowValue {
+  margin: 0;
+  font-family: var(--nexus-font-family);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  font-weight: var(--nexus-font-weight-regular);
+}
+
+.rowLabel {
+  font-weight: var(--nexus-font-weight-medium);
+  color: var(--nexus-text-secondary);
+}
+
+.rowValue {
+  color: var(--nexus-text-primary);
+  text-align: right;
+}
+
+.action {
+  width: 100%;
+}
+
+/* Event variant: same standard width as the panel. */
+/* Never interactive, so the pointer passes through to the graph underneath. */
+.panelEvent {
+  /* 8px more than the panel's 12px on the right side. */
+  padding-right: calc(var(--nexus-spacing-12) + var(--nexus-spacing-8));
+  pointer-events: none;
+  transition-timing-function: var(--nexus-motion-easing-default);
+}
+
+.eventRow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--nexus-spacing-8);
+  padding-block: var(--nexus-spacing-6);
+}
+
+/* The bar runs the full height of the text beside it. */
+.eventSwatchSlot {
+  display: flex;
+  align-self: stretch;
+}
+
+.eventSwatchSlot .swatch {
+  height: auto;
+}
+
+.eventBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-8);
+}
+
+.eventLane {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.eventCode,
+.eventName,
+.eventTitle,
+.eventTime {
+  margin: 0;
+  font-family: var(--nexus-font-family);
+  white-space: nowrap;
+}
+
+.eventCode,
+.eventName,
+.eventTitle {
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+}
+
+.eventCode {
+  font-weight: var(--nexus-font-weight-medium);
+  color: var(--nexus-text-primary);
+}
+
+.eventName {
+  font-weight: var(--nexus-font-weight-regular);
+  color: var(--nexus-text-primary);
+}
+
+.eventDivider {
+  width: var(--nexus-border-width-1);
+  height: var(--nexus-spacing-16);
+  background-color: var(--nexus-border-divider);
+}
+
+.eventDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-8);
+}
+
+.eventTitle {
+  font-weight: var(--nexus-font-weight-regular);
+  color: var(--nexus-text-secondary);
+}
+
+.eventTime {
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  font-weight: var(--nexus-font-weight-regular);
+  color: var(--nexus-text-disabled);
+}

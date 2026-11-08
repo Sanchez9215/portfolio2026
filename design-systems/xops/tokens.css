@@ -19,22 +19,6 @@
   --xops-grey-900: #252c37;
   --xops-grey-950: #111418;
 
-  /* Primitives — Dark ramp. Steps shared with grey (700/800/900/950) alias it so the two
-     can't drift; the rest are own values. Used only by the dark theme. */
-  --xops-dark-700: var(--xops-grey-700);
-  --xops-dark-725: #4f6078;
-  --xops-dark-750: #49596f;
-  --xops-dark-775: #435165;
-  --xops-dark-800: var(--xops-grey-800);
-  --xops-dark-825: #374353;
-  --xops-dark-850: #313b49;
-  --xops-dark-875: #2b3440;
-  --xops-dark-900: var(--xops-grey-900);
-  --xops-dark-925: #1b2028;
-  --xops-dark-935: #161a20;
-  --xops-dark-950: var(--xops-grey-950);
-  --xops-dark-965: #0d1013;
-  --xops-dark-975: #090b0d;
 
   /* Primitives — Neutral ramp — 1:1 alias of grey, existing solely so the
      "neutral" status has a same-named primitive ramp like every other status
@@ -365,52 +349,4 @@
 
   --xops-typography-button-label-font-size: 14px;
   --xops-typography-button-label-line-height: 20px;
-}
-
-/* Dark theme — semantic overrides only; activated by data-theme="dark"
-   on the root or a wrapper. */
-[data-theme='dark'] {
-  /* Neutrals — surface, text, border, and the neutral parts of state/button/count.
-     Brand, status, and chart colors are not yet themed. */
-  --xops-surface-page: var(--xops-dark-950);
-  --xops-surface-table-header: var(--xops-dark-850);
-  --xops-surface-empty-state: var(--xops-dark-850);
-  --xops-surface-stat: var(--xops-dark-935);
-  --xops-surface-tooltip-section: var(--xops-dark-850);
-  --xops-surface-pagination-bar: var(--xops-dark-850);
-  --xops-surface-request-list: var(--xops-dark-925);
-  --xops-surface-request-list-scroll: var(--xops-dark-950);
-  --xops-surface-request-panel: var(--xops-dark-925);
-  --xops-surface-shell: var(--xops-dark-975);
-  --xops-surface-main: linear-gradient(321deg, var(--xops-dark-965) -0.02%, var(--xops-dark-975) 100.02%);
-  --xops-surface-control: var(--xops-dark-925);
-  --xops-surface-table-row-hover: var(--xops-dark-800);
-  --xops-surface-selected: var(--xops-brand-975);
-  --xops-status-danger-text: var(--xops-danger-700);
-  /* Trial: alert icon red. */
-  --xops-status-danger-icon: var(--xops-danger-700);
-  --xops-surface-track: var(--xops-dark-800);
-
-  --xops-text-primary: var(--xops-grey-200);
-  --xops-text-secondary: var(--xops-grey-500);
-  --xops-text-disabled: var(--xops-grey-600);
-  --xops-text-control: var(--xops-text-secondary);
-  --xops-count-text: var(--xops-grey-400);
-
-  --xops-border-divider: var(--xops-dark-800);
-  --xops-border-subtle: var(--xops-dark-925);
-  --xops-border-interactive: var(--xops-grey-600);
-  --xops-border-main: var(--xops-dark-800);
-  --xops-border-control: var(--xops-dark-900);
-
-  --xops-state-hover-on-surface: var(--xops-dark-900);
-  --xops-state-active-on-surface: var(--xops-dark-875);
-  --xops-state-disabled-background: var(--xops-dark-900);
-  --xops-state-disabled-text: var(--xops-dark-700);
-  --xops-state-disabled-border: var(--xops-dark-950);
-
-  --xops-surface-selected-strong: var(--xops-dark-925);
-  --xops-text-selected: var(--xops-grey-200);
-  --xops-button-border: var(--xops-border-control);
-  --xops-button-text-on-secondary: var(--xops-text-control);
 }

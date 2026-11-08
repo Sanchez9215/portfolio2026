@@ -1,0 +1,8 @@
+.count {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-heading-24-font-size);
+  line-height: var(--nexus-typography-heading-24-line-height);
+  color: var(--nexus-count-text);
+  white-space: nowrap;
+}

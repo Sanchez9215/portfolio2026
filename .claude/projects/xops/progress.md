@@ -296,16 +296,22 @@ Reasoning in `gitgraph-case-study.md` §14–16. All unchecked in the browser; a
 - **check on review** — dash fade smoothness and 50% over the track; predicted rising lines in `?stress=1` (clutter, collisions, less room before ITM codes); badge outline visible at `border-subtle`; head label start vs frontier; hover target for the whole badge (only nearest-by-x today); tooltip offset vs diamond corners
 - **open** — rename In Progress to something the data supports (graph only so far); what the event log's hidden Up Next group is called now (§14); solid vs 35% lane fill; keep the hover diamond on in-progress; PLAN.md 19 still says 200 requests/REQ-232 and "US …" names
 
-### Dark mode (`data-theme="dark"`, route `/work/all-requests-dark`) — awaiting review (do not move to Built until confirmed)
-Audit goes component by component; side nav done, global header next. Nothing checked in the browser.
-- **dark ramp** — `--xops-dark-700…975` (quarter steps + 935/965); 700/800/900/950 alias `grey`; `grey` back to 50–900 + 950; dark block reads `dark-*`
-- **`tokens.json`** — new `Semantic-Dark` set + Light/Dark `$themes`; missing light semantics (`shell`, `main`, `request-list*`, `control`, `track`, `danger.icon`…) mirrored from `tokens.css`
-- **renames** — `nav-background-active` → `surface-selected-strong`, `nav-label-active` → `text-selected` (shared by Sidebar, Menu, FilterTabs)
-- **side nav** — selected `dark-925`, pressed `dark-875`, icon follows the label color (CSS, not inline); right border removed from Sidebar and GlobalHeader
-- **new dark tokens** — `surface-shell`, `surface-dropdown`, `surface-request-panel`, `border-main`, `border-input`; `main` gets a top/left border + 12px top-left radius; request list/item/panel/scroll, stat, text-primary, selected (`brand-975`, new) re-valued
-- **request list** — clicking a selected, expanded parent collapses it (all themes); dark-only parent hover color while expanded (trial)
-- **global header audit (open, nothing changed)** — online-dot ring hardcodes `--xops-white` (should be `surface-shell`); badge text `--xops-white` → `text-inverse`; icon colors inline in TSX → move to CSS; ask whether the search gets a `surface-control` fill; then audit the next component
-- **todo** — brand-975 and `border-main`/`border-subtle` (same dark value) possibly redundant; FilterTabs/Card/Button secondary still hardcode `--xops-white`; Dropdown/Menu panel border → `border-input`?; request list focus ring (Deferred)
+### Overview Legacy scoped filters, 2026-11-06 — built, awaiting review (do not move to Built until confirmed)
+Rules in `PLAN.md` 22. All unchecked by you in the browser; numbers check (regions add up to the company totals, within rounding) was run by script only.
+- **scope layer** — new `data/scope.ts`: filtered copy of the dataset (people-linked rows by employee, seats/spend split by share of assignments, usage-billed products drop out, owner-less installs get a made-up fixed owner, evaluations get a made-up requester, open-source users scale by in-scope share); no filter returns the original data
+- **dropdowns wired** — `OverviewLegacy.tsx` Region / Business Unit / Department / Cost Center drive it; org lists depend on each other; `LifecycleStagePanel` / `CompliancePanel` take an optional `dataset` prop; table page resets on change
+- **open source** — 31 new OSS titles appended to `catalog.ts` (33 total, ~27% of titles, ~21% of licenses)
+- **compliance rate** — extra installs and over-assigned seats toned down in `generate.ts` (11.8% to 5.8% non-compliant); spend moved slightly
+- **check on review** — filters in the standalone route and all three case-study embeds (hard refresh), very small slices (one cost center) for empty charts/tables, License Overview OSS bars, Compliance donut proportions
+- **skipped** — alerts button and row tints untouched (your call)
+
+### Legacy Overview fixes, 2026-11-05 — awaiting review (do not move to Built until confirmed)
+- **legacy route logos** — `xops-overview-legacy` now passes `showLogos={false}` like the case-study embed
+- **Prototype 02 route** — new `xops-overview-prototype-2` (final Overview with the case-study embed's props; no `lockTableScroll`, opens on In Evaluation)
+- **Top Non-Compliant height** — card fitted to Compliance's measured height via `.fitCard` (content clips inside the card, border kept); also affects the Prototype 1 embeds
+
+### Dark mode — moved to Nexus (2026-11-05)
+XOPS is light-only and frozen (case studies depend on it). All dark work (ramp, `Semantic-Dark`, dark rules, dark logo, `/work/all-requests-dark`) was removed from XOPS; dark lives in `design-systems/nexus/`. See `.claude/projects/nexus/progress.md`.
 
 ### All Requests homepage embed + animated walkthrough (after trunk cleaning)
 Embed All Requests on the homepage (same live-embed approach as the software-observability hero), animate it in with GSAP, then a scripted walkthrough like the software one: auto-open the first Complete request → click into the next In-Progress request → open its Device Deployment item. Ask first: embed placement and framing, how the walkthrough is scripted (look requests up by status/runbook, never hardcode ids), hotspots or not.

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ImgCard from "@/components/ImgCard";
+import { isStaticFinal } from "@/components/staticFinalState";
 import styles from "@/app/work/software-observability/software-observability.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -36,6 +37,7 @@ export default function ToolTipsImages() {
       ? (Array.from(imagesRef.current.children) as HTMLElement[])
       : [];
     if (imageEls.length === 0) return;
+    if (isStaticFinal(imagesRef.current)) return;
 
     const ctx = gsap.context(() => {
       gsap.set(imageEls, { opacity: 0, y: 16 });

@@ -1,0 +1,45 @@
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+}
+
+.track,
+.fill {
+  fill: none;
+  stroke-width: 2.88;
+}
+
+.track {
+  stroke: var(--nexus-surface-track);
+}
+
+.fill {
+  stroke: var(--nexus-status-info-solid);
+}
+
+.complete {
+  fill: var(--nexus-status-info-solid);
+}
+
+.check {
+  fill: var(--nexus-text-inverse);
+}
+
+.backing {
+  fill: var(--nexus-surface-page);
+}
+
+.warning {
+  fill: var(--nexus-status-warning-solid);
+}
+
+.exception {
+  fill: var(--nexus-status-danger-icon);
+}
+
+.size12 {
+  width: var(--nexus-icon-size-12);
+  height: var(--nexus-icon-size-12);
+}

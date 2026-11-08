@@ -1,0 +1,30 @@
+.track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--nexus-bar-height);
+  background-color: var(--nexus-border-divider);
+  border-radius: var(--nexus-radius-6);
+  overflow: hidden;
+}
+
+.height18 {
+  height: var(--nexus-bar-height-18);
+}
+
+.height16 {
+  height: var(--nexus-bar-height-16);
+}
+
+.height8 {
+  height: var(--nexus-bar-height-8);
+}
+
+.segment {
+  height: 100%;
+  min-width: 0;
+}
+
+.segmentDivider {
+  border-right: var(--nexus-border-width-1) solid var(--nexus-white);
+}

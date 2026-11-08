@@ -40,6 +40,8 @@ interface Point {
 }
 
 type ScatterKey = "scatter-0";
+import { isStaticFinal } from "@/components/staticFinalState";
+
 gsap.registerPlugin(ScrollTrigger);
 
 type ChildKey = "satelliteA" | "satelliteB" | "bigEye" | ScatterKey;
@@ -895,6 +897,10 @@ export default function FrameworkAdaptationEyes({
     if (!wrapEl) return;
     const rowEl = wrapEl.closest("[data-eyes-row]") ?? wrapEl;
     const fills = wrapEl.querySelectorAll("[data-pupil-fill]");
+    if (isStaticFinal(wrapEl)) {
+      gsap.set(fills, { scale: 1 });
+      return;
+    }
     const ctx = gsap.context(() => {
       gsap.fromTo(
         fills,

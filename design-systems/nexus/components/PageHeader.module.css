@@ -1,0 +1,27 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-16);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-heading-24-font-size);
+  line-height: var(--nexus-typography-heading-24-line-height);
+  color: var(--nexus-text-primary);
+  white-space: nowrap;
+}
+
+.titleWithDivider {
+  padding-right: var(--nexus-spacing-12);
+  border-right: var(--nexus-border-width-1) solid var(--nexus-border-divider);
+}

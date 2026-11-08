@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 import { BRIDGE_TIP_VIEWPORT_POSITION } from "./bridgeScroll";
 import styles from "./BridgeSpine.module.css";
 
@@ -75,9 +76,25 @@ export default function BridgeSpine() {
           `A${r} ${r} 0 0 0 ${x} ${snakeBottom + r}`,
         ].join("")
       );
+      if (staticFinal) return;
       const length = path.getTotalLength();
       gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
     };
+
+    // Static final state: the fully drawn path, re-laid-out when fonts/size
+    // shift, with no ScrollTrigger.
+    const staticFinal = isStaticFinal(svg);
+    if (staticFinal) {
+      layout();
+      const observer = new ResizeObserver(layout);
+      observer.observe(section);
+      window.addEventListener("load", layout);
+      document.fonts?.ready?.then(layout);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("load", layout);
+      };
+    }
 
     const ctx = gsap.context(() => {
       layout();

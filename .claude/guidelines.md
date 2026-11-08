@@ -8,16 +8,22 @@ These are strict prohibitions derived from real mistakes, written at the level o
 
 ---
 
+## Communication (applies to every reply, Session Start included)
+
+**Be effective, efficient and user-friendly: plain everyday language, short, and still complete.**
+Write the way you'd explain it to a smart colleague who isn't reading the code: no jargon, internal function or variable names, or shorthand unless the user used them first, and say what something means for the user, not how it works inside. Brevity never justifies dropping information. Every reply must include each decision the user has to make, each risk or assumption you're relying on, each open question, and anything left unfinished. Cut padding instead: restated context, per-item narration, lists printed twice, reasoning walkthroughs nobody asked for. Test before sending: could the user act on this reply without asking a follow-up, and is every sentence earning its place? If critical content doesn't fit the short form, it still goes in; if it isn't critical, it goes out. Expand only when asked.
+
+---
+
 ## Session Start
 
 **When the user pastes a resume phrase — or starts any build task — the FIRST thing in your reply is the Session Start checklist below. Do no building, no analysis and no questions until every box is checked.** This is critical: skipping or skimming any item causes process violations mid-session.
 
 **How to run it**
-1. Print the checklist first, as a markdown task list with every item unchecked (`- [ ]`).
-2. Read every item **completely**. No skimming and no partial reads: do not use offset/limit to skip content, and if a file is long or truncated keep reading in chunks until the last line. A file is "read" only once you have seen its end.
-3. Re-print the list with each box checked (`- [x]`) and **one line per item** on what it told you that affects this session — not a dump.
-4. Then state three things: where the last session left off, the next task, and any open questions from Resume Context — and **wait for the user to confirm** before doing any work.
-5. Never mark an item checked unless you read it in this session. If a file is missing, say so on that line.
+1. Read every item **completely**, before building, analyzing or asking anything. No skimming and no partial reads: do not use offset/limit to skip content, and if a file is long or truncated keep reading in chunks until the last line. A file is "read" only once you have seen its end.
+2. Print the checklist **once**, already ticked (`- [x]`), a few words per item and only where it changes this session (otherwise just tick it). No unchecked pre-print, no re-print.
+3. Then state three things: where the last session left off, the next task, and any open questions from Resume Context, each with a recommendation — and **wait for the user to confirm** before doing any work.
+4. Never mark an item checked unless you read it in this session. If a file is missing, say so on that line.
 
 **The checklist** (for an XOPS session; for a portfolio page, swap in that project's files from CLAUDE.md "Project Doc Sets" and the portfolio design system)
 - [ ] `CLAUDE.md`
@@ -103,13 +109,6 @@ Disclosing a decision after it's already in the code is not the same as asking p
 
 **When a single-property instruction ("center it") seems to need a second property changed to actually render correctly, ask about that second property instead of just changing it too.**
 This happened for real: told to center a text block, the `justify-self` value was changed as asked, but `grid-column` was ALSO widened (6/-1 → 1/-1) and an existing `padding-bottom` was dropped — neither requested, both justified internally as "needed for it to actually center within the full section." The user had deliberately kept the x-axis as-is and only wanted the y-axis touched; the unrequested width/padding changes were pure scope creep bundled into a one-line ask. If a requested change looks incomplete or visually wrong without a second property also changing, say so and ask — don't silently add the second change because it seems implied by the goal.
-
----
-
-## Communication
-
-**Responses must be concise, plain-language, and to the point — never long explanatory writeups.**
-Skip the walkthrough of reasoning, root-cause narration, and multi-section breakdowns by default. State the fix/finding/answer directly in a few lines. Expand only if the user asks for detail.
 
 ---
 

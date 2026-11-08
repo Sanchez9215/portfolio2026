@@ -23,6 +23,7 @@ import {
   heightAt,
 } from "./terrain";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 import styles from "./PriorityMountain.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -201,13 +202,21 @@ export default function PriorityMountain() {
       parseFloat(getComputedStyle(stage).top) + stage.offsetHeight;
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      const showEverything = () => {
         gsap.set(q("[data-pointer]"), { strokeDashoffset: 0 });
         gsap.set(q("[data-followups]"), { opacity: 1 });
         items.forEach((item, n) =>
           gsap.set(q(`[data-card="${n}"]`), { opacity: 1 }),
         );
-      });
+      };
+      // Static final state: everything shown, and the scroll runway the
+      // timeline would have played over is dropped.
+      if (isStaticFinal(stage)) {
+        showEverything();
+        runway.style.display = "none";
+        return;
+      }
+      mm.add("(prefers-reduced-motion: reduce)", showEverything);
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         // The stage sticks when the runway's top reaches the stage's bottom
         // edge (sticky top + height); the runway is exactly the scroll the

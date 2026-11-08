@@ -1,0 +1,288 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-12);
+  width: 100%;
+  padding: var(--nexus-spacing-12);
+  border: var(--nexus-border-width-1) solid transparent;
+  /* Always rounded, so the shape never jumps when the wash fades in. */
+  border-radius: var(--nexus-radius-6);
+  background-color: var(--nexus-surface-request-list);
+  font-family: var(--nexus-font-family);
+  /* The hover wash, the divider fading in and out, and the selected border ease over 250ms (trial value, quicker than
+     the system's 300ms default so sweeping down the list keeps up with the pointer). */
+  transition-property: background-color, border-color;
+  transition-duration: 250ms;
+  transition-timing-function: var(--nexus-motion-easing-default);
+}
+
+.container:hover:not(.selected) {
+  background-color: var(--nexus-surface-table-row-hover);
+}
+
+/* A hovered request drops the dividers above and below it, so its rounded wash isn't boxed in by lines
+   (same idea as Table's selected row). Its own bottom divider and the previous request's. */
+.container:hover:not(.selected),
+.container:has(+ .container:hover:not(.selected)) {
+  border-bottom-color: transparent;
+}
+
+.selected {
+  background-color: var(--nexus-surface-selected);
+}
+
+/* Dark trial: with the item list open, hovering the parent (not an item row) swaps the selected color for the hover wash. */
+:global([data-theme='dark']) .container.selected:has(.drawerOpen):hover:not(:has(.items:hover)) {
+  background-color: var(--nexus-surface-table-row-hover);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-6);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.header,
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.id {
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.time {
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+/* The name gives way before the gap does: it ellipsizes (full text in the title tooltip) and the tag never shrinks. */
+.details {
+  gap: var(--nexus-spacing-24);
+}
+
+.details > :last-child {
+  flex: none;
+}
+
+.runbookName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 100%;
+  padding: var(--nexus-spacing-6);
+  border-radius: var(--nexus-radius-6);
+  background-color: var(--nexus-surface-request-panel);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progressRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-4);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.caption {
+  display: flex;
+  gap: var(--nexus-spacing-8);
+  margin: 0;
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+  align-items: center;
+}
+
+/* Borderless, same treatment as Table's row chevron. */
+.chevron {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--nexus-text-secondary);
+}
+
+.chevron:hover,
+.chevron:active {
+  background-color: transparent;
+}
+
+/* A selected request keeps its panel white. */
+.selected .panel {
+  background-color: var(--nexus-surface-page);
+}
+
+/* Hovering the request lifts its panel to white and brings the chevron to the brand color. */
+.container:hover .panel {
+  background-color: var(--nexus-surface-page);
+}
+
+.container:hover .chevron {
+  color: var(--nexus-brand-500);
+}
+
+.chevronIcon {
+  transition: transform var(--nexus-motion-duration-default) var(--nexus-motion-easing-default);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* The drawer animates its height by sliding its grid row between 0fr and 1fr, so no height is measured
+   or hard-coded. Opening eases out, closing eases in; the content fades alongside. */
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  transition: grid-template-rows var(--nexus-motion-duration-default) var(--nexus-motion-easing-in);
+}
+
+.drawerOpen {
+  grid-template-rows: 1fr;
+  transition-timing-function: var(--nexus-motion-easing-default);
+}
+
+.drawerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--nexus-spacing-8);
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--nexus-motion-duration-default) var(--nexus-motion-easing-in);
+}
+
+.drawerOpen .drawerContent {
+  opacity: 1;
+  transition-timing-function: var(--nexus-motion-easing-default);
+}
+
+/* The space above the list lives inside the drawer, so it collapses with it. */
+.drawerContent > :first-child {
+  margin-top: var(--nexus-spacing-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .drawer,
+  .drawerContent {
+    transition: none;
+  }
+}
+
+/* Shows four rows, scrolls beyond — each row is its two text lines + vertical padding, with a gap between rows. */
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-2);
+  width: 100%;
+  cursor: default;
+  max-height: calc(
+    4 * (
+      var(--nexus-typography-body-14-line-height) + var(--nexus-typography-body-12-line-height) +
+        2 * var(--nexus-spacing-8)
+    ) + 3 * var(--nexus-spacing-2) + var(--nexus-spacing-4) + var(--nexus-border-width-1)
+  );
+  margin: 0;
+  padding: var(--nexus-spacing-4) 0 0;
+  list-style: none;
+  overflow-y: auto;
+  border-top: var(--nexus-border-width-1) solid var(--nexus-border-divider);
+  border-radius: var(--nexus-radius-2);
+}
+
+.item {
+  display: flex;
+}
+
+/* The whole row is the click target for the item's drill-down. */
+.itemButton {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: 100%;
+  padding: var(--nexus-spacing-8);
+  border: none;
+  border-radius: var(--nexus-radius-6);
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.itemButton:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+/* The open item matches a selected request: the selected surface, no border. */
+.itemButton.itemSelected {
+  background-color: var(--nexus-surface-selected);
+}
+
+/* Signals the row opens the item's drill-down: at the right edge, centered across both text lines. */
+.itemChevron {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--nexus-text-secondary);
+}
+
+.itemButton:hover .itemChevron {
+  color: var(--nexus-brand-primary);
+}
+
+.itemId {
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.itemDetails {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+  color: var(--nexus-text-secondary);
+}
+
+.itemRunbookName {
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+}

@@ -19,9 +19,9 @@
 .statement {
   font-family:    var(--font-family-body);
   font-weight:    var(--font-weight-semibold);
-  font-size:      var(--text-body-display-size);
-  line-height:    var(--text-body-display-lh);
-  letter-spacing: var(--text-body-display-ls);
+  font-size:      var(--label-block-copy-size, var(--text-body-display-size));
+  line-height:    var(--label-block-copy-lh, var(--text-body-display-lh));
+  letter-spacing: var(--label-block-copy-ls, var(--text-body-display-ls));
   color:          var(--text-body-display-statement);
   margin:         0;
   text-wrap:      balance;
@@ -30,9 +30,9 @@
 .support {
   font-family:    var(--font-family-body);
   font-weight:    var(--font-weight-semibold);
-  font-size:      var(--text-body-display-size);
-  line-height:    var(--text-body-display-lh);
-  letter-spacing: var(--text-body-display-ls);
+  font-size:      var(--label-block-copy-size, var(--text-body-display-size));
+  line-height:    var(--label-block-copy-lh, var(--text-body-display-lh));
+  letter-spacing: var(--label-block-copy-ls, var(--text-body-display-ls));
   color:          var(--text-body-display-support);
   margin:         0;
   text-wrap:      balance;
@@ -41,4 +41,12 @@
 .inverse .statement,
 .inverse .support {
   color: var(--text-inverse-primary);
+}
+
+/* Display label: opt-in hooks so a page can shrink it (and the copy above)
+   without touching other pages. Two classes beat Label's own size class. */
+.display .displayLabel {
+  font-size:      var(--label-block-label-size, var(--text-label-xl-size));
+  line-height:    var(--label-block-label-lh, var(--text-label-xl-lh));
+  letter-spacing: var(--label-block-label-ls, var(--text-label-xl-ls));
 }

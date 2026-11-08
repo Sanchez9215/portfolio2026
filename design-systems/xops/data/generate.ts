@@ -217,7 +217,7 @@ const LAST_NAMES = ["Abbott","Acosta","Adams","Aguilar","Ali","Andersen","Bailey
 // Deterministic Primary/Secondary owner pair for a product. No owner source table exists
 // yet, so owners are derived from the SKU: same product → same two names every run, drawn
 // from the same roster pools the HR generator uses. FNV-1a hashes the SKU into the PRNG seed.
-function hashString(str: string): number {
+export function hashString(str: string): number {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
     h ^= str.charCodeAt(i);
@@ -543,7 +543,7 @@ function buildContractsAndUsage(
     // titles are over-assigned can never perturb any other product's shared-stream draws
     // downstream — the instability that made this generator hard to tune independently.
     const quantity = overAssigned
-      ? Math.max(1, Math.round(assignedCount * overAssignRng.float(0.55, 0.78)))
+      ? Math.max(1, Math.round(assignedCount * overAssignRng.float(0.8, 0.93)))
       : Math.ceil(assignedCount / overAssignRng.float(0.8, 0.95)); // purchased ≥ assigned
 
     const isPerpetual = product.licenseModel === "perpetual";
@@ -690,7 +690,7 @@ function buildDiscovery(
     // Capped, not purely population-scaled — a large-population title (thousands of
     // assignees) would otherwise dominate this bucket on its own.
     const shadowDeviceCount = !alreadyLapsed && productRng.chance(0.28)
-      ? Math.min(Math.max(3, Math.round(assignments.length * productRng.float(1.9, 3.6))), 550)
+      ? Math.min(Math.max(3, Math.round(assignments.length * productRng.float(0.5, 1.0))), 550)
       : 0;
 
     for (const a of assignments) {

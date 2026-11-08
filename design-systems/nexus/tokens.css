@@ -1,0 +1,416 @@
+/*
+ * Nexus design system — typography + color foundations only.
+ * Namespaced with --nexus- to stay isolated from the portfolio's own tokens (styles/globals.css).
+ * Source of truth: design-systems/nexus/tokens.json. See DECISIONS.md for the audit trail.
+ * Elevation has a first value (elevation.1, from Tooltip) but is not yet a full scale.
+ */
+
+:root {
+  /* Primitives — Grey ramp (anchor: 500 = audited border/disabled color) */
+  --nexus-grey-50: #f9fafb;
+  --nexus-grey-100: #f0f2f5;
+  --nexus-grey-200: #e0e5eb;
+  --nexus-grey-300: #c8d0da;
+  --nexus-grey-400: #afbaca;
+  --nexus-grey-500: #94a3b8;
+  --nexus-grey-600: #7286a1;
+  --nexus-grey-700: #556781;
+  --nexus-grey-800: #3d4a5c;
+  --nexus-grey-900: #252c37;
+  --nexus-grey-950: #111418;
+
+  /* Primitives — Dark ramp. Steps shared with grey (700/800/900/950) alias it so the two
+     can't drift; the rest are own values. Used only by the dark theme. */
+  --nexus-dark-700: var(--nexus-grey-700);
+  --nexus-dark-725: #4f6078;
+  --nexus-dark-750: #49596f;
+  --nexus-dark-775: #435165;
+  --nexus-dark-800: var(--nexus-grey-800);
+  --nexus-dark-825: #374353;
+  --nexus-dark-850: #313b49;
+  --nexus-dark-875: #2b3440;
+  --nexus-dark-900: var(--nexus-grey-900);
+  --nexus-dark-925: #1b2028;
+  --nexus-dark-935: #161a20;
+  --nexus-dark-950: var(--nexus-grey-950);
+  --nexus-dark-965: #0d1013;
+  --nexus-dark-975: #090b0d;
+
+  /* Primitives — Neutral ramp — 1:1 alias of grey, existing solely so the
+     "neutral" status has a same-named primitive ramp like every other status
+     (color.success, color.danger, etc. each have their own). Grey itself
+     stays untouched and is still used directly everywhere unrelated to
+     status (text-primary, borders, disabled states, ...) — this ramp exists
+     only for status.neutral to reference. */
+  --nexus-neutral-50: var(--nexus-grey-50);
+  --nexus-neutral-100: var(--nexus-grey-100);
+  --nexus-neutral-200: var(--nexus-grey-200);
+  --nexus-neutral-300: var(--nexus-grey-300);
+  --nexus-neutral-400: var(--nexus-grey-400);
+  --nexus-neutral-500: var(--nexus-grey-500);
+  --nexus-neutral-600: var(--nexus-grey-600);
+  --nexus-neutral-700: var(--nexus-grey-700);
+  --nexus-neutral-800: var(--nexus-grey-800);
+  --nexus-neutral-900: var(--nexus-grey-900);
+  --nexus-neutral-950: var(--nexus-grey-950);
+
+  /* Primitives — Brand ramp (anchor: 500 = audited brand color) */
+  --nexus-brand-50: #f1f6fe;
+  --nexus-brand-100: #dbeaff;
+  --nexus-brand-200: #bdd8ff;
+  --nexus-brand-300: #8fbeff;
+  --nexus-brand-400: #5ca0ff;
+  --nexus-brand-500: #1677ff;
+  --nexus-brand-600: #1174ff;
+  --nexus-brand-700: #0066f5;
+  --nexus-brand-800: #0055cc;
+  --nexus-brand-900: #0046a8;
+  --nexus-brand-950: #052e66;
+  --nexus-brand-975: #04234d;
+
+  /* Primitives — Success ramp (anchor: 500 = audited success color) */
+  --nexus-success-50: #f2fdf9;
+  --nexus-success-100: #d9fcf0;
+  --nexus-success-200: #aff8e0;
+  --nexus-success-300: #77f3ca;
+  --nexus-success-400: #30edaf;
+  --nexus-success-500: #10b981;
+  --nexus-success-600: #0d9669;
+  --nexus-success-700: #0a7552;
+  --nexus-success-800: #07553b;
+  --nexus-success-900: #043424;
+  --nexus-success-950: #051a13;
+
+  /* Primitives — Warning ramp (anchor: 500 = audited warning color) */
+  --nexus-warning-50: #fdf9f2;
+  --nexus-warning-100: #fdefd8;
+  --nexus-warning-200: #fcdeac;
+  --nexus-warning-300: #f9c671;
+  --nexus-warning-400: #f6a927;
+  --nexus-warning-500: #f59e0b;
+  --nexus-warning-600: #ce8408;
+  --nexus-warning-700: #9d6506;
+  --nexus-warning-800: #6c4504;
+  --nexus-warning-900: #402903;
+  --nexus-warning-950: #1e1505;
+
+  /* Primitives — Danger ramp (anchor: 500 = audited danger color) */
+  --nexus-danger-50: #fcf2f2;
+  --nexus-danger-100: #fcd9d9;
+  --nexus-danger-200: #f8afaf;
+  --nexus-danger-300: #f37777;
+  --nexus-danger-400: #ed3030;
+  --nexus-danger-500: #ef4444;
+  --nexus-danger-600: #e21313;
+  --nexus-danger-700: #a90e0e;
+  --nexus-danger-800: #750a0a;
+  --nexus-danger-900: #4b0606;
+  --nexus-danger-950: #220707;
+
+  /* Primitives — Caution ramp (anchor: 500 = #FF9500, high-priority renewal urgency) */
+  --nexus-caution-50: #fdf8f1;
+  --nexus-caution-100: #ffeed6;
+  --nexus-caution-200: #ffdba8;
+  --nexus-caution-300: #ffc16a;
+  --nexus-caution-400: #ffa11d;
+  --nexus-caution-500: #ff9500;
+  --nexus-caution-600: #d57d00;
+  --nexus-caution-700: #a25f00;
+  --nexus-caution-800: #6f4100;
+  --nexus-caution-900: #412600;
+  --nexus-caution-950: #1e1304;
+
+  /* Primitives — absolute (not part of a ramp) */
+  --nexus-white: #ffffff;
+
+  /* Primitives — chart color library (general-purpose data-viz colors, no fixed category meaning) */
+  --nexus-chart-1: #ffa07a;
+  --nexus-chart-2: #00c49a;
+  --nexus-chart-3: #7b61ff;
+  --nexus-chart-4: #00b7c2;
+  --nexus-chart-5: #c46dea;
+  --nexus-chart-6: #279bf4;
+  --nexus-chart-7: #d891ef;
+  --nexus-chart-8: #46a828;
+  --nexus-chart-9: #4b5bd6;
+  --nexus-chart-10: #e0509a;
+  --nexus-chart-11: #6b7a99;
+
+  /* Primitives — accent color library (decorative-only, not data-representing) */
+  --nexus-accent-teal: #00d1de;
+  --nexus-accent-light-purple: #9572df;
+  --nexus-accent-dark-purple: #5d5fef;
+  --nexus-accent-magenta: #ef5da8;
+
+  /* Primitives — spacing */
+  --nexus-spacing-2: 2px;
+  --nexus-spacing-4: 4px;
+  --nexus-spacing-6: 6px;
+  --nexus-spacing-8: 8px;
+  --nexus-spacing-12: 12px;
+  --nexus-spacing-16: 16px;
+  --nexus-spacing-20: 20px;
+  --nexus-spacing-24: 24px;
+  --nexus-spacing-32: 32px;
+  --nexus-spacing-48: 48px;
+  --nexus-spacing-64: 64px;
+
+  /* Primitives — radius */
+  --nexus-radius-2: 2px;
+  --nexus-radius-4: 4px;
+  --nexus-radius-6: 6px;
+  --nexus-radius-8: 8px;
+  --nexus-radius-12: 12px;
+  --nexus-radius-14: 14px;
+  --nexus-radius-16: 16px;
+  --nexus-radius-full: 9999px;
+
+  /* Primitives — border width */
+  --nexus-border-width-1: 1px;
+  --nexus-border-width-2: 2px;
+
+  /* Primitives — icon size */
+  --nexus-icon-size-12: 12px;
+  --nexus-icon-size-16: 16px;
+  --nexus-icon-size-18: 18px;
+  --nexus-icon-size-20: 20px;
+
+  /* Primitives — control height (shared across Button/Dropdown/Input) */
+  --nexus-control-height-small: 24px;
+  --nexus-control-height-medium: 32px;
+  --nexus-control-height-large: 36px;
+  --nexus-control-height-xlarge: 40px;
+
+  /* Primitives — logo tile size (LogoTile) */
+  --nexus-logo-tile-size-small: 24px;
+  --nexus-logo-tile-size-medium: 32px;
+  --nexus-logo-tile-size-large: 60px;
+
+  /* Primitives — legend swatch size (Legend) */
+  --nexus-legend-swatch-size: 12px;
+  /* Primitives — swatch bar width (the category bar in ChartTooltip) */
+  --nexus-swatch-bar-width: 4px;
+  /* Primitives — tooltip width (ChartTooltip, Tooltip); only medium is defined */
+  --nexus-tooltip-width-medium: 300px;
+  /* Primitives — product image size (a device photo in a table cell) */
+  --nexus-product-image-size: 64px;
+
+  --nexus-bar-height: 24px;
+  --nexus-bar-height-18: 18px;
+  --nexus-bar-height-16: 16px;
+  --nexus-bar-height-8: 8px;
+  --nexus-bar-height-6: 6px;
+
+  /* Primitives — elevation (first value, from Tooltip) */
+  --nexus-elevation-1: 0px 16px 50px 0px rgba(148, 163, 184, 0.02),
+    0px 10px 32px 0px rgba(148, 163, 184, 0.03), 0px 6px 18px 0px rgba(148, 163, 184, 0.05),
+    0px 3px 8px 0px rgba(148, 163, 184, 0.06), 0px 1px 2px 0px rgba(148, 163, 184, 0.08);
+
+  /* Primitives — elevation, left-cast variant (elevation.1 with offset axis flipped, for panels entering from the right) */
+  --nexus-elevation-1-left: -16px 0px 50px 0px rgba(148, 163, 184, 0.02),
+    -10px 0px 32px 0px rgba(148, 163, 184, 0.03), -6px 0px 18px 0px rgba(148, 163, 184, 0.05),
+    -3px 0px 8px 0px rgba(148, 163, 184, 0.06), -1px 0px 2px 0px rgba(148, 163, 184, 0.08);
+
+  /* Primitives — motion (first values, from SidePanel's slide transition) */
+  --nexus-motion-duration-default: 300ms;
+  --nexus-motion-duration-slow: 1500ms;
+  --nexus-motion-easing-default: ease-out;
+  --nexus-motion-easing-in: ease-in;
+  /* Formalizes Tooltip's hover-close grace period (previously hardcoded
+     `250` in its setTimeout) — a JS timing value, not a CSS transition, so
+     it's mirrored as a plain constant in Tooltip.tsx rather than read from
+     this custom property at runtime. */
+  --nexus-motion-delay-tooltip-close: 250ms;
+
+  /* Semantic — state */
+  --nexus-state-hover-on-brand: var(--nexus-brand-700);
+  --nexus-state-hover-on-surface: var(--nexus-grey-100);
+  --nexus-state-active-on-brand: var(--nexus-brand-800);
+  --nexus-state-active-on-surface: var(--nexus-grey-200);
+  --nexus-state-focus-ring: var(--nexus-brand-300);
+  --nexus-state-focus-ring-width: var(--nexus-border-width-2);
+  --nexus-state-disabled-background: var(--nexus-grey-100);
+  --nexus-state-disabled-text: var(--nexus-grey-400);
+  --nexus-state-disabled-border: var(--nexus-white);
+
+  /* Semantic — text */
+  --nexus-text-primary: var(--nexus-grey-900);
+  --nexus-text-secondary: var(--nexus-grey-700);
+  --nexus-text-disabled: var(--nexus-grey-500);
+  --nexus-text-inverse: var(--nexus-white);
+  --nexus-text-control: var(--nexus-text-primary);
+
+  /* Semantic — border */
+  --nexus-border-divider: var(--nexus-grey-200);
+  --nexus-border-interactive: var(--nexus-grey-500);
+  --nexus-border-subtle: var(--nexus-grey-100);
+  --nexus-border-accent: var(--nexus-accent-dark-purple);
+  --nexus-border-main: transparent;
+  --nexus-border-control: var(--nexus-border-divider);
+
+  /* Semantic — surface */
+  --nexus-surface-table-header: var(--nexus-grey-50);
+  --nexus-surface-table-row-hover: var(--nexus-grey-100);
+  --nexus-surface-pagination-bar: rgba(200, 208, 218, 0.25);
+  --nexus-surface-selected: var(--nexus-brand-50);
+  --nexus-surface-empty-state: var(--nexus-grey-50);
+  --nexus-surface-stat: var(--nexus-grey-50);
+  --nexus-surface-page: var(--nexus-white);
+  --nexus-surface-tooltip-section: var(--nexus-grey-50);
+  --nexus-surface-track: var(--nexus-grey-200);
+  --nexus-surface-request-list: var(--nexus-surface-page);
+  --nexus-surface-request-list-scroll: var(--nexus-grey-50);
+  --nexus-surface-request-panel: var(--nexus-grey-50);
+  --nexus-surface-shell: var(--nexus-surface-page);
+  --nexus-surface-main: var(--nexus-surface-page);
+  --nexus-surface-control: var(--nexus-white);
+
+  /* Semantic — brand */
+  --nexus-brand-primary: var(--nexus-brand-500);
+
+  /* Semantic — status */
+  --nexus-status-success-solid: var(--nexus-success-500);
+  --nexus-status-success-tint: var(--nexus-success-200);
+  --nexus-status-success-text: var(--nexus-success-800);
+
+  --nexus-status-warning-solid: var(--nexus-warning-500);
+  --nexus-status-warning-tint: var(--nexus-warning-200);
+  --nexus-status-warning-text: var(--nexus-warning-800);
+
+  --nexus-status-danger-solid: var(--nexus-danger-500);
+  --nexus-status-danger-tint: var(--nexus-danger-100);
+  --nexus-status-danger-text: var(--nexus-danger-800);
+  --nexus-status-danger-icon: var(--nexus-status-danger-solid);
+
+  --nexus-status-neutral-tint: var(--nexus-neutral-100);
+  --nexus-status-neutral-text: var(--nexus-neutral-800);
+
+  /* open: a step lighter than neutral — Open vs Closed-Canceled must read as different. */
+  --nexus-status-open-tint: var(--nexus-neutral-50);
+  --nexus-status-open-text: var(--nexus-neutral-800);
+
+  --nexus-status-caution-solid: var(--nexus-caution-500);
+  --nexus-status-caution-tint: var(--nexus-caution-200);
+  --nexus-status-caution-text: var(--nexus-caution-800);
+
+  /* info's tint deliberately equals --nexus-surface-selected-strong (both
+     var(--nexus-brand-100)) — sourced from the sidebar's own selected-state
+     blue, not the general brand ramp, per explicit direction. -text is the
+     closest brand step to 500 that passes AA (5.4:1) on the tint. */
+  --nexus-status-info-solid: var(--nexus-brand-500);
+  --nexus-status-info-tint: var(--nexus-brand-100);
+  --nexus-status-info-text: var(--nexus-brand-800);
+
+  /* Semantic — button */
+  --nexus-button-radius: var(--nexus-radius-6);
+  --nexus-button-padding-x: var(--nexus-spacing-12);
+  --nexus-button-padding-y: var(--nexus-spacing-6);
+  --nexus-button-gap: var(--nexus-spacing-8);
+  --nexus-button-border-width: var(--nexus-border-width-1);
+  --nexus-button-icon-size: var(--nexus-icon-size-20);
+  --nexus-button-text-on-primary: var(--nexus-white);
+  --nexus-button-text-on-secondary: var(--nexus-grey-700);
+  --nexus-button-border: var(--nexus-border-control);
+
+  /* Semantic — selected item (nav, menu, tabs) */
+  --nexus-surface-selected-strong: var(--nexus-brand-100);
+  --nexus-text-selected: var(--nexus-brand-primary);
+
+  /* Semantic — header */
+  --nexus-header-avatar-background: var(--nexus-brand-200);
+  --nexus-header-avatar-radius: var(--nexus-radius-full);
+  --nexus-header-notification-badge-radius: var(--nexus-radius-full);
+
+  /* Semantic — count */
+  --nexus-count-text: var(--nexus-grey-600);
+
+  /* Grid — dashboard column system, sibling to Primitives/Semantic (not nested under either) */
+  --nexus-grid-columns: 12;
+  --nexus-grid-gutter-default: var(--nexus-spacing-16);
+  --nexus-grid-gutter-tight: var(--nexus-spacing-8);
+  --nexus-grid-margin: var(--nexus-spacing-32);
+
+  /* Typography */
+  --nexus-font-family: 'Jost', system-ui, sans-serif;
+  --nexus-font-weight-regular: 400;
+  --nexus-font-weight-medium: 500;
+  --nexus-font-weight-semibold: 600;
+
+  --nexus-typography-body-11-font-size: 11px;
+  --nexus-typography-body-11-line-height: 16px;
+
+  --nexus-typography-body-12-font-size: 12px;
+  --nexus-typography-body-12-line-height: 18px;
+
+  --nexus-typography-body-14-font-size: 14px;
+  --nexus-typography-body-14-line-height: 20px;
+
+  --nexus-typography-subheading-12-font-size: 12px;
+  --nexus-typography-subheading-12-line-height: 18px;
+
+  --nexus-typography-subheading-14-font-size: 14px;
+  --nexus-typography-subheading-14-line-height: 20px;
+
+  --nexus-typography-subheading-16-font-size: 16px;
+  --nexus-typography-subheading-16-line-height: 24px;
+
+  --nexus-typography-title-18-font-size: 18px;
+  --nexus-typography-title-18-line-height: 28px;
+
+  --nexus-typography-heading-20-font-size: 20px;
+  --nexus-typography-heading-20-line-height: 28px;
+
+  --nexus-typography-heading-24-font-size: 24px;
+  --nexus-typography-heading-24-line-height: 32px;
+
+  --nexus-typography-button-label-font-size: 14px;
+  --nexus-typography-button-label-line-height: 20px;
+}
+
+/* Dark theme — semantic overrides only; activated by data-theme="dark"
+   on the root or a wrapper. */
+[data-theme='dark'] {
+  /* Neutrals — surface, text, border, and the neutral parts of state/button/count.
+     Brand, status, and chart colors are not yet themed. */
+  --nexus-surface-page: var(--nexus-dark-950);
+  --nexus-surface-table-header: var(--nexus-dark-850);
+  --nexus-surface-empty-state: var(--nexus-dark-850);
+  --nexus-surface-stat: var(--nexus-dark-935);
+  --nexus-surface-tooltip-section: var(--nexus-dark-850);
+  --nexus-surface-pagination-bar: var(--nexus-dark-850);
+  --nexus-surface-request-list: var(--nexus-dark-925);
+  --nexus-surface-request-list-scroll: var(--nexus-dark-950);
+  --nexus-surface-request-panel: var(--nexus-dark-925);
+  --nexus-surface-shell: var(--nexus-dark-975);
+  --nexus-surface-main: linear-gradient(321deg, var(--nexus-dark-965) -0.02%, var(--nexus-dark-975) 100.02%);
+  --nexus-surface-control: var(--nexus-dark-925);
+  --nexus-surface-table-row-hover: var(--nexus-dark-800);
+  --nexus-surface-selected: var(--nexus-brand-975);
+  --nexus-status-danger-text: var(--nexus-danger-700);
+  /* Trial: alert icon red. */
+  --nexus-status-danger-icon: var(--nexus-danger-700);
+  --nexus-surface-track: var(--nexus-dark-800);
+
+  --nexus-text-primary: var(--nexus-grey-200);
+  --nexus-text-secondary: var(--nexus-grey-500);
+  --nexus-text-disabled: var(--nexus-grey-600);
+  --nexus-text-control: var(--nexus-text-secondary);
+  --nexus-count-text: var(--nexus-grey-400);
+
+  --nexus-border-divider: var(--nexus-dark-800);
+  --nexus-border-subtle: var(--nexus-dark-925);
+  --nexus-border-interactive: var(--nexus-grey-600);
+  --nexus-border-main: var(--nexus-dark-800);
+  --nexus-border-control: var(--nexus-dark-900);
+
+  --nexus-state-hover-on-surface: var(--nexus-dark-900);
+  --nexus-state-active-on-surface: var(--nexus-dark-875);
+  --nexus-state-disabled-background: var(--nexus-dark-900);
+  --nexus-state-disabled-text: var(--nexus-dark-700);
+  --nexus-state-disabled-border: var(--nexus-dark-950);
+
+  --nexus-surface-selected-strong: var(--nexus-dark-925);
+  --nexus-text-selected: var(--nexus-grey-200);
+  --nexus-button-border: var(--nexus-border-control);
+  --nexus-button-text-on-secondary: var(--nexus-text-control);
+}

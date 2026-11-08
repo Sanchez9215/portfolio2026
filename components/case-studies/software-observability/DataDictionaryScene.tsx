@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 import Block from "@/components/Block";
 import LabelBlock from "@/components/LabelBlock";
 import ProcessConnector from "@/components/ProcessConnector";
@@ -549,6 +550,7 @@ export default function DataDictionaryScene({
     const wrap = perspectiveWrapRef.current;
     const table = tableRef.current;
     if (!wrap || !table) return;
+    if (isStaticFinal(wrap)) return;
     const card = wrap.querySelector<HTMLElement>(`.${styles.card}`);
     const headerCells = Array.from(
       table.querySelectorAll<HTMLElement>(`.${styles.headerCell}`),
@@ -630,6 +632,7 @@ export default function DataDictionaryScene({
     const svg = connectorSvgRef.current;
     const section = svg?.parentElement;
     if (!path || !section || connectorPoints.length < 2) return;
+    if (isStaticFinal(svg)) return;
     const length = path.getTotalLength();
     const endY = connectorPoints[connectorPoints.length - 1].y;
     const ctx = gsap.context(() => {

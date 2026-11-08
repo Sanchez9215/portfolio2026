@@ -11,18 +11,6 @@
   padding: var(--xops-spacing-16);
 }
 
-.logoDark {
-  display: none;
-}
-
-:global([data-theme='dark']) .logoLight {
-  display: none;
-}
-
-:global([data-theme='dark']) .logoDark {
-  display: block;
-}
-
 .menu {
   list-style: none;
   margin: 0;

@@ -1,6 +1,9 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Icon from "./Icon";
+import { useConnectedNav } from "./ConnectedNav";
 import styles from "./Sidebar.module.css";
 
 type NavLeafKey =
@@ -79,10 +82,10 @@ export default function Sidebar({
   activeRequestsItem,
   onNavigate,
 }: SidebarProps) {
-  // Routed mode (no onNavigate): every group stays expanded and its header links to
-  // its first screen, so the standalone prototypes connect into one master flow.
-  // Embed mode (onNavigate set) keeps the original active-group-only behavior.
-  const connected = !onNavigate;
+  // Connected mode (inside a ConnectedNavProvider route, never when onNavigate drives an
+  // embed): every group stays expanded and its header links to its first screen, so the
+  // standalone prototypes connect into one master flow. Embeds keep active-group-only.
+  const connected = useConnectedNav() && !onNavigate;
   const softwareExpanded = connected || Boolean(activeSoftwareItem);
   const controlCenterExpanded = connected || Boolean(activeControlCenterItem);
   const requestsExpanded = connected || Boolean(activeRequestsItem);
@@ -90,8 +93,7 @@ export default function Sidebar({
   return (
     <nav className={styles.sidebar} aria-label="Primary">
       <div className={styles.logo}>
-        <img src="/xops/svg/XOPSLogo.svg" alt="XOPS" width={81} height={24} className={styles.logoLight} />
-        <img src="/xops/svg/XOPSLogoDark.svg" alt="XOPS" width={81} height={24} className={styles.logoDark} />
+        <img src="/xops/svg/XOPSLogo.svg" alt="XOPS" width={81} height={24} />
       </div>
       <ul className={styles.menu}>
         <NavGroup

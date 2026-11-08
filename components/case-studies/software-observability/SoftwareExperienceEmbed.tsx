@@ -8,6 +8,7 @@ import { CustomEase } from "gsap/CustomEase";
 import LiveEmbed from "@/components/LiveEmbed";
 import GhostCursor from "./GhostCursor";
 import EmbedBanner from "./EmbedBanner";
+import { isStaticFinal } from "@/components/staticFinalState";
 import { OverviewScreen } from "@/app/work/software-observability/xops-overview/OverviewScreen";
 import { AllSoftwareScreen } from "@/app/work/software-observability/xops-all-software/AllSoftwareScreen";
 import type { SoftwareSubKey } from "@/design-systems/xops/components/Sidebar";
@@ -348,6 +349,15 @@ export default function SoftwareExperienceEmbed({
   // non-null later doesn't by itself retrigger an effect. Look for
   // `canPortal` in each such effect's guard/deps below.
   const [canPortal, setCanPortal] = useState(false);
+
+  // Static final state (Software Observability's design aid): skip the
+  // scripted walkthrough and hand over a live, unlocked embed. Runs before the
+  // phase effects, whose awaits all check takenOverRef.
+  useLayoutEffect(() => {
+    if (!isStaticFinal(wrapperRef.current)) return;
+    takenOverRef.current = true;
+    setLocked(false);
+  }, []);
   useEffect(() => {
     if (!enableExpandedView) return;
     console.log("[embed-expand] canPortal flipping true");

@@ -1,0 +1,58 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--nexus-spacing-12);
+  border-radius: var(--nexus-radius-full);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  white-space: nowrap;
+}
+
+.success {
+  background-color: var(--nexus-status-success-tint);
+  color: var(--nexus-status-success-text);
+}
+
+.warning {
+  background-color: var(--nexus-status-warning-tint);
+  color: var(--nexus-status-warning-text);
+}
+
+.danger {
+  background-color: var(--nexus-status-danger-tint);
+  color: var(--nexus-status-danger-text);
+}
+
+.neutral {
+  background-color: var(--nexus-status-neutral-tint);
+  color: var(--nexus-status-neutral-text);
+}
+
+.caution {
+  background-color: var(--nexus-status-caution-tint);
+  color: var(--nexus-status-caution-text);
+}
+
+.small {
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+}
+
+.info {
+  background-color: var(--nexus-status-info-tint);
+  color: var(--nexus-status-info-text);
+}
+
+/* Icon slot: tight leading edge, 4px between icon and label. */
+.withIcon {
+  gap: var(--nexus-spacing-4);
+  padding-left: var(--nexus-spacing-2);
+  padding-right: var(--nexus-spacing-6);
+}
+
+.open {
+  background-color: var(--nexus-status-open-tint);
+  color: var(--nexus-status-open-text);
+}

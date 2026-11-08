@@ -1,0 +1,94 @@
+.event {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-12);
+  width: 100%;
+  position: relative;
+}
+
+/* Snapped to control-height-medium (32px) — closest existing token to the Figma's 34px chip */
+.dateChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexus-spacing-2);
+  flex-shrink: 0;
+  width: var(--nexus-control-height-medium);
+  height: var(--nexus-control-height-medium);
+  background-color: var(--nexus-surface-stat);
+  border-radius: var(--nexus-radius-4);
+  z-index: 1;
+}
+
+.dateMonth {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  /* Snapped to body-12 — closest token to the Figma's 10px month label */
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: 1;
+  color: var(--nexus-text-secondary);
+  text-align: center;
+}
+
+.dateDay {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: 1;
+  color: var(--nexus-text-primary);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-12);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Snapped to control-height-small (24px) — closest existing token to the Figma's 24px marker */
+.marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--nexus-control-height-small);
+  height: var(--nexus-control-height-small);
+  border-radius: var(--nexus-radius-full);
+  z-index: 1;
+}
+
+.markerIcon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.description {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.infoIcon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+  flex-shrink: 0;
+}

@@ -1,0 +1,56 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexus-spacing-16);
+}
+
+.pill {
+  display: inline-flex;
+  /* Hugs its contents; the group wraps pills onto the next row when they don't fit. */
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+  padding: var(--nexus-spacing-6) var(--nexus-spacing-12) var(--nexus-spacing-6) var(--nexus-spacing-6);
+  border: var(--nexus-border-width-1) solid var(--nexus-border-divider);
+  border-radius: var(--nexus-radius-full);
+  background-color: var(--nexus-white);
+  cursor: pointer;
+}
+
+.pill:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+/* Toggled off — dims the pill so its events read as filtered out without hiding the legend key */
+.inactive {
+  opacity: 0.4;
+}
+
+.dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--nexus-control-height-small);
+  height: var(--nexus-control-height-small);
+  border-radius: var(--nexus-radius-full);
+}
+
+.dotIcon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+}
+
+.label {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+  white-space: nowrap;
+}

@@ -6,6 +6,7 @@ import { Stat } from "../components/Stat";
 import { Legend } from "../components/Legend";
 import { DonutChart } from "../components/DonutChart";
 import { getDataset } from "../data/generate";
+import type { Dataset } from "../data/types";
 import { complianceTotals, atRiskInstances } from "../data/complianceMetrics";
 import { formatCount, formatPercent } from "../lib/format";
 
@@ -14,8 +15,8 @@ import { formatCount, formatPercent } from "../lib/format";
 // compliance card). Same markup and hotspot ids as when it was inline;
 // OverviewLegacy keeps the `compliance-granularity` wrapper around it.
 
-export function CompliancePanel() {
-  const ds = useMemo(() => getDataset(), []);
+export function CompliancePanel({ dataset }: { dataset?: Dataset } = {}) {
+  const ds = useMemo(() => dataset ?? getDataset(), [dataset]);
   const compliance = useMemo(() => complianceTotals(ds), [ds]);
   const atRisk = useMemo(() => atRiskInstances(ds), [ds]);
   // Prototype-one taxonomy: 3 buckets, not the detailed 5-state model later prototypes

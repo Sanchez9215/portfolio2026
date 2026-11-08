@@ -1,0 +1,31 @@
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--nexus-white);
+  border: var(--nexus-border-width-1) solid var(--nexus-grey-100);
+  border-radius: var(--nexus-radius-6);
+}
+
+.small {
+  width: var(--nexus-logo-tile-size-small);
+  height: var(--nexus-logo-tile-size-small);
+}
+
+.medium {
+  width: var(--nexus-logo-tile-size-medium);
+  height: var(--nexus-logo-tile-size-medium);
+}
+
+.large {
+  width: var(--nexus-logo-tile-size-large);
+  height: var(--nexus-logo-tile-size-large);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -11,6 +11,7 @@ import Block from "@/components/Block";
 import styles from "@/app/work/software-observability/software-observability.module.css";
 import { BRIDGE_TIP_VIEWPORT_POSITION } from "./bridgeScroll";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -204,6 +205,29 @@ export default function InsightsGoalsContent() {
 
     layout();
     window.addEventListener("resize", layout);
+
+    // Static final state: spine fully drawn and every row shown, no triggers.
+    if (isStaticFinal(sectionEl)) {
+      gsap.set(
+        [0, 1, 2].flatMap((i) => [
+          badgeEls[i],
+          rightConnEls[i],
+          leftConnEls[i],
+          rightExtEls[i],
+          leftExtEls[i],
+          insightItemRefs.current[i],
+          goalItemRefs.current[i],
+        ]),
+        { opacity: 1 },
+      );
+      const observer = new ResizeObserver(layout);
+      observer.observe(sectionEl);
+      document.fonts?.ready?.then(layout);
+      return () => {
+        window.removeEventListener("resize", layout);
+        observer.disconnect();
+      };
+    }
 
     const ctx = gsap.context(() => {
       const length = () => spineEl.getTotalLength();

@@ -1,0 +1,127 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--nexus-spacing-12) var(--nexus-spacing-16);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  border-radius: var(--nexus-radius-6);
+  cursor: pointer;
+  padding: 0;
+}
+
+.iconButton:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.iconButton:active {
+  background-color: var(--nexus-state-active-on-surface);
+}
+
+.iconButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+  width: 320px;
+  padding: var(--nexus-spacing-6) var(--nexus-spacing-12);
+  border: var(--nexus-border-width-1) solid var(--nexus-border-control);
+  border-radius: var(--nexus-radius-6);
+}
+
+.searchPlaceholder {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-disabled);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-32);
+}
+
+.notificationWrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 var(--nexus-spacing-4);
+  border-radius: var(--nexus-header-notification-badge-radius);
+  background-color: var(--nexus-status-danger-solid);
+  color: var(--nexus-white);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--nexus-header-avatar-radius);
+  background-color: var(--nexus-header-avatar-background);
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--nexus-header-avatar-radius);
+  object-fit: cover;
+}
+
+.onlineDot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--nexus-radius-full);
+  background-color: var(--nexus-status-success-solid);
+  border: var(--nexus-border-width-1) solid var(--nexus-white);
+}
+
+.userName {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}

@@ -1,0 +1,14 @@
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-6);
+}
+
+.text {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}

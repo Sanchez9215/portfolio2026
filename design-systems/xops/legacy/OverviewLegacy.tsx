@@ -22,6 +22,7 @@ import {
 } from "../data/metrics";
 import { formatCount, formatCurrency, formatPercent } from "../lib/format";
 import { topNonCompliantTitles } from "../data/complianceMetrics";
+import { scopedDataset, scopeOptions, normalizeScope, NO_SCOPE, type Scope } from "../data/scope";
 import { AlertsPanel } from "./AlertsPanel";
 import { CompliancePanel } from "./CompliancePanel";
 import { LifecycleStagePanel, STAGE_ALERTS, STAGE_LABELS, softwareCell, type StageValue } from "./LifecycleStagePanel";
@@ -34,8 +35,6 @@ import styles from "./OverviewLegacy.module.css";
 // scoped to this file or design-systems/xops/legacy/, never the shared components tree.
 
 export type { StageValue };
-
-const filterOptions = { region: ["Global", "NA", "EMEA", "APAC", "LATAM"] };
 
 export interface OverviewLegacyProps {
   /** Overrides internal alertsOpen state when set — lets the hotspot narrative drive the modal open/closed. Button click still works normally when omitted. */
@@ -55,7 +54,12 @@ export interface OverviewLegacyProps {
 }
 
 export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showLogos = true, onNavigate, onStageChange }: OverviewLegacyProps = {}) {
-  const ds = useMemo(() => getDataset(), []);
+  const baseDs = useMemo(() => getDataset(), []);
+  const [scope, setScope] = useState<Scope>(NO_SCOPE);
+  const ds = useMemo(() => scopedDataset(baseDs, scope), [baseDs, scope]);
+  const options = useMemo(() => scopeOptions(baseDs, scope), [baseDs, scope]);
+  const changeScope = (patch: Partial<Scope>) =>
+    setScope((prev) => normalizeScope(baseDs, { ...prev, ...patch }));
   const allProducts = useMemo(() => productSummaries(ds), [ds]);
   const openSourceRows = useMemo(() => openSourceProducts(ds), [ds]);
   const evaluationRows = useMemo(() => evaluationProducts(ds), [ds]);
@@ -125,26 +129,6 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
     };
   }, [totals]);
 
-  // Cost Center / Business Unit / Department option lists — real org taxonomy from
-  // ds.config, not modeled per-row filters (the row set itself isn't refiltered on change).
-  const costCenterNames = useMemo(
-    () => ["All", ...ds.config.costCenters.map((c) => c.name)],
-    [ds],
-  );
-  const businessUnitNames = useMemo(
-    () => ["All", ...Array.from(new Set(ds.config.departments.map((d) => d.parentOrg)))],
-    [ds],
-  );
-  const departmentNames = useMemo(
-    () => ["All", ...ds.config.departments.map((d) => d.departmentName)],
-    [ds],
-  );
-
-  const [region, setRegion] = useState("Global");
-  const [costCenter, setCostCenter] = useState("all");
-  const [businessUnit, setBusinessUnit] = useState("all");
-  const [department, setDepartment] = useState("all");
-
   const [stage, setStage] = useState<StageValue>("provisioning");
   const [alertsOpen, setAlertsOpen] = useState(false);
 
@@ -173,9 +157,6 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage]);
 
-  const dropdownOptions = (values: string[]): DropdownOption[] =>
-    values.map((v) => ({ value: v.toLowerCase(), label: v }));
-
   return (
     <div style={{ display: "flex", minHeight: "100vh", backgroundColor: "var(--xops-grey-50)" }}>
       <Sidebar activeSoftwareItem="overview" onNavigate={onNavigate} />
@@ -202,9 +183,9 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                 <div className={styles.filterField}>
                   <span className={styles.filterLabel}>Region</span>
                   <Dropdown
-                    value={region.toLowerCase()}
-                    options={dropdownOptions(filterOptions.region)}
-                    onChange={(v) => setRegion(v)}
+                    value={scope.region}
+                    options={options.regions}
+                    onChange={(v) => changeScope({ region: v })}
                     ariaLabel="Filter by region"
                     openDirection="down"
                     className={styles.filterDropdown}
@@ -215,9 +196,9 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                 <div className={styles.filterField}>
                   <span className={styles.filterLabel}>Cost Center</span>
                   <Dropdown
-                    value={costCenter}
-                    options={dropdownOptions(costCenterNames)}
-                    onChange={(v) => setCostCenter(v)}
+                    value={scope.costCenter}
+                    options={options.costCenters}
+                    onChange={(v) => changeScope({ costCenter: v })}
                     ariaLabel="Filter by cost center"
                     openDirection="down"
                     className={styles.filterDropdown}
@@ -227,9 +208,9 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                 <div className={styles.filterField}>
                   <span className={styles.filterLabel}>Business Unit</span>
                   <Dropdown
-                    value={businessUnit}
-                    options={dropdownOptions(businessUnitNames)}
-                    onChange={(v) => setBusinessUnit(v)}
+                    value={scope.businessUnit}
+                    options={options.businessUnits}
+                    onChange={(v) => changeScope({ businessUnit: v })}
                     ariaLabel="Filter by business unit"
                     openDirection="down"
                     className={styles.filterDropdown}
@@ -239,9 +220,9 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                 <div className={styles.filterField}>
                   <span className={styles.filterLabel}>Department</span>
                   <Dropdown
-                    value={department}
-                    options={dropdownOptions(departmentNames)}
-                    onChange={(v) => setDepartment(v)}
+                    value={scope.department}
+                    options={options.departments}
+                    onChange={(v) => changeScope({ department: v })}
                     ariaLabel="Filter by department"
                     openDirection="down"
                     className={styles.filterDropdown}
@@ -430,13 +411,13 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                 what's explicitly out of scope this round. */}
             <GridItem colSpan={5} style={{ alignSelf: "start" }}>
               <div data-hotspot="compliance-granularity" ref={complianceRef}>
-              <CompliancePanel />
+              <CompliancePanel dataset={ds} />
               </div>
             </GridItem>
 
             <GridItem colSpan={7}>
-              <div style={{ height: complianceHeight ?? undefined, overflow: "hidden" }}>
-                <Card title="Top 10 Non-Compliant Software by Instance" hotspotId="top-non-compliant">
+              <div style={{ height: complianceHeight ?? undefined }}>
+                <Card title="Top 10 Non-Compliant Software by Instance" hotspotId="top-non-compliant" className={styles.fitCard}>
                   <div className={styles.tableOutline}>
                     <Table
                       chrome={false}
@@ -463,6 +444,7 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
             {/* Stage pills + toolbar + main table */}
             <GridItem colSpan={12}>
               <LifecycleStagePanel
+                dataset={ds}
                 stage={stage}
                 onStageChange={setStage}
                 onOpenAlerts={() => setAlertsOpen(true)}

@@ -1,0 +1,24 @@
+/* Docs chrome only — all values come from Nexus tokens. */
+body { margin: 0; background: var(--nexus-surface-page); color: var(--nexus-text-primary); font-family: var(--nexus-font-family); }
+.docs-shell { display: flex; min-height: 100vh; }
+.docs-nav { width: 240px; flex-shrink: 0; padding: var(--nexus-spacing-24); border-right: var(--nexus-border-width-1) solid var(--nexus-border-divider); }
+.docs-nav h2 { font-size: 12px; text-transform: uppercase; color: var(--nexus-text-secondary); margin: var(--nexus-spacing-24) 0 var(--nexus-spacing-8); }
+.docs-nav ul { list-style: none; margin: 0; padding: 0; }
+.docs-nav a { display: block; padding: var(--nexus-spacing-8) 0; color: var(--nexus-text-primary); text-decoration: none; }
+.docs-nav a:hover { color: var(--nexus-text-secondary); }
+.docs-brand { font-weight: 600; font-size: 20px; }
+.docs-main { flex: 1; padding: var(--nexus-spacing-48) var(--nexus-spacing-64); max-width: 960px; }
+.docs-main h1 { margin: 0 0 var(--nexus-spacing-16); }
+.docs-main p { color: var(--nexus-text-secondary); }
+
+/* Wireframe primitives */
+.docs-main h2 { margin: var(--nexus-spacing-48) 0 var(--nexus-spacing-16); }
+.docs-main h3 { margin: var(--nexus-spacing-24) 0 var(--nexus-spacing-8); font-size: 14px; color: var(--nexus-text-secondary); }
+.wf-box { border: var(--nexus-border-width-1) dashed var(--nexus-border-divider); border-radius: var(--nexus-radius-6); color: var(--nexus-text-secondary); font-size: 13px; }
+.wf-block { padding: var(--nexus-spacing-16); margin-bottom: var(--nexus-spacing-8); }
+.wf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--nexus-spacing-16); }
+.wf-swatch { padding: var(--nexus-spacing-8); }
+.wf-chip { height: 48px; margin-bottom: var(--nexus-spacing-8); border: var(--nexus-border-width-1) dashed var(--nexus-border-divider); border-radius: var(--nexus-radius-4); }
+.wf-line { padding: var(--nexus-spacing-2) 0; }
+.wf-ramp { display: grid; grid-template-columns: repeat(10, 1fr); gap: var(--nexus-spacing-8); }
+.wf-ramp-step { padding: var(--nexus-spacing-8); min-height: 72px; font-size: 11px; }

@@ -6,7 +6,9 @@
 
 /* section.introduction — grid container */
 .introduction {
-  padding-block: var(--spacing-3xl) var(--spacing-5xl);
+  /* --intro-padding-bottom: opt-in hook so one page can shorten the bottom
+     padding without touching the other case studies. */
+  padding-block: var(--spacing-3xl) var(--intro-padding-bottom, var(--spacing-5xl));
   row-gap: var(--spacing-5xl);
 }
 

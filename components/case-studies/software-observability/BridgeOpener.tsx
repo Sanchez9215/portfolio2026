@@ -10,9 +10,10 @@ import { BRIDGE_TIP_VIEWPORT_POSITION } from "./bridgeScroll";
 import {
   BURST_RAYS,
   BURST_RAY_STROKE_WIDTH,
-  BURST_VIEWBOX,
+  BURST_BOUNDS,
 } from "./bridge-burst-rays";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +26,18 @@ const RAY_SWEEP_ORDER = BURST_RAYS.map(
   (_, step) =>
     (RAY_SWEEP_START - step + BURST_RAYS.length) % BURST_RAYS.length
 );
+
+// TEMP: true shows the burst filled in (every ray lit) with no scroll
+// animation. Set false to restore the scroll-driven sweep.
+const BURST_FINAL_STATE = true;
+
+// The snake grows out of the "Working Backwards" label, this far (--spacing-md)
+// from the end of its text, runs to the section's centre, bends down (corner
+// radius --spacing-xl) and stops this far (--spacing-sm) above the bridge
+// cards' header, where BridgeCards' own stem takes over.
+const LABEL_LINE_GAP = 16;
+const SNAKE_CORNER_RADIUS = 32;
+const SNAKE_END_GAP = 8;
 
 // Each list title / item fades in as the line tip reaches its centre.
 const REVEAL_FADE_SECONDS = 0.3;
@@ -50,6 +63,8 @@ const CORE_ROLES = [
 export default function BridgeOpener() {
   const rootRef = useRef<HTMLDivElement>(null);
   const burstRef = useRef<SVGSVGElement>(null);
+  const snakeRef = useRef<SVGSVGElement>(null);
+  const snakePathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -58,8 +73,26 @@ export default function BridgeOpener() {
     // DOM order is reading order: question titles/items, then the roles.
     const items = root.querySelectorAll<HTMLElement>(`.${styles.reveal}`);
     const burst = burstRef.current;
-    const ctx = gsap.context(() => {
+
+    // Static final state: every ray lit, every list title/item shown.
+    if (isStaticFinal(root)) {
       if (burst) {
+        const lit = getComputedStyle(document.documentElement)
+          .getPropertyValue("--color-grey-500")
+          .trim();
+        gsap.set(burst.querySelectorAll("line"), { stroke: lit });
+      }
+      gsap.set(items, { opacity: 1 });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      if (burst && BURST_FINAL_STATE) {
+        const lit = getComputedStyle(document.documentElement)
+          .getPropertyValue("--color-grey-500")
+          .trim();
+        gsap.set(burst.querySelectorAll("line"), { stroke: lit });
+      } else if (burst) {
         // Rays start in the card color and light to grey-500 as the burst
         // scrolls in. Token values are read off :root so the tween runs on
         // real colors.
@@ -106,17 +139,98 @@ export default function BridgeOpener() {
     return () => ctx.revert();
   }, []);
 
+  // Snake: starts LABEL_LINE_GAP right of the label's text, level with its
+  // middle, runs to the opener's centre, bends down and ends SNAKE_END_GAP above
+  // the bridge cards. Measured from the real label and cards, and drawn along
+  // its length as the page scrolls: it starts when the label reaches the shared
+  // tip point and finishes when its end does, so BridgeCards' stem picks up
+  // exactly where it stops.
+  useEffect(() => {
+    const root = rootRef.current;
+    const svg = snakeRef.current;
+    const path = snakePathRef.current;
+    const section = root?.closest("section");
+    const label = root?.querySelector<HTMLElement>(
+      "[data-bridge-question] > span"
+    );
+    const cards = section?.querySelector<HTMLElement>("[data-bridge-cards]");
+    if (!root || !svg || !path || !section || !label || !cards) return;
+
+    let length = 0;
+    const layout = () => {
+      const rootRect = root.getBoundingClientRect();
+      const labelRect = label.getBoundingClientRect();
+      const cardsRect = cards.getBoundingClientRect();
+      const startX = labelRect.right - rootRect.left + LABEL_LINE_GAP;
+      const startY = labelRect.top + labelRect.height / 2 - rootRect.top;
+      const centreX = rootRect.width / 2;
+      const endY = cardsRect.top - rootRect.top - SNAKE_END_GAP;
+      const radius = Math.max(
+        0,
+        Math.min(SNAKE_CORNER_RADIUS, centreX - startX, endY - startY)
+      );
+      svg.setAttribute("width", `${rootRect.width}`);
+      svg.setAttribute("height", `${Math.max(0, endY)}`);
+      path.setAttribute(
+        "d",
+        `M ${startX} ${startY} H ${centreX - radius} A ${radius} ${radius} 0 0 1 ${centreX} ${startY + radius} V ${endY}`
+      );
+      length = path.getTotalLength();
+      path.style.strokeDasharray = `${length}`;
+    };
+    layout();
+
+    const resizeObserver = new ResizeObserver(layout);
+    resizeObserver.observe(section);
+    document.fonts?.ready?.then(layout);
+
+    if (isStaticFinal(root)) {
+      path.style.strokeDashoffset = "0";
+      return () => resizeObserver.disconnect();
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        path,
+        { strokeDashoffset: () => length },
+        {
+          strokeDashoffset: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: label,
+            start: `center ${BRIDGE_TIP_VIEWPORT_POSITION}`,
+            endTrigger: cards,
+            end: `top-=${SNAKE_END_GAP} ${BRIDGE_TIP_VIEWPORT_POSITION}`,
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    }, root);
+
+    scheduleScrollTriggerRefresh();
+    return () => {
+      resizeObserver.disconnect();
+      ctx.revert();
+    };
+  }, []);
+
   return (
     <div
       ref={rootRef}
       className={styles.opener}
       data-bridge-opener="true"
+      style={
+        {
+          "--burst-side": BURST_BOUNDS.size,
+        } as React.CSSProperties
+      }
     >
       <div className={styles.burstStage}>
         <svg
           ref={burstRef}
           className={styles.burst}
-          viewBox={`0 0 ${BURST_VIEWBOX.width} ${BURST_VIEWBOX.height}`}
+          viewBox={`${BURST_BOUNDS.x} ${BURST_BOUNDS.y} ${BURST_BOUNDS.size} ${BURST_BOUNDS.size}`}
           aria-hidden="true"
         >
           {BURST_RAYS.map(([x1, y1, x2, y2], index) => (
@@ -130,6 +244,10 @@ export default function BridgeOpener() {
             />
           ))}
         </svg>
+      </div>
+        <svg ref={snakeRef} className={styles.snake} aria-hidden="true">
+          <path ref={snakePathRef} />
+        </svg>
         <div className={styles.question} data-bridge-question="true">
           <Label size="lg">Working Backwards</Label>
           <Block size="2xl" color="secondary">
@@ -137,6 +255,8 @@ export default function BridgeOpener() {
             optimized spend?
           </Block>
         </div>
+      {/* The two lists (fundamental questions, core roles) are hidden for now,
+          not deleted:
       <div className={styles.questionList}>
         <Label size="lg" className={styles.reveal}>
           The Fundamental Questions
@@ -163,7 +283,7 @@ export default function BridgeOpener() {
           ))}
         </ul>
       </div>
-      </div>
+      */}
     </div>
   );
 }

@@ -1,0 +1,27 @@
+/* Sticky: the current date stays pinned while its rows scroll under it, until the next date takes over. */
+.bar {
+  position: sticky;
+  top: var(--nexus-spacing-8);
+  z-index: 1;
+  /* The 8px strip above the bar (::before) hides rows scrolling under it; this margin gives it its own space, so it
+     never covers the bottom of the row or group above. */
+  margin-top: var(--nexus-spacing-8);
+  padding: var(--nexus-spacing-8);
+  border-radius: var(--nexus-radius-6);
+  background-color: var(--nexus-surface-stat);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--nexus-spacing-8));
+  right: 0;
+  left: 0;
+  height: var(--nexus-spacing-8);
+  background-color: var(--nexus-surface-page);
+}

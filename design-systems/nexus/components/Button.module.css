@@ -1,0 +1,181 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexus-button-gap);
+  height: var(--nexus-control-height-medium);
+  padding-inline: var(--nexus-button-padding-x);
+  border-radius: var(--nexus-button-radius);
+  border: var(--nexus-button-border-width) solid transparent;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-button-label-font-size);
+  line-height: var(--nexus-typography-button-label-line-height);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width)
+    var(--nexus-state-focus-ring);
+}
+
+.button:disabled {
+  background-color: var(--nexus-state-disabled-background);
+  color: var(--nexus-state-disabled-text);
+  border-color: var(--nexus-state-disabled-border);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.primary {
+  background-color: var(--nexus-brand-primary);
+  color: var(--nexus-button-text-on-primary);
+}
+
+.primary:hover {
+  background-color: var(--nexus-state-hover-on-brand);
+}
+
+.primary:active {
+  background-color: var(--nexus-state-active-on-brand);
+}
+
+.secondary {
+  background-color: var(--nexus-surface-control);
+  color: var(--nexus-button-text-on-secondary);
+  border-color: var(--nexus-button-border);
+}
+
+.secondary:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.secondary:active {
+  background-color: var(--nexus-state-active-on-surface);
+}
+
+.text,
+.text-secondary {
+  background-color: transparent;
+  color: var(--nexus-text-primary);
+  border-color: transparent;
+  padding-inline: var(--nexus-spacing-12);
+}
+
+.text:hover,
+.text-secondary:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.text:active,
+.text-secondary:active {
+  background-color: var(--nexus-state-active-on-surface);
+}
+
+.text:disabled,
+.text-secondary:disabled {
+  background-color: transparent;
+  color: var(--nexus-state-disabled-text);
+  border-color: transparent;
+}
+
+/* Same shape as `text`, label and icon in the secondary text color. */
+.text-secondary {
+  color: var(--nexus-text-secondary);
+}
+
+.link {
+  background-color: transparent;
+  color: var(--nexus-brand-primary);
+  border-color: transparent;
+  padding-inline: var(--nexus-spacing-12);
+}
+
+.link:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.link:active {
+  background-color: var(--nexus-state-active-on-surface);
+}
+
+.link:disabled {
+  background-color: transparent;
+  color: var(--nexus-state-disabled-text);
+  border-color: transparent;
+}
+
+/* True inline link — flows as text within a sentence rather than reading as a discrete
+   control, so it drops button chrome (fixed height/padding) regardless of size and uses
+   underline-on-hover instead of a hover background pill. */
+.inline-link {
+  display: inline;
+  height: auto;
+  padding: 0;
+  background-color: transparent;
+  color: var(--nexus-brand-primary);
+  border-color: transparent;
+}
+
+.inline-link:hover {
+  text-decoration: underline;
+}
+
+.inline-link:active {
+  background-color: transparent;
+}
+
+.inline-link:disabled {
+  background-color: transparent;
+  color: var(--nexus-state-disabled-text);
+  border-color: transparent;
+}
+
+.iconOnly {
+  padding: 0;
+  width: var(--nexus-control-height-medium);
+}
+
+.xsmall {
+  height: auto;
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+}
+
+/* A "true" link at xsmall drops the button chrome entirely — no padding, no hover
+   background pill — since a link this small should read as inline text, not a control. */
+.link.xsmall {
+  padding-inline: 0;
+}
+
+.link.xsmall:hover,
+.link.xsmall:active {
+  background-color: transparent;
+}
+
+.small {
+  height: var(--nexus-control-height-small);
+}
+
+.small.iconOnly {
+  width: var(--nexus-control-height-small);
+}
+
+.large {
+  height: var(--nexus-control-height-large);
+}
+
+.large.iconOnly {
+  width: var(--nexus-control-height-large);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nexus-button-icon-size);
+  height: var(--nexus-button-icon-size);
+  flex-shrink: 0;
+}

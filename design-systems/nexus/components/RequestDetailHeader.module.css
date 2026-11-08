@@ -1,0 +1,46 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+  font-family: var(--nexus-font-family);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-4);
+}
+
+.id {
+  margin: 0;
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-title-18-font-size);
+  line-height: var(--nexus-typography-title-18-line-height);
+  color: var(--nexus-text-primary);
+}
+
+/* One step up from the runbook name under a request in the list (body-12 there). */
+.runbookName {
+  margin: 0;
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+/* The trigger sits at the right edge, so its menu opens right-aligned. */
+.actions > ul {
+  right: 0;
+  left: auto;
+}
+
+.tiles {
+  display: flex;
+  gap: var(--nexus-spacing-8);
+}

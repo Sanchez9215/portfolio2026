@@ -1,0 +1,47 @@
+.breadcrumb {
+  font-family: var(--nexus-font-family);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+}
+
+.link,
+.current {
+  margin: 0;
+  padding: 0;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-title-18-font-size);
+  line-height: var(--nexus-typography-title-18-line-height);
+  white-space: nowrap;
+}
+
+.link {
+  border: none;
+  background: none;
+  color: var(--nexus-brand-primary);
+  cursor: pointer;
+}
+
+/* Underline on hover, the same affordance as the inline-link button variant. */
+.link:hover {
+  text-decoration: underline;
+}
+
+.current {
+  color: var(--nexus-text-primary);
+}
+
+.separator {
+  margin: 0 var(--nexus-spacing-4);
+}

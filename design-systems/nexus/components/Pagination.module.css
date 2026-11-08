@@ -1,0 +1,75 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--nexus-spacing-12) var(--nexus-spacing-16);
+  background-color: var(--nexus-surface-pagination-bar);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 0 0 var(--nexus-radius-12) var(--nexus-radius-12);
+  font-family: var(--nexus-font-family);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.label {
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+.rangeText {
+  display: flex;
+  gap: var(--nexus-spacing-8);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-16);
+}
+
+.pageGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.pageInput {
+  width: 3ch;
+  height: var(--nexus-control-height-small);
+  padding-inline: var(--nexus-spacing-4);
+  text-align: center;
+  background-color: var(--nexus-white);
+  border: var(--nexus-border-width-1) solid var(--nexus-border-control);
+  border-radius: var(--nexus-radius-6);
+  font-family: var(--nexus-font-family);
+  font-size: var(--nexus-typography-body-12-font-size);
+  color: var(--nexus-text-primary);
+}
+
+.pageInput:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+.pageInput:disabled {
+  background-color: var(--nexus-state-disabled-background);
+  color: var(--nexus-state-disabled-text);
+  border-color: var(--nexus-state-disabled-border);
+}
+
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-16);
+}

@@ -9,7 +9,7 @@
 .md { font-size: var(--text-body-md-size); line-height: var(--text-body-md-lh); letter-spacing: var(--text-body-md-ls); }
 .lg { font-size: var(--text-body-lg-size); line-height: var(--text-body-lg-lh); letter-spacing: var(--text-body-lg-ls); }
 .xl { font-size: var(--text-body-xl-size); line-height: var(--text-body-xl-lh); letter-spacing: var(--text-body-xl-ls); }
-.size2xl { font-size: var(--text-body-2xl-size); line-height: var(--text-body-2xl-lh); letter-spacing: var(--text-body-2xl-ls); }
+.size2xl { font-size: var(--block-2xl-size, var(--text-body-2xl-size)); line-height: var(--block-2xl-lh, var(--text-body-2xl-lh)); letter-spacing: var(--block-2xl-ls, var(--text-body-2xl-ls)); }
 
 .primary   { color: var(--text-primary); }
 .secondary { color: var(--text-secondary); }

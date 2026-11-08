@@ -8,6 +8,7 @@ import Block from "@/components/Block";
 import ImgCard from "@/components/ImgCard";
 import styles from "@/app/work/software-observability/software-observability.module.css";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { isStaticFinal } from "@/components/staticFinalState";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,6 +66,7 @@ export default function GeneratingEventsContent() {
       ? (Array.from(imagesRef.current.children) as HTMLElement[])
       : [];
     if (!detailEl || !introEl || imageEls.length === 0) return;
+    if (isStaticFinal(detailEl)) return;
 
     const ctx = gsap.context(() => {
       gsap.set([detailEl, introEl, ...imageEls], { opacity: 0, y: 16 });
@@ -153,6 +155,8 @@ export default function GeneratingEventsContent() {
         `M${centerX} 0V${pivotY - r}A${r} ${r} 0 0 0 ${centerX + r} ${pivotY}` +
           `H${badgeX - r}A${r} ${r} 0 0 1 ${badgeX} ${pivotY + r}V${lastY}`,
       );
+      // Static final state: the path as built, no dash/reveal setup.
+      if (isStaticFinal(sectionEl)) return;
       const length = pathEl.getTotalLength();
       const total = length;
       gsap.set(pathEl, { strokeDasharray: length, strokeDashoffset: length });

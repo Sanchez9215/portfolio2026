@@ -1,0 +1,134 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  font-family: var(--nexus-font-family);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--nexus-spacing-4));
+  left: 0;
+  z-index: 10;
+  padding: var(--nexus-spacing-12);
+  background-color: var(--nexus-white);
+  border: var(--nexus-border-width-1) solid var(--nexus-border-divider);
+  border-radius: var(--nexus-radius-6);
+  box-shadow: var(--nexus-elevation-1);
+}
+
+.monthBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--nexus-spacing-8);
+}
+
+.monthTitle {
+  font-size: var(--nexus-typography-subheading-14-font-size);
+  line-height: var(--nexus-typography-subheading-14-line-height);
+  font-weight: var(--nexus-font-weight-medium);
+  color: var(--nexus-text-primary);
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nexus-control-height-medium);
+  height: var(--nexus-control-height-medium);
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--nexus-radius-6);
+  cursor: pointer;
+}
+
+.navButton:hover:not(:disabled) {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.navButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+.navButton:disabled {
+  cursor: not-allowed;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, var(--nexus-control-height-medium));
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nexus-control-height-medium);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nexus-control-height-medium);
+  height: var(--nexus-control-height-medium);
+  padding: 0;
+  background: none;
+  border: var(--nexus-border-width-1) solid transparent;
+  border-radius: var(--nexus-radius-6);
+  font-family: var(--nexus-font-family);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+  cursor: pointer;
+}
+
+.day:hover:not(:disabled) {
+  background-color: var(--nexus-state-hover-on-surface);
+}
+
+.day:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nexus-state-focus-ring-width) var(--nexus-state-focus-ring);
+}
+
+.day:disabled {
+  color: var(--nexus-state-disabled-text);
+  cursor: not-allowed;
+}
+
+.dayOutside {
+  color: var(--nexus-text-disabled);
+  cursor: default;
+}
+
+.dayToday {
+  border-color: var(--nexus-brand-primary);
+}
+
+.dayInRange {
+  background-color: var(--nexus-surface-selected);
+  border-radius: 0;
+}
+
+.dayInRange:hover:not(:disabled) {
+  background-color: var(--nexus-surface-selected);
+}
+
+.dayEdge,
+.dayEdge:hover:not(:disabled) {
+  background-color: var(--nexus-brand-primary);
+  color: var(--nexus-text-inverse);
+  border-radius: var(--nexus-radius-6);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--nexus-spacing-8);
+}

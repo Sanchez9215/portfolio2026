@@ -1,0 +1,85 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: var(--nexus-border-width-1) solid var(--nexus-border-subtle);
+  border-radius: var(--nexus-radius-12);
+  font-family: var(--nexus-font-family);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--nexus-spacing-16);
+  border-bottom: var(--nexus-border-width-1) solid var(--nexus-border-subtle);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+.scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-2);
+  flex: 1 1 auto;
+  min-height: 0;
+  /* The right 8px is the scrollbar's own gutter (reserved even when nothing overflows), so the thumb sits centered in it. */
+  padding-inline: var(--nexus-spacing-2) 0;
+  background-color: var(--nexus-surface-request-list-scroll);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border-radius: 0 0 var(--nexus-radius-6) var(--nexus-radius-6);
+}
+
+/* An 8px scrollbar with a 4px thumb: a 2px transparent border on each side insets it. Not combined with the standard
+   scrollbar-width/-color properties, which would make Chrome ignore these. */
+.scroll::-webkit-scrollbar {
+  width: var(--nexus-spacing-8);
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  border: var(--nexus-spacing-2) solid transparent;
+  border-radius: var(--nexus-radius-full);
+  background-color: var(--nexus-grey-400);
+  background-clip: padding-box;
+}
+
+/* Sticky at the top of the scroll area and pulled out of flow, so it overlays the first visible item. */
+.scrollFade {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  height: var(--nexus-spacing-32);
+  margin-bottom: calc(-1 * var(--nexus-spacing-32));
+  background: linear-gradient(to bottom, var(--nexus-brand-50), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.scrollFadeVisible {
+  opacity: 1;
+}
+
+/* The 8px above the first request is its own margin, not padding on the scroll area, so the gradient above it sits flush
+   to the bottom of the heading. */
+.scrollFade + * {
+  margin-top: var(--nexus-spacing-2);
+}
+
+/* After the last request; stretches the list's width, like the requests above it. */
+.loadOlder {
+  flex: none;
+  margin-block: var(--nexus-spacing-8);
+}

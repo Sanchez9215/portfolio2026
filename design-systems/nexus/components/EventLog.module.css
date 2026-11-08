@@ -1,0 +1,169 @@
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-16);
+  width: 100%;
+  font-family: var(--nexus-font-family);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-8);
+}
+
+.headerInline {
+  /* No filter row in an item's drill-down: the heading and the expand button share one row. */
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  margin: 0;
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-subheading-16-font-size);
+  line-height: var(--nexus-typography-subheading-16-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.controls {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* Without the filter, the expand button stays at the right edge. */
+.controlsEnd {
+  justify-content: flex-end;
+}
+
+/* Collapsed: shows eight event rows (two text-line heights' worth of padding each), scrolls beyond.
+   Columns size to content and line up across rows via subgrid — no fixed widths. */
+.events {
+  display: grid;
+  grid-template-columns: max-content max-content max-content 1fr;
+  column-gap: var(--nexus-spacing-16);
+  align-content: start;
+  max-height: calc(8 * (var(--nexus-typography-body-14-line-height) + 2 * var(--nexus-spacing-8)));
+  margin: 0;
+  padding: 0 var(--nexus-spacing-8) var(--nexus-spacing-8);
+  list-style: none;
+  overflow-y: auto;
+  border: var(--nexus-border-width-1) solid var(--nexus-border-subtle);
+  border-radius: var(--nexus-radius-14);
+}
+
+.expanded {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.events > :first-child {
+  margin-top: var(--nexus-spacing-8);
+}
+
+/* The date bar (DateBar) spans every column of the list's grid. */
+.date {
+  grid-column: 1 / -1;
+}
+
+.event {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: var(--nexus-spacing-12) var(--nexus-spacing-8);
+  border-radius: var(--nexus-radius-6);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+}
+
+.exception {
+  background-color: var(--nexus-status-danger-tint);
+}
+
+.warning {
+  background-color: var(--nexus-status-warning-tint);
+}
+
+/* The next planned event: its text reads as not happened yet. */
+.next .lane,
+.next .time,
+.next .title {
+  color: var(--nexus-text-disabled);
+}
+
+.next .dotCell::before {
+  /* The spine runs through the history only. */
+  display: none;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+  margin-right: var(--nexus-spacing-16);
+}
+
+.lane {
+  font-weight: var(--nexus-font-weight-medium);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+.time {
+  text-align: right;
+  font-weight: var(--nexus-font-weight-regular);
+  color: var(--nexus-text-secondary);
+  white-space: nowrap;
+}
+
+/* The spine: each row draws its own segment through the dot column, so the line runs
+   unbroken from row to row (the date bar sits over it). */
+.dotCell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--nexus-icon-size-20);
+}
+
+.dotCell::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--nexus-spacing-12));
+  bottom: calc(-1 * var(--nexus-spacing-12));
+  left: 50%;
+  border-left: var(--nexus-border-width-1) solid var(--nexus-border-divider);
+}
+
+.dot {
+  position: relative;
+  width: var(--nexus-spacing-8);
+  height: var(--nexus-spacing-8);
+  /* Same diamond as the orchestration graph's events: the square turned 45°. */
+  transform: rotate(45deg);
+}
+
+.title {
+  font-weight: var(--nexus-font-weight-medium);
+  color: var(--nexus-text-primary);
+}
+
+/* The Up Next group is an Accordion that shares the list's columns, so its rows line up with the history below. */
+.upNextRow {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.upNextList {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

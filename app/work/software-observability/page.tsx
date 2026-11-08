@@ -1,11 +1,12 @@
 import dynamic from "next/dynamic";
 import LazyMount from "@/components/LazyMount";
+import { STATIC_FINAL_ATTRIBUTE } from "@/components/staticFinalState";
 import BridgeOpener from "@/components/case-studies/software-observability/BridgeOpener";
 import BridgeCards from "@/components/case-studies/software-observability/BridgeCards";
 import SquareGrid from "@/components/case-studies/software-observability/SquareGrid";
 import UsageBeamReveal from "@/components/case-studies/software-observability/UsageBeamReveal";
-import BridgeLens from "@/components/case-studies/software-observability/BridgeLens";
-import BridgeSpine from "@/components/case-studies/software-observability/BridgeSpine";
+// import BridgeLens from "@/components/case-studies/software-observability/BridgeLens"; — hidden for now, not deleted
+// import BridgeSpine from "@/components/case-studies/software-observability/BridgeSpine"; — hidden for now, not deleted
 import Section from "@/components/Section";
 import PriorityMountain from "@/components/case-studies/software-observability/PriorityMountain";
 import PriorityRings from "@/components/case-studies/software-observability/PriorityRings";
@@ -31,7 +32,7 @@ import SystemMapQuestionRow from "@/components/case-studies/software-observabili
 import ImgCard from "@/components/ImgCard";
 // import GapsIdentifiedHexScene from "@/components/case-studies/software-observability/GapsIdentifiedHexScene"; — hidden, see section.gaps-identified (reverted to original LabelBlock version)
 // import SoftwareProfileIssuesHotspots from "@/components/case-studies/software-observability/SoftwareProfileIssuesHotspots"; — replaced by SoftwareProfileIssuesMap in section.profile-issue-annotations
-import InsightsGoalsContent from "@/components/case-studies/software-observability/InsightsGoalsContent";
+// import InsightsGoalsContent from "@/components/case-studies/software-observability/InsightsGoalsContent"; — hidden, see section.insights-goals
 // import StakeholdersIntro from "@/components/case-studies/software-observability/StakeholdersIntro"; — unused while section.research / stakeholders are hidden
 // import StakeholdersCards from "@/components/case-studies/software-observability/StakeholdersCards"; — unused while section.research / stakeholders are hidden
 // import BuildingBlocksIntro from "@/components/case-studies/software-observability/BuildingBlocksIntro"; — unused while section.building-blocks-intro is hidden
@@ -160,20 +161,80 @@ const RowAnatomyMap = dynamic(
 const SHOW_CUT_SECTIONS = false;
 // The contour-ring version (PriorityRings) of the mountain — tried and dropped.
 const SHOW_PRIORITY_RINGS = false;
+// TEMP design aid: true renders every scroll-drawn line, reveal, pin and the
+// intro/hero entrance in its finished state (no scroll animation). Set false to
+// restore the animations — nothing else needs undoing. See
+// components/staticFinalState.ts.
+const STATIC_FINAL_STATE = false;
 
 export default function SoftwareObservabilityPage() {
   return (
     <>
       {/* <Nav /> — hidden for now, not deleted */}
-      <main style={{ paddingTop: "var(--nav-height)" }}>
+      <main
+        className={styles.page}
+        style={{ paddingTop: "var(--nav-height)" }}
+        {...(STATIC_FINAL_STATE ? { [STATIC_FINAL_ATTRIBUTE]: "" } : {})}
+      >
         <SectionIntroductionEntry />
+
+        {/* ── section.context ── Figma 3016:353 */}
+        <Section className={styles.context}>
+          <div className={styles.contextRow}>
+            <div className={styles.contextText}>
+              <Label size="sm">Context</Label>
+              <div>
+                <Block size="lg">
+                  Enterprise software data is spread across disconnected
+                  systems, leading to millions wasted on unused licenses and
+                  compliance fines.
+                </Block>
+                <Block size="lg">
+                  Integrating software asset data would unlock a line of
+                  revenue for XOPS in spend governance and optimization, while
+                  driving autonomous provisioning beyond devices to the
+                  complete employee stack.
+                </Block>
+              </div>
+            </div>
+            <div className={styles.contextMetrics}>
+              <MetricCard
+                variant="compact"
+                value="$45M"
+                label="Avg. wasted spend per company."
+              />
+              <MetricCard
+                variant="compact"
+                value="50%"
+                label="Of all licenses go unused or underutilized."
+              />
+              <MetricCard
+                variant="compact"
+                value="27%"
+                label="Of organizations spend >$500K annually on non-compliance."
+              />
+            </div>
+            <div className={styles.contextRisk}>
+              <Label size="sm">An Execution Risk</Label>
+              <Block size="lg">
+                The urgency was real but Software Observability lived through
+                word-of-mouth, with no roadmap placement and zero momentum. I
+                took the initiative to drive it forward between projects.
+              </Block>
+            </div>
+          </div>
+        </Section>
 
         {/* ── section.bridge ── */}
         {/* Connects the intro to Overview Prototype 1. Middle child is an empty
             slot (3rd child) for the questions × roles interaction (replaces lens research.png). */}
         <Section className={styles.bridge}>
           <BridgeOpener />
-          <BridgeLens />
+          <Block size="lg" className={styles.bridgeNote}>
+            I’m not a SAM expert. I focused my research around 3 core
+            questions and roles and ramped up using Claude &amp; Chat GPT.
+          </Block>
+          {/* <BridgeLens /> — the "distinct lens" text block, hidden for now, not deleted */}
           {/* <LazyMount>
             <QuestionsRolesPrism />
           </LazyMount> — hidden, prism approach replaced */}
@@ -186,14 +247,16 @@ export default function SoftwareObservabilityPage() {
             out what a dashboard could actually answer.
           </Block>
           */}
-          <BridgeSpine />
+          {/* <BridgeSpine /> — the snake line, hidden for now, not deleted */}
         </Section>
 
         {/* ── section.insights-goals ── the bridge's line (BridgeCards' exit line)
             runs into this section's own spine, which draws on scroll. */}
+        {/* Hidden for now, not deleted:
         <Section className={styles.insightsGoals}>
           <InsightsGoalsContent />
         </Section>
+        */}
 
         {SHOW_CUT_SECTIONS && (
           <>

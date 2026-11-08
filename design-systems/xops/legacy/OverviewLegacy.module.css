@@ -11,6 +11,15 @@
   overflow: hidden;
 }
 
+/* Card fitted to a measured height: the card keeps its own border and bottom padding,
+   and only its content area clips (Card's content is flex 1 0 auto, so it would otherwise
+   overflow the card box and get cut by an outer wrapper, taking the bottom edge with it). */
+.fitCard > :last-child {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .panel {
   display: flex;
   flex-direction: column;

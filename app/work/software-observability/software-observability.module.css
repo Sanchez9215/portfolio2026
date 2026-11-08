@@ -5,6 +5,25 @@
    All values resolve through CSS custom properties → tokens.json.
    ============================================================ */
 
+/* ── page theme hooks ───────────────────────────────────────── */
+/* TEST: display-block label 14px (label-sm tier) and copy + detail blocks 18px
+   (body-lg tier), as in section.context. Set on <main> so only this page
+   changes; delete this block to restore the larger sizes. */
+
+.page {
+  --label-block-label-size: var(--text-label-sm-size);
+  --label-block-label-lh: var(--text-label-sm-lh);
+  --label-block-label-ls: var(--text-label-sm-ls);
+  --label-block-copy-size: var(--text-body-lg-size);
+  --label-block-copy-lh: var(--text-body-lg-lh);
+  --label-block-copy-ls: var(--text-body-lg-ls);
+  --block-2xl-size: var(--text-body-lg-size);
+  --block-2xl-lh: var(--text-body-lg-lh);
+  --block-2xl-ls: var(--text-body-lg-ls);
+  --detail-line-height: var(--text-body-lg-lh);
+  --intro-padding-bottom: var(--spacing-3xl);
+}
+
 /* ── section.brief ──────────────────────────────────────────── */
 
 section.brief {
@@ -20,7 +39,7 @@ section.brief {
 /* Detail block (32px): 1.2, the display-text ratio — body-2xl's own 24px line
    height is for the Hero's single line and collapses wrapped paragraphs. */
 .brief > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* No balanced wrapping on the display statement — fill each line, wrap only at the
@@ -44,7 +63,7 @@ section.executionRisk {
 /* Detail block (32px): 1.2, the display-text ratio — body-2xl's own 24px line
    height is for the Hero's single line and collapses wrapped paragraphs. */
 .executionRisk > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* No balanced wrapping on the display statement — fill each line, wrap only at the
@@ -68,7 +87,7 @@ section.businessOpportunity {
 /* Detail block (32px): 1.2, the display-text ratio — body-2xl's own 24px line
    height is for the Hero's single line and collapses wrapped paragraphs. */
 .businessOpportunity > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* No balanced wrapping on the display statement — fill each line, wrap only at the
@@ -92,7 +111,7 @@ section.birdsEyeGoal {
 /* Detail block (32px): 1.2, the display-text ratio — body-2xl's own 24px line
    height is for the Hero's single line and collapses wrapped paragraphs. */
 .birdsEyeGoal > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* No balanced wrapping on the display statement — fill each line, wrap only at the
@@ -120,7 +139,7 @@ section.workingBackwards {
 
 /* Detail block (32px): 1.2 — see .brief above. */
 .workingBackwards > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 .workingBackwards > :nth-child(3) {
@@ -170,7 +189,7 @@ section.navigatingAmbiguity {
 
 /* Detail block (32px): 1.2 — see .brief above. */
 .navigatingAmbiguity > :nth-child(1) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* Outlined (transparent-fill) numeral. 224px is a one-off value for this
@@ -214,7 +233,7 @@ section.systemMap {
 
 /* Detail block (32px): 1.2 — see .brief above. */
 .systemMap > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* The question row spans the full width: 128px below the text above it (32px
@@ -260,7 +279,7 @@ section.systemMap {
 /* Detail block (32px): 1.2 — see .brief above. (The integrations line below is a
    regular 18px detail block and keeps its own line height.) */
 .dataLimitations > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* The integrations list: the original 18px detail block (Block lg), in subtle
@@ -400,7 +419,7 @@ section.roleLens {
 
 /* Detail block (32px): 1.2 — see .brief above. */
 .roleLens > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* 75% of the content width, centered — same as .systemMap's image. 64px from the
@@ -429,6 +448,78 @@ section.roleLens {
   );
 }
 
+/* ── section.context ────────────────────────────────────────── */
+/* Figma 3055:468. 64px above and below (not the Section default), hugs its
+   content. .contextRow re-uses the page's 12 columns: left half = text (5
+   columns) over the metric row (6 columns), right half = the red risk block,
+   stretched over both rows. */
+
+section.context {
+  padding-block: var(--spacing-3xl);
+}
+
+.contextRow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--spacing-xl);
+}
+
+.contextText {
+  grid-column: 1 / 6;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.contextText > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Columns 1–4, split into two metric columns (2 page columns each) 32px apart:
+   two metrics on top, the third under the left one at the same width. */
+.contextMetrics {
+  grid-column: 1 / 5;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+/* Element-qualified so it beats MetricCard's compact padding (16px, 28px top):
+   no padding except 16px below. The label is 12px (body-xs); the extra pseudo-
+   class lifts it over MetricCard's own `.compact .label`. */
+.contextMetrics > div {
+  padding: 0 0 var(--spacing-md);
+}
+
+.contextMetrics > div > p:nth-child(2) {
+  font-size: var(--text-body-xs-size);
+  line-height: var(--text-body-xs-lh);
+  letter-spacing: var(--text-body-xs-ls);
+}
+
+/* Risk block: warning-red fill, dark text, content at the top; right half,
+   full height of the text + metrics rows. */
+.contextRisk {
+  grid-column: 7 / -1;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xl);
+  background-color: var(--accent-warning);
+}
+
+.contextRisk span,
+.contextRisk p {
+  color: var(--text-dark-display);
+}
+
 /* ── section.bridge ─────────────────────────────────────────── */
 /* Intro → Overview Prototype 1. Text recipe matches .roleLens: display block +
    32px detail block (8 columns); the middle slot spans full width for the
@@ -447,29 +538,30 @@ section.bridge {
 
 /* Opener (Figma 2385:958) and the spine overlay both use the full content width. */
 .bridge > :first-child,
-.bridge > :nth-child(2),
-.bridge > :nth-child(3),
+.bridge > [data-bridge-lens],
+.bridge > [data-bridge-cards],
 .bridge > svg {
   grid-column: 1 / -1;
 }
 
+/* Note under the opener: columns 7–9, just right of the snake's centre drop. */
+.bridge > .bridgeNote {
+  grid-column: 7 / 10;
+}
+
 /* 128px between the opener and the lens frame (Figma), net of the 32px row-gap. */
-.bridge > :nth-child(2) {
+.bridge > [data-bridge-lens] {
   margin-top: var(--spacing-4xl);
 }
 
 /* Framing question + detail block (32px): 1.2 — see .brief above. */
 .bridge > :nth-child(1),
 .bridge > :nth-child(4) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
-.bridge > :nth-child(2) p {
+.bridge > [data-bridge-lens] p {
   text-wrap: wrap;
-}
-
-.bridge > :nth-child(3) {
-  grid-column: 1 / -1;
 }
 
 /* ── section.our-target ─────────────────────────────────────── */
@@ -490,7 +582,7 @@ section.ourTarget {
 
 /* Detail block (32px): 1.2 — see .brief above. */
 .ourTarget > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* Role row: 3 equal columns, 64px apart, full width; 128px from the text above
@@ -551,7 +643,7 @@ section.theOpportunity {
 
 /* Detail block (32px): 1.2, the display-text ratio — see .brief above. */
 .theOpportunityText > :nth-child(2) {
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 .theOpportunityText > :first-child p {
@@ -1102,7 +1194,7 @@ section.observabilityEyes {
 
 .overviewPrototype1DetailBlock {
   grid-column: 1 / 6;
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
 }
 
 /* ── section.overview-prototype-1-questions ──────────────────
@@ -1933,7 +2025,7 @@ section.tableAnatomy {
 
 .tableAnatomyDetailBlock {
   grid-column: 1 / 6;
-  line-height: 1.2;
+  line-height: var(--detail-line-height, 1.2);
   margin-top: var(--spacing-xl);
 }
 

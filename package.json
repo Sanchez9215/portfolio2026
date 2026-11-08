@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "storybook:nexus": "storybook dev -p 6007 -c .storybook-nexus",
+    "build-storybook:nexus": "storybook build -c .storybook-nexus -o storybook-static-nexus"
   },
   "dependencies": {
     "d3-force": "^3.0.0",

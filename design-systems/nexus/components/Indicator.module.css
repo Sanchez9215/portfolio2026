@@ -1,0 +1,19 @@
+/* variant="count": glyph + number, no background tint. */
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexus-spacing-4);
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-12-font-size);
+  line-height: var(--nexus-typography-body-12-line-height);
+  white-space: nowrap;
+}
+
+.danger {
+  color: var(--nexus-status-danger-text);
+}
+
+.warning {
+  color: var(--nexus-status-warning-text);
+}

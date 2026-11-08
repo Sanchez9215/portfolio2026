@@ -31,11 +31,6 @@
   background-color: var(--xops-surface-selected);
 }
 
-/* Dark trial: with the item list open, hovering the parent (not an item row) swaps the selected color for the hover wash. */
-:global([data-theme='dark']) .container.selected:has(.drawerOpen):hover:not(:has(.items:hover)) {
-  background-color: var(--xops-surface-table-row-hover);
-}
-
 .summary {
   display: flex;
   flex-direction: column;

@@ -25,7 +25,9 @@ Skills `ds-docs-audit`, `ds-docs-fix`, `ds-docs-fill` are not written yet.
 
 **Where it stands (2026-10-29):** five systems captured (Carbon, Cloudscape, PatternFly = Lens A, B2B data; Atlassian, Fluent 2 = Lens B, style/UX). Two pattern drafts written. User adopted every pattern seen in 4 of 5 systems or more (see `patterns/decisions-so-far.md`). No project doc set (`.claude/projects/<name>/`) exists yet for this initiative — decide whether it needs one.
 
-**Naming and home (confirmed 2026-10-30):** the initiative is called **Nexus**. The XOPS design system will eventually be renamed Nexus Design System (not yet; code and tokens stay `xops` until then). The docs will live at `edgarsanchez.design/nexus`.
+**Superseded 2026-11-05: Nexus is now its own copy of XOPS (no xops names); docs are a standalone app `nexus-docs/` at nexus.edgarsanchez.design; progress in `.claude/projects/nexus/progress.md`.**
+
+**Naming and home (confirmed 2026-10-30, outdated):** the initiative is called **Nexus**. The XOPS design system will eventually be renamed Nexus Design System (not yet; code and tokens stay `xops` until then). The docs will live at `edgarsanchez.design/nexus`.
 
 **Scope for now (confirmed 2026-10-30):** core only. Lay the primitives and foundations out as pages the way best practice recommends. Motion, interaction, animation and illustration are parked until the very end, then get their own research-and-decide cycle. The Nexus doc set lives in the portfolio doc set (`.claude/projects/portfolio/`); the `/nexus` route is built last.
 

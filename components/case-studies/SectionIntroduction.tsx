@@ -8,6 +8,7 @@ import Title from "@/components/Title";
 import TitleBlock from "@/components/TitleBlock";
 import Tooltip from "@/components/Tooltip";
 import CompanyLogo from "@/components/CompanyLogo";
+import { isStaticFinal } from "@/components/staticFinalState";
 import type { CaseStudyIntro } from "./caseStudyIntro";
 import styles from "./SectionIntroduction.module.css";
 
@@ -68,6 +69,25 @@ export default function SectionIntroduction({
 
     const ctx = gsap.context(() => {
       const titleRows = titleEl.querySelectorAll(`.${styles.titleRow}`);
+
+      // Static final state (Software Observability's design aid): every
+      // entrance element shown, no timeline.
+      if (isStaticFinal(titleEl)) {
+        gsap.set(
+          [
+            ...Array.from(titleRows),
+            descriptionEl,
+            metaEl,
+            ...Array.from(metaEl.children),
+            ...Array.from(impactEl.children),
+            heroEmbedEl,
+          ],
+          { opacity: 1, y: 0 },
+        );
+        setEntranceReady(true);
+        setSettled(true);
+        return;
+      }
 
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
 

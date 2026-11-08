@@ -1,0 +1,63 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  gap: var(--nexus-spacing-24);
+  overflow-y: auto;
+  /* Top-up so the space above the toolbar totals 32px: the panel chrome around
+     this view (SidePanel / the embed's wrapper) already supplies 16px. */
+  padding-top: var(--nexus-spacing-16);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  /* 64px to the heading below — the view's own 24px gap plus this top-up. */
+  margin-bottom: calc(var(--nexus-spacing-64) - var(--nexus-spacing-24));
+}
+
+/* Back to Profile: no side padding (icon sits flush with the view's inner padding)
+   and no hover/active background. `button.` qualifier beats Button.module.css's own
+   single-class .text rules — classnames are hashed per module, so a bare selector
+   here couldn't reach them by name, only win on specificity. */
+button.backButton {
+  padding-inline: 0;
+}
+
+button.backButton:hover,
+button.backButton:active {
+  background-color: transparent;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-spacing-4);
+  width: 100%;
+}
+
+.unitLabel {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.unitValue {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-heading-24-font-size);
+  line-height: var(--nexus-typography-heading-24-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.summaryTiles {
+  display: flex;
+  gap: var(--nexus-spacing-8);
+  width: 100%;
+}

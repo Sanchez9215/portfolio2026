@@ -1,0 +1,101 @@
+.chart {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nexus-spacing-16);
+  width: 100%;
+  /* Caps at 10.5 rows (row height 32px = spacing-6 padding top/bottom + body-14's
+     20px line-height) so an 11th row peeks in as a scroll affordance. */
+  max-height: 336px;
+  overflow-y: auto;
+}
+
+.labels {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-block: var(--nexus-spacing-6);
+  padding-right: var(--nexus-spacing-8);
+  width: 100%;
+}
+
+.label {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+  text-align: left;
+}
+
+.labelButton {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--nexus-radius-4);
+  padding-inline: var(--nexus-spacing-4);
+  cursor: pointer;
+}
+
+.labelButton:hover {
+  background-color: var(--nexus-state-hover-on-surface);
+  color: var(--nexus-text-primary);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-16);
+  padding-block: var(--nexus-spacing-6);
+  width: 100%;
+}
+
+.barRowHoverable {
+  cursor: pointer;
+}
+
+.track {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.bar {
+  height: var(--nexus-bar-height-18);
+  border-radius: var(--nexus-radius-4);
+  outline-style: solid;
+  transition: outline-color var(--nexus-motion-duration-default) var(--nexus-motion-easing-default);
+}
+
+.value {
+  flex-shrink: 0;
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}

@@ -1,0 +1,62 @@
+.legend {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--nexus-spacing-6) var(--nexus-spacing-12);
+  width: 100%;
+}
+
+.labelGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.swatch {
+  width: var(--nexus-legend-swatch-size);
+  height: var(--nexus-legend-swatch-size);
+  border-radius: var(--nexus-radius-2);
+  flex-shrink: 0;
+}
+
+.icon {
+  width: var(--nexus-icon-size-16);
+  height: var(--nexus-icon-size-16);
+  flex-shrink: 0;
+}
+
+.label {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-medium);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+}
+
+.valueGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-spacing-8);
+}
+
+.value {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-primary);
+}
+
+.meta {
+  font-family: var(--nexus-font-family);
+  font-weight: var(--nexus-font-weight-regular);
+  font-size: var(--nexus-typography-body-14-font-size);
+  line-height: var(--nexus-typography-body-14-line-height);
+  color: var(--nexus-text-secondary);
+}
