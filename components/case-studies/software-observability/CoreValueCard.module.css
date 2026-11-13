@@ -1,0 +1,95 @@
+/* Core value step card — Figma 206:2666. No borders on any row. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--border-radius-md);
+}
+
+.title {
+  margin: 0;
+  padding: var(--spacing-md);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-lh);
+  letter-spacing: var(--text-body-sm-ls);
+  color: var(--text-muted);
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  border-radius: var(--border-radius-sm-md);
+  border: var(--border-card) var(--border-style-default) var(--surface-card);
+}
+
+.columns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm-md) var(--spacing-lg) var(--spacing-xs);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-xs-size);
+  line-height: var(--text-body-xs-lh);
+  letter-spacing: var(--text-body-xs-ls);
+  color: var(--text-subtle);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding-inline: var(--spacing-sm);
+}
+
+.rows > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--spacing-52);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  background: var(--surface-card);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-lh);
+  letter-spacing: var(--text-body-sm-ls);
+}
+
+.row {
+  color: var(--text-muted);
+}
+
+.rowFocus {
+  color: var(--text-secondary);
+  border: var(--border-card) var(--border-style-default)
+    var(--surface-card-border);
+}
+
+.statusValue {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.dot {
+  width: var(--spacing-sm-md);
+  height: var(--spacing-sm-md);
+  border-radius: var(--border-radius-full);
+}
+
+.success {
+  background: var(--status-success);
+}
+
+.caution {
+  background: var(--status-caution);
+}
+
+.danger {
+  background: var(--status-danger);
+}

@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic";
 import LazyMount from "@/components/LazyMount";
 import { STATIC_FINAL_ATTRIBUTE } from "@/components/staticFinalState";
-import BridgeOpener from "@/components/case-studies/software-observability/BridgeOpener";
 import BridgeCards from "@/components/case-studies/software-observability/BridgeCards";
 import SquareGrid from "@/components/case-studies/software-observability/SquareGrid";
 import UsageBeamReveal from "@/components/case-studies/software-observability/UsageBeamReveal";
@@ -52,6 +51,10 @@ import DataScrollController from "@/components/case-studies/software-observabili
 import InactiveLicenseDistributionMap from "@/components/case-studies/software-observability/InactiveLicenseDistributionMap";
 import GeneratingEventsContent from "@/components/case-studies/software-observability/GeneratingEventsContent";
 import ToolTipsImages from "@/components/case-studies/software-observability/ToolTipsImages";
+import CoreValueConnectors from "@/components/case-studies/software-observability/CoreValueConnectors";
+import CoreValueCard, {
+  type CoreValueCardRow,
+} from "@/components/case-studies/software-observability/CoreValueCard";
 import styles from "./software-observability.module.css";
 
 // Dynamically imported: these pull in the full XOPS design system + generated
@@ -167,6 +170,64 @@ const SHOW_PRIORITY_RINGS = false;
 // components/staticFinalState.ts.
 const STATIC_FINAL_STATE = false;
 
+// section.core-value-workflow steps (Figma 40:262).
+// Card rows are aligned: row 1 of each card is the same software (Azure DevOps),
+// and card 3 breaks down its 1,700 inactive licenses by department.
+const CORE_VALUE_STEPS: {
+  label: string;
+  body: string;
+  card: { title: string; columns: string[]; rows: CoreValueCardRow[] };
+}[] = [
+  {
+    label: "Identify Underused Software",
+    body: "Find all software with low utilization across the organization.",
+    card: {
+      title: "Active Licenses/Assigned Licenses",
+      columns: ["Software", "Utilization"],
+      rows: [
+        { cells: ["Azure DevOps", "60%"], status: "danger" },
+        { cells: ["Adobe Creative Cloud", "67%"], status: "danger" },
+        { cells: ["Visio Plan 2", "70%"], status: "caution" },
+        { cells: ["Dynamics 365 Sales", "72%"], status: "caution" },
+        { cells: ["Tableau Creator", "77%"], status: "caution" },
+        { cells: ["Asana Enterprise", "80%"], status: "success" },
+      ],
+    },
+  },
+  {
+    label: "Surface Financial Impact",
+    body: "Identify the software with the highest financial reclamation opportunity before renewal.",
+    card: {
+      title: "Inactive Licenses X Seat Price",
+      columns: ["Opportunity", "Inactive Licenses"],
+      rows: [
+        { cells: ["$278,104", "1,700"] },
+        { cells: ["$214,338", "298"] },
+        { cells: ["$98,422", "547"] },
+        { cells: ["$139,687", "146"] },
+        { cells: ["$176,915", "203"] },
+        { cells: ["$61,240", "157"] },
+      ],
+    },
+  },
+  {
+    label: "Prioritize Reclamation",
+    body: "Direct efforts toward departments where inactive licenses are concentrated.",
+    card: {
+      title: "Active Licenses/Assigned Licenses",
+      columns: ["Department", "Inactive Licenses"],
+      rows: [
+        { cells: ["Engineering", "732"] },
+        { cells: ["Sales", "271"] },
+        { cells: ["Customer Support", "239"] },
+        { cells: ["IT", "175"] },
+        { cells: ["Finance", "154"] },
+        { cells: ["Legal", "129"] },
+      ],
+    },
+  },
+];
+
 export default function SoftwareObservabilityPage() {
   return (
     <>
@@ -178,48 +239,70 @@ export default function SoftwareObservabilityPage() {
       >
         <SectionIntroductionEntry />
 
-        {/* ── section.context ── Figma 3016:353 */}
+        {/* ── section.context ── Figma 3055:468 */}
         <Section className={styles.context}>
           <div className={styles.contextRow}>
-            <div className={styles.contextText}>
-              <Label size="sm">Context</Label>
-              <div>
-                <Block size="lg">
-                  Enterprise software data is spread across disconnected
-                  systems, leading to millions wasted on unused licenses and
-                  compliance fines.
-                </Block>
-                <Block size="lg">
-                  Integrating software asset data would unlock a line of
-                  revenue for XOPS in spend governance and optimization, while
-                  driving autonomous provisioning beyond devices to the
-                  complete employee stack.
+            <div className={styles.contextProblem}>
+              <div className={styles.contextIntro}>
+                <div className={styles.contextHead}>
+                  <Label size="sm">The Problem</Label>
+                  <p className={styles.contextHeading}>
+                    Disconnected systems lead to millions wasted on software.
+                  </p>
+                </div>
+                <Block size="lg" className={styles.contextBody}>
+                  Without a single source of truth for license ownership and
+                  usage, enterprises face massive waste from unused licenses,
+                  redundant tooling, and compliance audits.
                 </Block>
               </div>
+              <div className={styles.contextMetrics}>
+                <MetricCard
+                  variant="compact"
+                  value="$45M"
+                  label="Avg. wasted spend per company."
+                />
+                <MetricCard
+                  variant="compact"
+                  value="27%"
+                  label="Of organizations spend >$500K annually on non-compliance."
+                />
+                <MetricCard
+                  variant="compact"
+                  value="50%"
+                  label="Of all licenses go unused or underutilized."
+                />
+              </div>
             </div>
-            <div className={styles.contextMetrics}>
-              <MetricCard
-                variant="compact"
-                value="$45M"
-                label="Avg. wasted spend per company."
-              />
-              <MetricCard
-                variant="compact"
-                value="50%"
-                label="Of all licenses go unused or underutilized."
-              />
-              <MetricCard
-                variant="compact"
-                value="27%"
-                label="Of organizations spend >$500K annually on non-compliance."
-              />
+            <div className={styles.contextOpportunity}>
+              <div className={styles.contextHead}>
+                <Label size="sm">Opportunity</Label>
+                <p className={styles.contextHeading}>A new line of revenue.</p>
+              </div>
+              <Block size="lg" className={styles.contextBody}>
+                XOPS uses AI agents to automate IT operations like asset
+                management and employee onboarding across tools companies
+                already use like ServiceNow &amp; Workday.
+              </Block>
+              <Block size="lg" className={styles.contextBody}>
+                Integrating software asset data would unlock new revenue for
+                XOPS in spend governance and optimization, while driving
+                autonomous provisioning beyond devices to the complete employee
+                stack.
+              </Block>
             </div>
-            <div className={styles.contextRisk}>
-              <Label size="sm">An Execution Risk</Label>
-              <Block size="lg">
-                The urgency was real but Software Observability lived through
-                word-of-mouth, with no roadmap placement and zero momentum. I
-                took the initiative to drive it forward between projects.
+            <div className={styles.contextStakes}>
+              <div className={styles.contextHead}>
+                <Label size="sm">The Stakes</Label>
+                <p className={styles.contextHeading}>An execution risk.</p>
+              </div>
+              <Block size="lg" className={styles.contextBody}>
+                The urgency was real, but this initiative lived through
+                word-of-mouth, with no roadmap placement or momentum risking a
+                rushed, half-baked, execution.
+              </Block>
+              <Block size="lg" className={styles.contextBody}>
+                I took the initiative to drive it forward between projects.
               </Block>
             </div>
           </div>
@@ -229,11 +312,20 @@ export default function SoftwareObservabilityPage() {
         {/* Connects the intro to Overview Prototype 1. Middle child is an empty
             slot (3rd child) for the questions × roles interaction (replaces lens research.png). */}
         <Section className={styles.bridge}>
-          <BridgeOpener />
-          <Block size="lg" className={styles.bridgeNote}>
-            I’m not a SAM expert. I focused my research around 3 core
-            questions and roles and ramped up using Claude &amp; Chat GPT.
-          </Block>
+          {/* Figma 3258:846 — intro text group (label, heading, description) */}
+          <div className={styles.bridgeIntro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Working Backwards</Label>
+              <p className={styles.contextHeading}>
+                What must we know to guarantee zero waste, total compliance,
+                and optimized spend?
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              I’m not a SAM expert. I focused my research around 3 core
+              questions and roles and ramped up using Claude &amp; Chat GPT.
+            </Block>
+          </div>
           {/* <BridgeLens /> — the "distinct lens" text block, hidden for now, not deleted */}
           {/* <LazyMount>
             <QuestionsRolesPrism />
@@ -248,6 +340,46 @@ export default function SoftwareObservabilityPage() {
           </Block>
           */}
           {/* <BridgeSpine /> — the snake line, hidden for now, not deleted */}
+        </Section>
+
+        {/* ── section.core-value-workflow ── Figma 38:179 */}
+        <Section className={styles.coreValueWorkflow}>
+          <div className={styles.contextHead}>
+            <Label size="sm">Core value Workflow</Label>
+            <p className={styles.contextHeading}>
+              Unlocking immediate ROI through targeted license reclamation.
+            </p>
+          </div>
+          {/* Figma 40:262 */}
+          <div className={styles.coreValueSteps}>
+            {CORE_VALUE_STEPS.map((step, index) => (
+              <div key={step.label} className={styles.coreValueStep}>
+                <CoreValueCard {...step.card} />
+                <div className={styles.coreValueStepContent}>
+                  <div className={styles.coreValueStepHead}>
+                    <Label size="sm">{`0${index + 1}`}</Label>
+                    <Label size="sm">{step.label}</Label>
+                  </div>
+                  <p className={styles.coreValueStepBody}>{step.body}</p>
+                </div>
+              </div>
+            ))}
+            <CoreValueConnectors />
+          </div>
+        </Section>
+
+        {/* ── section.framework ── moved up to sit right under Core value Workflow */}
+        <Section className={styles.framework}>
+          {/* <FrameworkScene className={styles.frameworkScene} /> — hidden,
+              not deleted; replaced by the floating cube lattice. */}
+          <div className={styles.contextHead}>
+            <Label size="sm">The Framework</Label>
+            <p className={styles.contextHeading}>
+              Bringing software into the platform meant mapping it to XOPS’
+              observability framework.
+            </p>
+          </div>
+          <CubeLattice className={styles.frameworkLattice} />
         </Section>
 
         {/* ── section.insights-goals ── the bridge's line (BridgeCards' exit line)
@@ -487,7 +619,7 @@ export default function SoftwareObservabilityPage() {
           className={styles.frameworkObservabilityWrap}
           data-framework-observability-wrap="true"
         >
-          {/* ── section.success ── */}
+          {/* ── section.success ── hidden for now, not deleted:
           <Section className={styles.success}>
             <LabelBlock
               size="display"
@@ -497,6 +629,7 @@ export default function SoftwareObservabilityPage() {
             <SquareGrid className={styles.successSquares} />
             <UsageBeamReveal />
           </Section>
+          */}
 
           {/* Framework Adaptation + Observability are two independent
               Sections again (un-merged) — the merge existed only for the
@@ -560,13 +693,6 @@ export default function SoftwareObservabilityPage() {
           is being reworked, see progress.md */}
         </div>
 
-        <Section className={styles.framework}>
-          {/* <FrameworkScene className={styles.frameworkScene} /> — hidden,
-              not deleted; replaced by the floating cube lattice. */}
-          <LabelBlock size="display" body="The Framework." />
-          <CubeLattice className={styles.frameworkLattice} />
-        </Section>
-
         {/* ── section.data-limitations ── */}
         <Section className={styles.dataLimitations}>
           <LabelBlock
@@ -599,7 +725,7 @@ export default function SoftwareObservabilityPage() {
               className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoMicrosoft}`}
             />
           </div>
-          <ThresholdDropLine />
+          {/* <ThresholdDropLine /> — the line growing out of the lattice, hidden for now, not deleted */}
         </Section>
 
         {/* ── section.data-dictionary ── */}

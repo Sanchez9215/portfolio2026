@@ -1,0 +1,14 @@
+/* Overlay for the host's positioned box; lines are drawn from measured rects. */
+.connectors {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.main,
+.branch {
+  fill: none;
+  stroke: var(--surface-card-border);
+  stroke-width: var(--border-width-xs);
+}

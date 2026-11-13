@@ -61,14 +61,14 @@
    equal specificity-plus-one via the .compact ancestor. */
 .compact {
   align-items: flex-start;
-  padding: var(--spacing-md);
-  padding-top: 28px; /* user-specified; no spacing token at 28px */
 }
 
+/* Clash Display Regular on the heading-2xl size tier (Figma 3055:468). */
 .compact .value {
-  font-size: var(--text-label-2xl-size);
-  line-height: var(--text-label-2xl-lh);
-  letter-spacing: var(--text-label-2xl-ls);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-heading-2xl-size);
+  line-height: var(--text-heading-2xl-lh);
+  letter-spacing: var(--text-heading-2xl-ls);
   color: var(--text-primary-strong);
 }
 

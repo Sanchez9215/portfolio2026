@@ -64,8 +64,8 @@ export default function SectionIntroduction({
     const metaEl = metaRef.current;
     const impactEl = impactRef.current;
     const heroEmbedEl = heroEmbedRef.current;
-    if (!titleEl || !descriptionEl || !metaEl || !impactEl || !heroEmbedEl)
-      return;
+    if (!titleEl || !metaEl || !impactEl || !heroEmbedEl) return;
+    if (!intro.hideDescription && !descriptionEl) return;
 
     const ctx = gsap.context(() => {
       const titleRows = titleEl.querySelectorAll(`.${styles.titleRow}`);
@@ -76,7 +76,7 @@ export default function SectionIntroduction({
         gsap.set(
           [
             ...Array.from(titleRows),
-            descriptionEl,
+            ...(descriptionEl ? [descriptionEl] : []),
             metaEl,
             ...Array.from(metaEl.children),
             ...Array.from(impactEl.children),
@@ -102,7 +102,7 @@ export default function SectionIntroduction({
         TIMING.titleStartDelay,
       )
         .to(
-          descriptionEl,
+          descriptionEl ?? [],
           { opacity: 1, y: 0, duration: TIMING.descriptionDuration },
           TIMING.descriptionStart,
         )
@@ -160,9 +160,11 @@ export default function SectionIntroduction({
               </span>
             ))}
           </h1>
-          <Block size="lg" ref={descriptionRef} className={styles.description}>
-            {introDescription}
-          </Block>
+          {!intro.hideDescription && (
+            <Block size="lg" ref={descriptionRef} className={styles.description}>
+              {introDescription}
+            </Block>
+          )}
         </div>
       </div>
 

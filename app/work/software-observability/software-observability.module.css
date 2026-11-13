@@ -450,9 +450,10 @@ section.roleLens {
 
 /* ── section.context ────────────────────────────────────────── */
 /* Figma 3055:468. 64px above and below (not the Section default), hugs its
-   content. .contextRow re-uses the page's 12 columns: left half = text (5
-   columns) over the metric row (6 columns), right half = the red risk block,
-   stretched over both rows. */
+   content. One borderless-outside row across the 12 columns, no gap: left panel
+   (cols 1–6, spans both rows) holds the problem + metrics; the right column
+   (cols 7–12) stacks Opportunity over The Stakes. Panels are transparent and
+   only draw their shared dividers. */
 
 section.context {
   padding-block: var(--spacing-3xl);
@@ -462,62 +463,78 @@ section.context {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  row-gap: var(--spacing-xl);
+  column-gap: 0;
 }
 
-.contextText {
-  grid-column: 1 / 6;
-  grid-row: 1;
+.contextProblem,
+.contextOpportunity,
+.contextStakes {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  padding: var(--spacing-3xl) var(--spacing-52);
+  border: 0 var(--border-style-default) var(--surface-card-border);
 }
 
-.contextText > div {
+.contextProblem {
+  grid-column: 1 / 7;
+  grid-row: 1 / span 2;
+  justify-content: center;
+  gap: var(--spacing-3xl);
+  border-right-width: var(--border-card);
+}
+
+.contextOpportunity {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  gap: var(--spacing-md);
+  border-left-width: var(--border-card);
+  border-bottom-width: var(--border-card);
+}
+
+.contextStakes {
+  grid-column: 7 / -1;
+  grid-row: 2;
+  gap: var(--spacing-md);
+  border-left-width: var(--border-card);
+  border-top-width: var(--border-card);
+}
+
+/* Label over heading, 8px apart; the description sits 16px below this group
+   (the panels' own gap). */
+.contextIntro {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
 }
 
-/* Columns 1–4, split into two metric columns (2 page columns each) 32px apart:
-   two metrics on top, the third under the left one at the same width. */
-.contextMetrics {
-  grid-column: 1 / 5;
-  grid-row: 2;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-xl);
-  align-items: start;
-}
-
-/* Element-qualified so it beats MetricCard's compact padding (16px, 28px top):
-   no padding except 16px below. The label is 12px (body-xs); the extra pseudo-
-   class lifts it over MetricCard's own `.compact .label`. */
-.contextMetrics > div {
-  padding: 0 0 var(--spacing-md);
-}
-
-.contextMetrics > div > p:nth-child(2) {
-  font-size: var(--text-body-xs-size);
-  line-height: var(--text-body-xs-lh);
-  letter-spacing: var(--text-body-xs-ls);
-}
-
-/* Risk block: warning-red fill, dark text, content at the top; right half,
-   full height of the text + metrics rows. */
-.contextRisk {
-  grid-column: 7 / -1;
-  grid-row: 1 / span 2;
+.contextHead {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-  padding: var(--spacing-xl);
-  background-color: var(--accent-warning);
 }
 
-.contextRisk span,
-.contextRisk p {
-  color: var(--text-dark-display);
+/* Cabinet Grotesk Medium (600 file) on the heading-2xl tier. */
+.contextHeading {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-heading-2xl-size);
+  line-height: var(--text-heading-2xl-lh);
+  letter-spacing: var(--text-heading-2xl-ls);
+  color: var(--text-primary-strong);
+}
+
+/* Element-qualified so it beats Block's own color class. */
+p.contextBody {
+  color: var(--text-primary-strong);
+}
+
+/* Three equal metric columns, 32px apart. */
+.contextMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+  align-items: start;
 }
 
 /* ── section.bridge ─────────────────────────────────────────── */
@@ -527,16 +544,20 @@ section.context {
 
 section.bridge {
   position: relative; /* containing block for BridgeSpine's continuous line */
-  /* Section default (128px) + 128px more below the cards. */
-  padding-bottom: calc(2 * var(--spacing-5xl));
-  row-gap: var(--spacing-xl);
+  /* Section default (128px) — the extra 128px for BridgeCards' exit line is
+     off while that line is hidden. */
+  padding-bottom: var(--spacing-5xl);
+  /* Figma 3258:846: top divider, 128px between the intro and the cards. */
+  border-top: var(--border-card) var(--border-style-default)
+    var(--surface-card-border);
+  row-gap: var(--spacing-5xl);
 }
 
 .bridge > * {
   grid-column: 1 / 9;
 }
 
-/* Opener (Figma 2385:958) and the spine overlay both use the full content width. */
+/* Intro group and the spine overlay both use the full content width. */
 .bridge > :first-child,
 .bridge > [data-bridge-lens],
 .bridge > [data-bridge-cards],
@@ -544,9 +565,26 @@ section.bridge {
   grid-column: 1 / -1;
 }
 
-/* Note under the opener: columns 7–9, just right of the snake's centre drop. */
-.bridge > .bridgeNote {
-  grid-column: 7 / 10;
+/* Intro: label + heading over 8 columns, description under it over 4, 16px apart. */
+.bridgeIntro {
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: var(--spacing-3xl);
+  row-gap: var(--spacing-md);
+}
+
+/* The block itself spans 6 columns; element-qualified path so it beats the
+   shared full-width rule above. */
+.bridge > .bridgeIntro {
+  grid-column: 1 / 7;
+}
+
+.bridgeIntro > .contextHead {
+  grid-column: 1 / -1;
+}
+
+.bridgeIntro > p.contextBody {
+  grid-column: 1 / 5;
 }
 
 /* 128px between the opener and the lens frame (Figma), net of the 32px row-gap. */
@@ -562,6 +600,66 @@ section.bridge {
 
 .bridge > [data-bridge-lens] p {
   text-wrap: wrap;
+}
+
+/* ── section.core-value-workflow ────────────────────────────── */
+/* Figma 38:179. Hugs its content: label + heading (same .contextHead recipe
+   as Context / Bridge intro) over 8 columns. */
+
+.coreValueWorkflow > * {
+  grid-column: 1 / 7;
+  padding: var(--spacing-3xl);
+}
+
+/* Three steps in a row (Figma 40:262): equal-width columns that fill the row,
+   64px apart. Not a subgrid — its padding would shrink the outer two columns.
+   Element-qualified so it beats the rule above. */
+.coreValueWorkflow > .coreValueSteps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--spacing-3xl);
+  padding: 0 var(--spacing-3xl);
+  position: relative;
+}
+
+.coreValueSteps > .coreValueStep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Step number + label + detail, grouped under the card (16px gap from the card
+   comes from .coreValueStep). */
+.coreValueStepContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+}
+
+/* Number over label. Label is regular weight; the number is semibold (Figma's
+   Medium has no Clash Display file here). */
+.coreValueStepHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.coreValueStepHead > :first-child {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Cabinet Grotesk Medium (600 file) on the body-lg tier. */
+.coreValueStepBody {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-md-size);
+  line-height: var(--text-body-md-lh);
+  letter-spacing: var(--text-body-md-ls);
+  color: var(--text-primary-strong);
 }
 
 /* ── section.our-target ─────────────────────────────────────── */
@@ -698,13 +796,14 @@ section.theOpportunity {
 }
 
 /* Regular section (hugs its content): text block on the usual 8 columns,
-   lattice centered across all 12, 128px between them. */
+   lattice centered across all 12, no gap between them. */
 section.framework {
-  row-gap: var(--spacing-5xl);
+  row-gap: 0;
 }
 
 .framework > :first-child {
-  grid-column: 1 / 9;
+  grid-column: 1 / 7;
+  padding: var(--spacing-3xl);
 }
 
 .framework > :first-child p {
@@ -1262,15 +1361,14 @@ section.priorityMountain {
   position: relative;
   isolation: isolate;
   align-content: start;
-  --mountain-box-h: min(
-    calc(100cqw * 9 / 16),
-    calc(100vh - var(--nav-height))
-  );
+  --mountain-box-h: min(calc(100cqw * 9 / 16), calc(100vh - var(--nav-height)));
   /* "MVP" label above the peak: the gap from label to peak, and from the peak
      up to the label's top (gap + one md label line). PageCenterLine ends at the
      label's top. */
   --mountain-label-gap: var(--spacing-xl);
-  --mountain-label-offset: calc(var(--mountain-label-gap) + var(--text-label-md-lh));
+  --mountain-label-offset: calc(
+    var(--mountain-label-gap) + var(--text-label-md-lh)
+  );
 }
 
 /* ── section.priority-rings ── */
@@ -1283,10 +1381,7 @@ section.priorityRings {
   position: relative;
   isolation: isolate;
   align-content: start;
-  --ring-box-h: min(
-    calc(100cqw * 700 / 1280),
-    calc(100vh - var(--nav-height))
-  );
+  --ring-box-h: min(calc(100cqw * 700 / 1280), calc(100vh - var(--nav-height)));
 }
 
 /* ── section.overview-prototype-1-learnings ── */

@@ -117,8 +117,12 @@ export default function FrameworkLevelCallouts({
       >
         {items.map((item) => (
           <div key={item.title} className={styles.card}>
-            <span className={annotationStyles.title}>{item.title}</span>
-            <p className={annotationStyles.text}>{item.body}</p>
+            <span className={`${annotationStyles.title} ${styles.title}`}>
+              {item.title}
+            </span>
+            <p className={`${annotationStyles.text} ${styles.text}`}>
+              {item.body}
+            </p>
           </div>
         ))}
       </div>

@@ -16,6 +16,29 @@
   box-sizing: border-box;
 }
 
+/* Card titles (Overview, All Assets, Profiles, Insights) in the page's Label xs
+   style (Clash Display, regular, uppercase, 12px) instead of the shared callout
+   title's bold Cabinet Grotesk 12px. Qualified so it beats AnnotationCallout's
+   .title without depending on stylesheet order. */
+.card > .title {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+  word-spacing: var(--word-spacing-display);
+  color: var(--text-primary);
+  font-size: var(--text-label-xs-size);
+  line-height: var(--text-label-xs-lh);
+  letter-spacing: var(--text-label-xs-ls);
+}
+
+/* Card descriptions at the body-sm tier (14px), same reasoning as the title. */
+.card > .text {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-lh);
+  letter-spacing: var(--text-body-sm-ls);
+}
+
 .lines {
   position: absolute;
   inset: 0;

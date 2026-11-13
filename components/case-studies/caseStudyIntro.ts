@@ -46,6 +46,9 @@ export interface CaseStudyIntro {
   /** Usually a plain string — ReactNode so a case study can link a phrase
    *  inline (e.g. Session Replay's link to Heap's own product page). */
   description: ReactNode;
+  /** Hides the description (not deleted) on both the case study intro and
+   *  the Home row. */
+  hideDescription?: boolean;
   /** Company / Role / Timeline. Company's own display value is
    *  `companyLogo` below, not this array's "Company" body text. */
   meta: IntroMetaItem[];

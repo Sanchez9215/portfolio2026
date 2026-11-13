@@ -132,7 +132,7 @@ export default function WorkCaseStudyRow({
     const embedEl = embedRef.current;
     if (
       !titleEl ||
-      !descriptionEl ||
+      (!intro.hideDescription && !descriptionEl) ||
       !ctaEl ||
       !metaEl ||
       !impactEl ||
@@ -160,7 +160,7 @@ export default function WorkCaseStudyRow({
         stagger: TIMING.titleStagger,
       })
         .to(
-          descriptionEl,
+          descriptionEl ?? [],
           { opacity: 1, y: 0, duration: TIMING.descriptionDuration },
           TIMING.descriptionStart,
         )
@@ -223,9 +223,11 @@ export default function WorkCaseStudyRow({
               </span>
             ))}
           </h2>
-          <Block size="lg" ref={descriptionRef} className={styles.description}>
-            {description}
-          </Block>
+          {!intro.hideDescription && (
+            <Block size="lg" ref={descriptionRef} className={styles.description}>
+              {description}
+            </Block>
+          )}
         </div>
         <div ref={ctaRef} className={styles.ctaRow}>
           {caseStudyHref && (

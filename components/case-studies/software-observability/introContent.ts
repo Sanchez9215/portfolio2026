@@ -9,7 +9,9 @@
 import type { CaseStudyIntro } from "@/components/case-studies/caseStudyIntro";
 
 export const softwareObservabilityIntro: CaseStudyIntro = {
-  titleLines: ["Software", "Observability"],
+  titleLines: ["Reducing software waste for the F500 through spend optimization"],
+
+  hideDescription: true,
 
   description:
     "Real-time visibility into license ownership, spend, and utilization to identify waste and drive cost optimization for the Fortune 500.",

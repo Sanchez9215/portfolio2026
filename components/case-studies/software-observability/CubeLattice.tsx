@@ -7,7 +7,14 @@
 // up and down a few px, phase-staggered along the lattice diagonal so the
 // motion rolls through the figure. Tune the constants below.
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import gsap from "gsap";
 import styles from "./CubeLattice.module.css";
 import FrameworkLevelCallouts from "./FrameworkLevelCallouts";
@@ -315,6 +322,9 @@ export default function CubeLattice({
   ringMode?: RingMode;
 }) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const gradientIdBase = useId().replace(/:/g, "");
+  const hexGradientId = `hex-fill-${gradientIdBase}`;
+  const ringGradientId = `ring-fill-${gradientIdBase}`;
   const rootRef = useRef<HTMLDivElement>(null);
   const solidCubeRef = useRef<SVGGElement>(null);
   // The Asset Profile cube's real center (root-local px), read from the DOM
@@ -573,17 +583,17 @@ export default function CubeLattice({
   const rightCallouts = [
     {
       title: "Overview",
-      body: "Real-time distribution view of assets across lifecycle stages, filterable from a single worksite to global operations.",
+      body: "High-level view of assets across lifecycle stages, filterable from a single worksite to global operations.",
       targetX: hexRightX(outlineR * pxPerUnit), // hexagon
     },
     {
       title: "All Assets",
-      body: "A complete view of every asset owned, letting users segment by region, relationship, financial unit, or operational status.",
+      body: "A catalog of every asset owned.",
       targetX: hexRightX(cubeSpan * pxPerUnit), // lattice silhouette
     },
     {
       title: "Profiles",
-      body: "Combines core attributes, entity relationships and lifecycle events from purchased to retired in a single record.",
+      body: "The source of truth for a unique asset, capturing core attributes, relationships and lifecycle events from purchased to retired.",
       targetX: () => profileAnchorPx.x, // solid cube, label is aligned to it
       // The cube floats, so its pointer follows its live center every frame.
       track: () => {
@@ -660,15 +670,42 @@ export default function CubeLattice({
         />
         <path
           className={styles.ring}
+          fill={`url(#${ringGradientId})`}
           data-ring
           d={`M${Array.from({ length: RING_POINTS }, (_, n) => {
             const theta = -Math.PI / 2 + (TWO_PI * n) / RING_POINTS;
             return `${(Math.cos(theta) * ringR).toFixed(2)},${(Math.sin(theta) * ringR).toFixed(2)}`;
           }).join("L")}Z`}
         />
+        <defs>
+          {/* Hexagon fill: page colour at the center out to the card colour at
+              the corners (circle of radius outlineR, centered on the origin). */}
+          <radialGradient
+            id={hexGradientId}
+            gradientUnits="userSpaceOnUse"
+            cx={0}
+            cy={0}
+            r={outlineR}
+          >
+            <stop offset="0" className={styles.hexGradientCenter} />
+            <stop offset="1" className={styles.hexGradientEdge} />
+          </radialGradient>
+          {/* Insights fill: same page-to-card gradient, sized to the ring. */}
+          <radialGradient
+            id={ringGradientId}
+            gradientUnits="userSpaceOnUse"
+            cx={0}
+            cy={0}
+            r={ringR}
+          >
+            <stop offset="0" className={styles.hexGradientCenter} />
+            <stop offset="1" className={styles.hexGradientEdge} />
+          </radialGradient>
+        </defs>
         <polygon
           data-hexagon
           className={styles.outline}
+          fill={`url(#${hexGradientId})`}
           points={outlinePoints}
         />
         {Array.from({ length: PULSE_COUNT }, (_, n) => (

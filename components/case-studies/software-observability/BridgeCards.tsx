@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Label from "@/components/Label";
 import Block from "@/components/Block";
 import Title from "@/components/Title";
 import {
@@ -16,7 +14,7 @@ import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
 import { isStaticFinal } from "@/components/staticFinalState";
 import styles from "./BridgeCards.module.css";
 
-gsap.registerPlugin(Flip, ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 
 // Figma node 2387:1003. The section pins when the snake's last elbow ends; as you
 // scroll, the current category's cards fade out along the arc to the left and the
@@ -54,11 +52,12 @@ const PIN_TOP_OFFSET = 64;
 const PIXELATE_BACKGROUND_CARDS = false;
 // Live-tweak. Pixel size (px) on background cards.
 const PIXEL_TILE = 8;
-// The swap: cards slide (FLIP, transforms only) with a strong ease-out. The
+// The swap: cards move and scale (CSS transitions on translate / scale in
+// BridgeCards.module.css, driven by --fan-duration / --fan-ease below). The
 // incoming card starts resolving 30% into the move and eases out so it lands
 // sharp; the outgoing card pixelates a beat after it starts moving.
-const SWAP_SECONDS = 0.45;
-const SWAP_EASE = "expo.out";
+const SWAP_SECONDS = 0.6;
+const SWAP_EASE = "cubic-bezier(0.65, 0, 0.35, 1)"; // = power3.inOut
 const RESOLVE_DELAY_SECONDS = SWAP_SECONDS * 0.3;
 const RESOLVE_SECONDS = SWAP_SECONDS * 0.7;
 const PIXELATE_DELAY_SECONDS = 0.1;
@@ -195,8 +194,9 @@ export default function BridgeCards() {
   const focused = slots[1];
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  // Card positions captured just before a swap, for the FLIP in the layout effect.
-  const flipState = useRef<Flip.FlipState | null>(null);
+  // True while a swap is running: the hover fan is held off until it ends.
+  const swapping = useRef(false);
+  const swapTimer = useRef<number | undefined>(undefined);
   const stageRef = useRef<HTMLDivElement>(null);
   const trackRefs = useRef<(HTMLDivElement | null)[]>([]);
   // Each list is rendered twice (a second, aria-hidden copy follows the first) so
@@ -341,6 +341,7 @@ export default function BridgeCards() {
     if (!dome || !cards) return;
     const setFanned = (on: boolean) => {
       fannedRef.current = on;
+      if (swapping.current) return; // re-applied when the swap ends
       if (on) cards.setAttribute("data-fanned", "");
       else cards.removeAttribute("data-fanned");
     };
@@ -466,7 +467,7 @@ export default function BridgeCards() {
           rotation: 45 + degrees,
           opacity,
         });
-        gsap.set(stemRide, { rotation: degrees, opacity });
+        gsap.set(stemRide, { rotation: degrees }); // always visible: no fade
         gsap.set(cards.querySelectorAll(`.${styles.questionsWindow}`), {
           opacity,
         });
@@ -516,8 +517,6 @@ export default function BridgeCards() {
       // page line (same tip point), finishing before the pin starts.
       const stemGap =
         parseFloat(getComputedStyle(stemRide).top) - header.offsetHeight;
-      const leadGap =
-        parseFloat(getComputedStyle(lead).bottom) - header.offsetHeight;
       const leadLength = lead.offsetHeight;
       const stemLength = stem.offsetHeight;
       const draw = gsap.timeline({
@@ -531,14 +530,8 @@ export default function BridgeCards() {
           invalidateOnRefresh: true,
         },
       });
-      draw
-        .fromTo(lead, { scaleY: 0 }, { scaleY: 1, duration: leadLength })
-        .fromTo(
-          stem,
-          { scaleY: 0 },
-          { scaleY: 1, duration: stemLength },
-          leadLength + leadGap + header.offsetHeight + stemGap,
-        );
+      // The stem is always visible for now (animate-in to be added later).
+      draw.fromTo(lead, { scaleY: 0 }, { scaleY: 1, duration: leadLength });
 
       // Exit line: leaves the centre of the focused card's bottom edge (the
       // dome's bottom) and runs to this section's bottom edge, where the
@@ -579,45 +572,34 @@ export default function BridgeCards() {
     };
   }, [gridsReady]);
 
-  // Slide every card from where it was to its new slot with transforms only (no
-  // layout animation, so the text never re-wraps mid-move). The 4:3 card sizes
-  // scale uniformly, so nothing stretches.
-  useLayoutEffect(() => {
-    const state = flipState.current;
-    if (!state) return;
-    flipState.current = null;
-    Flip.from(state, {
-      duration: SWAP_SECONDS,
-      ease: SWAP_EASE,
-      scale: true,
-      overwrite: true,
-    });
-    const cards = cardsRef.current;
-    if (cards) {
-      cards.style.removeProperty("--fan-duration");
-      if (fannedRef.current) cards.setAttribute("data-fanned", "");
-    }
-  }, [slots]);
-
+  // A swap only changes each card's slot (position + scale, see .left / .right /
+  // .center in BridgeCards.module.css), so every card eases to its new slot with
+  // CSS transitions and nothing re-lays-out. The hover fan (lift, tilt, border)
+  // eases out over the same move, and comes back once it has landed.
   const focus = (role: RoleName) => {
     const slot = slots.indexOf(role);
     if (slot === 1) return;
-    // Measure the cards un-fanned (no tilt/lift, no transition) so the swap's
-    // transforms don't inherit the fan's rotation; the fan is restored once the
-    // swap has been set up (see the layout effect below).
     const cards = cardsRef.current;
     if (cards) {
-      cards.style.setProperty("--fan-duration", "0s");
+      cards.style.setProperty("--fan-duration", `${SWAP_SECONDS}s`);
+      cards.style.setProperty("--fan-ease", SWAP_EASE);
       cards.removeAttribute("data-fanned");
-      void cards.offsetHeight;
     }
-    flipState.current = Flip.getState(
-      cardRefs.current.filter((el): el is HTMLDivElement => el !== null),
-    );
+    swapping.current = true;
+    window.clearTimeout(swapTimer.current);
+    swapTimer.current = window.setTimeout(() => {
+      swapping.current = false;
+      if (!cards) return;
+      cards.style.removeProperty("--fan-duration");
+      cards.style.removeProperty("--fan-ease");
+      if (fannedRef.current) cards.setAttribute("data-fanned", "");
+    }, SWAP_SECONDS * 1000);
     const next = [...slots];
     [next[slot], next[1]] = [next[1], next[slot]];
     setSlots(next);
   };
+
+  useEffect(() => () => window.clearTimeout(swapTimer.current), []);
 
   return (
     <div className={styles.stage} ref={stageRef} data-bridge-cards="true">
@@ -629,7 +611,7 @@ export default function BridgeCards() {
         >
           <span className={styles.lead} ref={leadRef} aria-hidden="true" />
           <div ref={labelRef}>
-            <Label size="lg">{CATEGORIES[category].label}</Label>
+            <p className={styles.categoryLabel}>{CATEGORIES[category].label}</p>
           </div>
           <span
             className={styles.stemRide}
@@ -677,7 +659,7 @@ export default function BridgeCards() {
                   <div className={styles.cardHeader}>
                     <Title
                       className={styles.roleTitle}
-                      size={isFocused ? "lg" : "sm"}
+                      size="lg"
                       color="primary"
                     >
                       {role}
@@ -687,7 +669,7 @@ export default function BridgeCards() {
                       aria-hidden={!isFocused}
                     >
                       <div>
-                        <Block size="lg">{DESCRIPTIONS[role]}</Block>
+                        <Block size="md">{DESCRIPTIONS[role]}</Block>
                       </div>
                     </div>
                   </div>
@@ -713,7 +695,7 @@ export default function BridgeCards() {
                             {CATEGORIES[category].questions[role].map(
                               (question) => (
                                 <li key={question}>
-                                  <Block size={isFocused ? "lg" : "xs"}>{question}</Block>
+                                  <Block size="md">{question}</Block>
                                 </li>
                               ),
                             )}

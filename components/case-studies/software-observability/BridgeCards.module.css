@@ -5,8 +5,6 @@
 .stage {
   /* Plain block, not flex: the pinned unit's parent must not be a flex container
      or ScrollTrigger drops the pin spacing. .pin centres its own content. */
-  /* Gap below the lens block: 160px (Figma) net of the section's 32px row-gap. */
-  margin-top: calc(var(--spacing-5xl) + var(--spacing-xl));
 }
 
 /* Pinned as one unit (BridgeCards.tsx): the header, its lines and the dome. */
@@ -27,6 +25,17 @@
 .header {
   position: relative;
   text-align: center;
+}
+
+/* Category label: Cabinet Grotesk Medium (600 file), 18px (body-lg tier). */
+.categoryLabel {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-lg-size);
+  line-height: var(--text-body-lg-lh);
+  letter-spacing: var(--text-body-lg-ls);
+  color: var(--label-color, var(--text-primary));
 }
 
 .lead,
@@ -56,61 +65,130 @@
 .stemRide {
   position: absolute;
   left: 50%;
-  top: calc(100% + 43.63px - var(--diamond-diagonal) / 2);
+  /* 32px tall, ending flush on the circle's top: the dome sits 8px + 43.63px below the header. */
+  top: calc(100% + var(--spacing-sm) + 43.63px - var(--spacing-xl));
+  height: var(--spacing-xl);
   width: 1px;
-  height: calc(var(--diamond-diagonal) + 2 * var(--spacing-sm));
-  /* The line doesn't exist inside the diamond: only the two 8px ends are
-     drawn, so nothing shows through the diamond while it fades. */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 var(--spacing-sm),
-    transparent var(--spacing-sm),
-    transparent calc(100% - var(--spacing-sm)),
-    #000 calc(100% - var(--spacing-sm))
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 var(--spacing-sm),
-    transparent var(--spacing-sm),
-    transparent calc(100% - var(--spacing-sm)),
-    #000 calc(100% - var(--spacing-sm))
-  );
 }
 
 .stem {
   top: 0;
   left: 0;
   height: 100%;
+  background-color: var(--accent-primary);
+  transform: none; /* always visible — animate-in to be added later */
 }
 
 /* Arc top → centre of the diamond: 8px stem gap + 21px + half the 45.25px
    diamond (Figma 2387:1040 / 2392:1224). */
 .dome {
-  --side-width: 312px;
-  --center-width: 416px;
+  /* Card sizes are the Figma values (centre 416px wide) × --k so the centre card
+     is 364px wide, 2:3 (546px tall); type stays at its real size. */
+  --k: calc(364 / 416);
+  --side-width: calc(var(--center-width) * var(--side-scale));
+  --center-width: calc(416px * var(--k));
+  --center-height: calc(var(--center-width) * 3 / 2);
+  /* Back cards are the focus card at this scale: 312/416 (Figma) × 1.1. */
+  --side-scale: calc(312 / 416 * 1.1);
+  /* 64px below the circle's top edge. */
+  --card-top: var(--spacing-3xl);
+  /* Side cards: how far they sit below the focus card, and how far their inner
+     edge sits from the page centre (half the focus card + a 32px gap, so the
+     three cards sit side by side). */
+  --side-drop: calc(96px * var(--k));
+  --side-gap: calc(var(--center-width) / 2 + var(--spacing-xl));
+  /* How much of the circle shows: from its top down to the top edge of the
+     left background card. */
+  --circle-visible: calc(var(--card-top) + var(--side-drop));
+  /* Where the arc's fill starts to fade: halfway to the background cards' top edge. */
+  --circle-fade-start: calc(var(--circle-visible) / 2);
+  /* Where the arc's fill has faded out completely: the focus card's bottom edge. */
+  --circle-fade-end: calc(var(--card-top) + var(--center-height));
+
+  /* Circle size. Unitless copies of the values above (calc can't multiply two
+     lengths): --card-top-n = --spacing-3xl, --circle-inset-n = --spacing-xl.
+     The circle crosses the side cards' top edge --circle-inset-n inside their
+     outer corner: half-chord h at depth y gives radius R = (h² + y²) / 2y. */
+  --card-top-n: 64;
+  --circle-inset-n: 32;
+  --side-drop-n: calc(96 * var(--k));
+  --side-gap-n: calc(416 * var(--k) / 2 + 32); /* = --side-gap, unitless */
+  --side-width-n: calc(416 * var(--k) * var(--side-scale));
+  --circle-half-chord: calc(
+    var(--side-gap-n) + var(--side-width-n) - var(--circle-inset-n)
+  );
+  --circle-depth: calc(var(--card-top-n) + var(--side-drop-n));
   position: relative;
-  width: 100%;
-  height: 825px; /* centre card's 116px offset + its 709px height */
+  /* Diameter = 2R; fixed, so the circle doesn't change with the window. Square, so it is whole. */
+  width: calc(
+    (
+        var(--circle-half-chord) * var(--circle-half-chord) +
+          var(--circle-depth) * var(--circle-depth)
+      ) /
+      var(--circle-depth) * 1px
+  );
+  /* Hugs the cards: the focus card's bottom edge (--card-top + its height). The
+     circle below is still a full square, masked to its visible top arc. */
+  height: calc(var(--card-top) + var(--center-height));
   margin-top: calc(var(--spacing-sm) + 43.63px);
 }
 
-/* The exported half circle, used as a mask so its color comes from the token. */
+/* Full circle (square box, dome's width) — extends past the dome's now shorter
+   height, but only its top arc is visible. */
 .dome::before {
-  display: none; /* TEMP: previewing without the half circle — remove this line to restore */
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  aspect-ratio: 1248 / 624;
-  background-color: var(--color-grey-500);
-  -webkit-mask: url("/SVG/half%20cir.svg") center / 100% 100% no-repeat;
-  mask: url("/SVG/half%20cir.svg") center / 100% 100% no-repeat;
+  aspect-ratio: 1;
+  /* 15% smaller, shrinking toward the arc's top centre so the top stays put. */
+  transform: scale(0.85);
+  transform-origin: 50% 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: var(--surface-card); /* grey-1000 */
+  border: var(--border-card) var(--border-style-default)
+    var(--surface-card-border);
+  /* Only the top arc: solid down to --circle-fade-start, then fades
+     out (smoothstep curve, same as the question lists) into the page background
+     by --circle-fade-end. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0,
+    rgba(0, 0, 0, 1) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0),
+    rgba(0, 0, 0, 0.972) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.1),
+    rgba(0, 0, 0, 0.896) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.2),
+    rgba(0, 0, 0, 0.784) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.3),
+    rgba(0, 0, 0, 0.648) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.4),
+    rgba(0, 0, 0, 0.5) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.5),
+    rgba(0, 0, 0, 0.352) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.6),
+    rgba(0, 0, 0, 0.216) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.7),
+    rgba(0, 0, 0, 0.104) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.8),
+    rgba(0, 0, 0, 0.028) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.9),
+    rgba(0, 0, 0, 0) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 1)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0,
+    rgba(0, 0, 0, 1) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0),
+    rgba(0, 0, 0, 0.972) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.1),
+    rgba(0, 0, 0, 0.896) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.2),
+    rgba(0, 0, 0, 0.784) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.3),
+    rgba(0, 0, 0, 0.648) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.4),
+    rgba(0, 0, 0, 0.5) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.5),
+    rgba(0, 0, 0, 0.352) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.6),
+    rgba(0, 0, 0, 0.216) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.7),
+    rgba(0, 0, 0, 0.104) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.8),
+    rgba(0, 0, 0, 0.028) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 0.9),
+    rgba(0, 0, 0, 0) calc(var(--circle-fade-start) + (var(--circle-fade-end) - var(--circle-fade-start)) * 1)
+  );
 }
 
 /* 16px square rotated 45° (Figma had 32px), centred on the arc's top. Above the
    spine so its fill hides the stem line behind it. */
 .diamond {
+  display: none; /* TEMP: hidden — remove this line to restore */
   position: absolute;
   z-index: 1;
   top: 0;
@@ -135,40 +213,48 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xl);
-  padding: var(--spacing-lg) var(--spacing-xl);
-  border: 1px solid var(--color-grey-500);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-base); /* solid on every card: no see-through while swapping */
-  width: var(--side-width);
-  height: 531.75px;
-  /* A swap moves the card with transforms (GSAP Flip in BridgeCards.tsx), not
-     by transitioning layout properties. */
+  gap: calc(var(--spacing-xl) * var(--k));
+  padding: var(--spacing-xl);
+  padding-bottom: 0;
+  border: var(--border-card) solid var(--surface-card-border);
+  border-radius: var(--radius-default);
+  background-color: var(
+    --surface-base
+  ); /* solid on every card: no see-through while swapping */
+  /* Every card is laid out at the focus card's size; the back cards are the same
+     card scaled down (--slot-scale), so a swap is only a move + scale and the
+     content never re-lays-out. Slot values come from .left / .right / .center. */
+  width: var(--center-width);
+  height: var(--center-height);
+  top: var(--card-top); /* 64px below the circle's top edge, before scaling */
+  left: calc(50% - var(--center-width) / 2);
+  translate: var(--slot-x, 0px) calc(var(--slot-y, 0px) + var(--lift, 0px));
+  scale: var(--slot-scale, 1);
+  /* `translate` / `rotate` / `scale` are separate from `transform`. Duration and
+     curve are the hover's, except while swapping (BridgeCards.tsx sets
+     --fan-duration / --fan-ease to the swap's, so the un-fan eases with the move). */
+  transition-property: translate, rotate, scale, border-color;
+  transition-duration: var(--fan-duration, var(--press-seconds));
+  transition-timing-function: var(--fan-ease, ease-out);
 }
 
-.card.center {
-  /* Freestyled, not tokenized yet: soft shadow around the focus card, spreading ~64px
-     out from every side (no offset). */
+.card {
+  /* Freestyled, not tokenized yet: soft grey-900 shadow at 15% around every
+     card, spreading ~64px out from every side (no offset). */
   box-shadow:
-    0 0 32px rgb(0 0 0 / 0.24),
-    0 0 64px rgb(0 0 0 / 0.32);
+    0 0 32px color-mix(in srgb, var(--surface-card-border) 15%, transparent),
+    0 0 64px color-mix(in srgb, var(--surface-card-border) 15%, transparent);
 }
 
 .card[role="button"] {
-  border: var(--border-card) solid var(--surface-card-border);
   cursor: pointer;
-  /* `translate` / `scale` are separate from `transform`, so they don't fight the
-     swap's Flip transform. */
-  transition-property: translate, rotate, scale, border-color;
-  transition-duration: var(--fan-duration, var(--press-seconds));
-  transition-timing-function: ease-out;
 }
 
 /* While the pointer is inside the arc (data-fanned, set in BridgeCards.tsx), both
    side cards lift and fan out, tilting away from the focused centre card, so
    it's obvious they're clickable. */
 .cards[data-fanned] .card[role="button"] {
-  translate: 0 calc(-1 * var(--spacing-md));
+  --lift: calc(-1 * var(--spacing-md));
   border-color: var(--color-grey-500);
 }
 
@@ -185,7 +271,7 @@
 }
 
 .card[role="button"]:active {
-  scale: 0.98;
+  scale: calc(var(--side-scale) * 0.98);
 }
 
 .cardHeader {
@@ -194,12 +280,6 @@
   gap: var(--spacing-sm);
 }
 
-/* The title eases between its small and large sizes instead of snapping. */
-.roleTitle {
-  transition-property: font-size, line-height, letter-spacing;
-  transition-duration: var(--swap-seconds);
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); /* ≈ expo-out */
-}
 
 /* Description: height opens/closes (0fr → 1fr) with a fade and slight rise, so
    it grows in with the card rather than popping. Only the focused card's is open. */
@@ -208,10 +288,12 @@
   grid-template-rows: 0fr;
   opacity: 0;
   translate: 0 var(--spacing-sm);
-  margin-top: calc(-1 * var(--spacing-sm)); /* cancels the header's gap while closed */
+  margin-top: calc(
+    -1 * var(--spacing-sm)
+  ); /* cancels the header's gap while closed */
   transition-property: grid-template-rows, opacity, translate, margin-top;
   transition-duration: var(--swap-seconds);
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* = power3.inOut */
 }
 
 .description > div {
@@ -227,29 +309,30 @@
 }
 
 /* Question list window. The lists scroll up on a loop (BridgeCards.tsx); the mask
-   fades them in over the bottom --fade-size and out over the top --fade-size
-   (the top edge sits 32px below the role name/description, the card's gap). Holds the real
-   list and, over it, the crisp vector pixel version used on background cards. */
+   fades them in over the bottom --fade-size and out over the top --fade-size.
+   Stops follow a smoothstep curve (not a straight ramp) so the fade has no
+   visible start/end edge. */
 .questionsWindow {
-  /* Fade length. Stops follow a smoothstep curve (not a straight ramp) so the
-     fade has no visible start/end edge. */
-  --fade-size: var(--spacing-3xl);
+  --fade-size: var(--spacing-4xl);
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  box-sizing: border-box;
+  border-top: var(--border-card) var(--border-style-default) var(--surface-card-border);
+  /* TEMP: other borders hidden — restore: border: var(--border-card) var(--border-style-default) var(--surface-card-border); */
   -webkit-mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.0) calc(var(--fade-size) * 0.0),
-    rgba(0, 0, 0, 0.028) calc(var(--fade-size) * 0.1),
-    rgba(0, 0, 0, 0.104) calc(var(--fade-size) * 0.2),
-    rgba(0, 0, 0, 0.216) calc(var(--fade-size) * 0.3),
-    rgba(0, 0, 0, 0.352) calc(var(--fade-size) * 0.4),
-    rgba(0, 0, 0, 0.5) calc(var(--fade-size) * 0.5),
-    rgba(0, 0, 0, 0.648) calc(var(--fade-size) * 0.6),
-    rgba(0, 0, 0, 0.784) calc(var(--fade-size) * 0.7),
-    rgba(0, 0, 0, 0.896) calc(var(--fade-size) * 0.8),
-    rgba(0, 0, 0, 0.972) calc(var(--fade-size) * 0.9),
+    rgba(0, 0, 0, 0.15) calc(var(--fade-size) * 0.0),
+    rgba(0, 0, 0, 0.174) calc(var(--fade-size) * 0.1),
+    rgba(0, 0, 0, 0.238) calc(var(--fade-size) * 0.2),
+    rgba(0, 0, 0, 0.334) calc(var(--fade-size) * 0.3),
+    rgba(0, 0, 0, 0.449) calc(var(--fade-size) * 0.4),
+    rgba(0, 0, 0, 0.575) calc(var(--fade-size) * 0.5),
+    rgba(0, 0, 0, 0.701) calc(var(--fade-size) * 0.6),
+    rgba(0, 0, 0, 0.816) calc(var(--fade-size) * 0.7),
+    rgba(0, 0, 0, 0.912) calc(var(--fade-size) * 0.8),
+    rgba(0, 0, 0, 0.976) calc(var(--fade-size) * 0.9),
     rgba(0, 0, 0, 1.0) calc(var(--fade-size) * 1.0),
     rgba(0, 0, 0, 1.0) calc(100% - var(--fade-size) * 1.0),
     rgba(0, 0, 0, 0.972) calc(100% - var(--fade-size) * 0.9),
@@ -265,16 +348,16 @@
   );
   mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.0) calc(var(--fade-size) * 0.0),
-    rgba(0, 0, 0, 0.028) calc(var(--fade-size) * 0.1),
-    rgba(0, 0, 0, 0.104) calc(var(--fade-size) * 0.2),
-    rgba(0, 0, 0, 0.216) calc(var(--fade-size) * 0.3),
-    rgba(0, 0, 0, 0.352) calc(var(--fade-size) * 0.4),
-    rgba(0, 0, 0, 0.5) calc(var(--fade-size) * 0.5),
-    rgba(0, 0, 0, 0.648) calc(var(--fade-size) * 0.6),
-    rgba(0, 0, 0, 0.784) calc(var(--fade-size) * 0.7),
-    rgba(0, 0, 0, 0.896) calc(var(--fade-size) * 0.8),
-    rgba(0, 0, 0, 0.972) calc(var(--fade-size) * 0.9),
+    rgba(0, 0, 0, 0.15) calc(var(--fade-size) * 0.0),
+    rgba(0, 0, 0, 0.174) calc(var(--fade-size) * 0.1),
+    rgba(0, 0, 0, 0.238) calc(var(--fade-size) * 0.2),
+    rgba(0, 0, 0, 0.334) calc(var(--fade-size) * 0.3),
+    rgba(0, 0, 0, 0.449) calc(var(--fade-size) * 0.4),
+    rgba(0, 0, 0, 0.575) calc(var(--fade-size) * 0.5),
+    rgba(0, 0, 0, 0.701) calc(var(--fade-size) * 0.6),
+    rgba(0, 0, 0, 0.816) calc(var(--fade-size) * 0.7),
+    rgba(0, 0, 0, 0.912) calc(var(--fade-size) * 0.8),
+    rgba(0, 0, 0, 0.976) calc(var(--fade-size) * 0.9),
     rgba(0, 0, 0, 1.0) calc(var(--fade-size) * 1.0),
     rgba(0, 0, 0, 1.0) calc(100% - var(--fade-size) * 1.0),
     rgba(0, 0, 0, 0.972) calc(100% - var(--fade-size) * 0.9),
@@ -290,11 +373,17 @@
   );
 }
 
+/* TEMP: top and bottom fades hidden — delete this rule to restore them. */
+.questionsWindow {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 /* Two copies of the list stacked, translated by the ticker. */
 .track {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg); /* same as the list's own gap, so the loop is even */
+  gap: calc(var(--spacing-xl) * var(--k)); /* same as the list's own gap, so the loop is even */
   will-change: transform;
 }
 
@@ -305,7 +394,7 @@
 .questions {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg); /* unfocused cards: 24px, scaled to their 24px type */
+  gap: calc(var(--spacing-xl) * var(--k));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -323,54 +412,67 @@
   fill: var(--text-subtle);
 }
 
+/* Message bubble (Figma 3374:1412): blue fill, 16px padding, 16px corners with
+   the bottom-right square, full card width, text left-aligned. */
 .questions p {
-  line-height: 1.2;
-  text-align: center; /* every card, including the right one's right-aligned default */
-  color: var(--text-subtle); /* Block has no subtle color option */
+  box-sizing: border-box;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-default) var(--radius-default) 0 var(--radius-default);
+  background-color: var(--accent-primary);
+  font-weight: var(--font-weight-semibold); /* Block has no semibold option */
+  text-align: left;
+  color: var(--text-primary-strong); /* grey-50 */
+  /* Hover's speed, or the swap's while a swap runs (--fan-duration / --fan-ease). */
+  transition: background-color var(--fan-duration, var(--press-seconds)) var(--fan-ease, ease-out);
 }
 
-/* Background cards' questions sit a step darker than the focused card's. */
+/* Background cards: dark bubbles (--surface-card is grey-1000). */
 .card[role="button"] .questions p {
-  color: var(--color-grey-800);
+  background-color: var(--surface-card);
 }
 
-/* Slots are all positioned from `left` so a swap can transition between them. */
-
-/* Left card: right edge 96px (--spacing-4xl) left of centre. */
-.left {
-  top: 212px;
-  left: calc(50% - var(--spacing-4xl) - var(--side-width));
+/* Hovering a background card: its bubbles go blue and every other card's
+   (focus card and the other background card) go dark. */
+.cards:has(.card[role="button"]:hover) .card .questions p {
+  background-color: var(--surface-card);
 }
 
-/* Right card: mirrored, text right-aligned. */
+.cards:has(.card[role="button"]:hover) .card[role="button"]:hover .questions p {
+  background-color: var(--accent-primary);
+}
+
+
+
+/* Slots. Back cards scale about their centre, so the move to a slot is a
+   translate of the card's centre: ±(gap + half the visible width) across, and
+   down by the drop minus what the centre-scale already lowers the top edge. */
+.left,
 .right {
-  top: 217px;
-  left: calc(50% + var(--spacing-4xl));
-  text-align: right;
+  --slot-scale: var(--side-scale);
+  --slot-y: calc(
+    var(--side-drop) - var(--center-height) * (1 - var(--side-scale)) / 2
+  );
 }
 
-.right .cardHeader {
-  align-items: flex-end;
+/* Left card: inner edge --side-gap left of centre. */
+.left {
+  --slot-x: calc(-1 * (var(--side-gap) + var(--side-width) / 2));
 }
 
-/* Centre card (the focused role): solid fill, larger type, and stacked above the
-   side cards (they overlap it by 112px and tuck behind its fill). */
+/* Right card: mirrored. */
+.right {
+  --slot-x: calc(var(--side-gap) + var(--side-width) / 2);
+}
+
+/* Centre card (the focused role): stacked above the side cards (they tuck behind
+   its fill). */
 .center {
   z-index: 1;
-  top: 116px;
-  left: calc(50% - var(--center-width) / 2);
-  width: var(--center-width);
-  height: 709px;
-  padding: var(--spacing-xl);
-}
-
-.center .questions,
-.center .track {
-  gap: var(--spacing-xl);
 }
 
 /* Leaves the centre of the dome's bottom edge (the focused card's bottom) and
    runs to the section's bottom edge; height is set in BridgeCards.tsx. */
 .exit {
+  visibility: hidden; /* TEMP: hidden — remove this line to restore */
   top: 100%;
 }

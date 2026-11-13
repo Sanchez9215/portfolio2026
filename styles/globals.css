@@ -130,6 +130,11 @@
   /* Red */
   --color-red-500: #FF7878;
 
+  /* Status — copied from XOPS's 500 anchors (success/caution/danger) */
+  --color-success-500: #10B981;
+  --color-caution-500: #FF9500;
+  --color-danger-500:  #EF4444;
+
   /* ----------------------------------------------------------
      PRIMITIVES — Typography
      ---------------------------------------------------------- */
@@ -154,6 +159,7 @@
   --spacing-lg:  24px;
   --spacing-xl:  32px;
   --spacing-2xl: 48px;
+  --spacing-52:  52px;
   --spacing-3xl: 64px;
   --spacing-4xl: 96px;
   --spacing-5xl: 128px;
@@ -167,6 +173,7 @@
   --border-radius-sm:   6px;   /* was 12px — updated for the primary+icon slide-button redesign, Figma node 384:8384/384:8373 */
   --border-radius-sm-md: 12px; /* sits between sm/md — the primary+icon redesign above moved sm off of 12px, this is a distinct step */
   --border-radius-md:   16px;
+  --border-radius-mlg:  20px;  /* same naming as --spacing-mlg */
   --border-radius-lg:   32px;
   --border-radius-xl:   48px;
   --border-radius-full: 9999px;
@@ -349,6 +356,7 @@
   --text-secondary:              var(--color-grey-500);
   --text-tertiary:               var(--color-grey-650);
   --text-subtle:                 var(--color-grey-700);
+  --text-muted:                  var(--color-grey-800);
   --text-body-display-statement: var(--color-grey-500);
   --text-body-display-support:   var(--color-grey-700);
   --text-accent:                 var(--color-blue-500);
@@ -363,6 +371,14 @@
 
   --accent-primary: var(--color-blue-500);
   --accent-warning: var(--color-red-500);
+
+  /* ----------------------------------------------------------
+     SEMANTIC — Status
+     ---------------------------------------------------------- */
+
+  --status-success: var(--color-success-500);
+  --status-caution: var(--color-caution-500);
+  --status-danger:  var(--color-danger-500);
 
   /* ----------------------------------------------------------
      SEMANTIC — Border
@@ -438,6 +454,11 @@
   --text-display-sm-size:     48px;
   --text-display-sm-lh:       53px;
   --text-display-sm-ls:       -0.02em;
+
+  /* heading-2xl — Cabinet Grotesk Medium (600 file), Software Observability Context section */
+  --text-heading-2xl-size:    40px;
+  --text-heading-2xl-lh:      48px;
+  --text-heading-2xl-ls:      -0.01em;
 
   /* heading-xl */
   --text-heading-xl-size:     32px;
