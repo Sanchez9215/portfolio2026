@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   COLS,
   FAR,
-  HORIZON,
   NEAR_BASE,
   PEAK_PX,
   DEFAULT_GEOMETRY,
@@ -24,11 +23,6 @@ import styles from "./MountainTerrain.module.css";
 export const DEFAULT_LINES = 50; // how many ridge lines the mountain has (more = denser)
 const MIN_LINES = 30; // lowest the "Line detail" slider goes
 const MAX_LINES = 220; // highest the "Line detail" slider goes
-// How fast the lines fade from grey-500 to grey-1000 below the MVP box.
-// 1 = steady fade. Lower (0.3) = goes dark right away, more contrast.
-// Higher (2) = stays light, then goes dark near the bottom.
-const GRADIENT_FALLOFF = 0.2;
-const GRADIENT_STOPS = 10; // smoothness of the fade (more = smoother, no visible effect past ~24)
 
 function hexToRgb(hex: string) {
   const n = parseInt(hex.replace("#", ""), 16);

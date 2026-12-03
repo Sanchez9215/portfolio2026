@@ -1,7 +1,6 @@
 import {
   FAR,
   HERO,
-  HORIZON,
   NEAR_BASE,
   PEAK_PX,
   DEFAULT_GEOMETRY,

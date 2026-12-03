@@ -4,21 +4,17 @@ import { STATIC_FINAL_ATTRIBUTE } from "@/components/staticFinalState";
 import AnatomyFrame from "@/components/case-studies/software-observability/AnatomyFrame";
 import AnatomyTooltipsRow from "@/components/case-studies/software-observability/AnatomyTooltipsRow";
 import BridgeCards from "@/components/case-studies/software-observability/BridgeCards";
-import SquareGrid from "@/components/case-studies/software-observability/SquareGrid";
-import UsageBeamReveal from "@/components/case-studies/software-observability/UsageBeamReveal";
 // import BridgeLens from "@/components/case-studies/software-observability/BridgeLens"; — hidden for now, not deleted
 import Section from "@/components/Section";
 import PriorityMountain from "@/components/case-studies/software-observability/PriorityMountain";
 import PriorityRings from "@/components/case-studies/software-observability/PriorityRings";
 import PageCenterLine from "@/components/case-studies/software-observability/PageCenterLine";
-import ThresholdDropLine from "@/components/case-studies/software-observability/ThresholdDropLine";
 import SapAribaLogo from "@/components/case-studies/software-observability/SapAribaLogo";
 import FlexeraLogo from "@/components/case-studies/software-observability/FlexeraLogo";
 import MicrosoftLogo from "@/components/case-studies/software-observability/MicrosoftLogo";
 import OktaLogo from "@/components/case-studies/software-observability/OktaLogo";
 import Tag from "@/components/Tag";
 import LabelBlock from "@/components/LabelBlock";
-import Tooltip from "@/components/Tooltip";
 import Block from "@/components/Block";
 import Card from "@/components/Card";
 import SectionIntroductionEntry from "@/components/case-studies/software-observability/SectionIntroductionEntry";
@@ -45,7 +41,6 @@ import CardColumn from "@/components/CardColumn";
 import SectionImg from "@/components/SectionImg";
 // import DataGlossaryTable from "@/components/case-studies/software-observability/DataGlossaryTable"; — hidden, see section.data-dictionary
 import DataDictionaryScene from "@/components/case-studies/software-observability/DataDictionaryScene";
-import FrameworkAdaptationEyes from "@/components/case-studies/software-observability/FrameworkAdaptationEyes";
 // import ObservabilityEyes from "@/components/case-studies/software-observability/ObservabilityEyes"; — hidden, see section.observability-eyes below
 // import FrameworkScene from "@/components/case-studies/software-observability/FrameworkScene"; — hidden, replaced by CubeLattice in section.framework
 import CubeLattice from "@/components/case-studies/software-observability/CubeLattice";
