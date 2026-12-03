@@ -4,7 +4,9 @@ import {
   HORIZON,
   NEAR_BASE,
   PEAK_PX,
-  PLANE_HALF_WIDTH,
+  DEFAULT_GEOMETRY,
+  type Geometry,
+  warpX,
   heightAt,
 } from "./terrain";
 
@@ -161,12 +163,13 @@ export function project(
   heightFraction: number,
   width: number,
   height: number,
+  geometry: Geometry = DEFAULT_GEOMETRY,
 ) {
   const scale = 1 / (1 + p.z * FAR);
-  const baselineY = height * (HORIZON + (NEAR_BASE - HORIZON) * scale);
+  const baselineY = height * (geometry.horizon + (NEAR_BASE - geometry.horizon) * scale);
   const lift = (height * PEAK_PX * scale) / terrainMax();
   return {
-    x: width / 2 + p.x * width * PLANE_HALF_WIDTH * scale,
+    x: width / 2 + warpX(p.x) * width * geometry.halfWidth * scale,
     y: baselineY - heightFraction * terrainMax() * lift,
   };
 }

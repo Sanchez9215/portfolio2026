@@ -7,15 +7,19 @@ import styles from "./OverviewEmbedRadius.module.css";
 
 // The legacy All Software page as a bare live embed (no tooltips), same card
 // and 16px rounding as the Overview embeds.
-export default function AllSoftwareLegacyEmbed() {
+export default function AllSoftwareLegacyEmbed({
+  nativeWidth = 1440,
+}: {
+  nativeWidth?: number;
+}) {
   return (
     <ImgCard variant="embed" allowOverflow>
       <LiveEmbed
-        nativeWidth={1440}
+        nativeWidth={nativeWidth}
         disableCanvasTransition
         className={styles.liveEmbed}
       >
-        <AllSoftwareLegacy hideRegionFilter finalFilterButton />
+        <AllSoftwareLegacy hideRegionFilter finalFilterButton showPagination />
       </LiveEmbed>
     </ImgCard>
   );

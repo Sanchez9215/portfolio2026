@@ -1,7 +1,7 @@
 "use client";
 
+import { OVERVIEW_EMBED_NATIVE_HEIGHT } from "./overviewEmbed";
 import { useLayoutEffect, useRef, useState } from "react";
-import ImgCard from "@/components/ImgCard";
 import PrototypeTabs from "@/components/PrototypeTabs";
 import LiveEmbed from "@/components/LiveEmbed";
 import OverviewLegacy from "@/design-systems/xops/legacy/OverviewLegacy";
@@ -9,6 +9,7 @@ import AnnotationConnectorHotspot, {
   AnnotationHotspotData,
 } from "./AnnotationConnectorHotspot";
 import { QUESTION_LABELS } from "./SoftwareSystemMap";
+import { DOT_R, MARKER_GAP, roundedPath } from "./connectorPath";
 import styles from "./OverviewPrototype1QuestionsMap.module.css";
 
 // One tooltip set per question (same order as QUESTION_LABELS), filled in
@@ -488,12 +489,613 @@ const VISIBLE_QUESTION_HOTSPOTS: AnnotationHotspotData[][] =
     ];
   });
 
+// ── Column tooltips (replace the in-embed hotspots) ──────────────────────
+// Figma 325:3737. Two columns flank the prototype: left = cols 1–2 + the gap
+// after col 2, right = cols 11–12 + the gap before col 11 (placement lives in
+// software-observability.module.css). Each column is two groups pinned to its
+// top and bottom. Only "What do we own?" is filled in so far; the other tabs
+// get their sets later. Connector lines and motion come next.
+// `target` = selector (inside the embed) of the element the connector points
+// at; tooltips without one keep the plain horizontal stub for now.
+export type ColumnTooltip = {
+  id: string;
+  title: string;
+  question: string;
+  // Optional: tooltips without a role (e.g. the Learnings map) show no tag.
+  role?: string | string[];
+  /** Fades the whole tooltip and its connector (0 to 1). */
+  opacity?: number;
+  /** Muted look: grey-500 connector and dot, subtle title and body text. */
+  subtle?: boolean;
+  /** Picks the marker's exact end (layer-local px) from the tooltip dot's
+   *  position (layer-local px), the layer's rect, and whether the tooltip is in
+   *  the left column; return null to use `target` as usual. */
+  resolveTarget?: (
+    dot: { x: number; y: number },
+    layer: DOMRect,
+    left: boolean,
+  ) => { x: number; y: number } | null;
+  target?: string;
+  // "below": marker centred on the target's label text, on the target's bottom
+  // border (default is beside the target, on the side facing the tooltip column).
+  // "left": marker MARKER_GAP left of the target's box, in either column.
+  // "right": marker MARKER_GAP right of the target's label text, centred on it.
+  // "center": marker exactly on the middle of the target (a zero-size point).
+  // "boxRight": marker MARKER_GAP right of the target's box (its right edge).
+  anchor?: "below" | "right" | "left" | "center" | "boxRight";
+  /** Extra flat line with a dot at each end (selectors inside the embed).
+   *  "horizontal": level with the marker, from the horizontal centre of `from`
+   *  to that of `to`. "vertical": MARKER_GAP right of the right (outside) edge of `from`, from
+   *  `from`'s top edge to `to`'s bottom edge. "top": along `from`'s top border,
+   *  SPAN_INSET in from each side; the connector's angled part attaches to
+   *  its centre (`to` unused). "left": a vertical line MARKER_GAP left of the
+   *  leftmost of `from` and `to`, from `from`'s vertical centre to `to`'s; the
+   *  connector attaches to its centre. "right": a vertical line exactly on the
+   *  right edge of `from`, over its full height (`to` unused); the connector
+   *  attaches to its centre. */
+  spanLine?: {
+    from: string;
+    to: string | ((root: HTMLElement) => HTMLElement | null);
+    axis: "horizontal" | "vertical" | "top" | "left" | "right";
+    /** "left" only: selector of an element whose left edge the line sits on,
+     *  instead of MARKER_GAP left of the leftmost of `from`/`to`. */
+    alignTo?: string;
+  };
+};
+type ColumnTooltips = { left: ColumnTooltip[][]; right: ColumnTooltip[][] };
+
+const COLUMN_TOOLTIPS: (ColumnTooltips | null)[] = [
+  // What do we own?
+  {
+    left: [
+      [
+        {
+          id: "org",
+          target: '[data-hotspot="geographic-filtering"] > :first-child > :first-child',
+          title: "Org & Regional Scope",
+          question:
+            "How is our software distributed across regions and business units?",
+          role: "SAM",
+        },
+        {
+          id: "inventory",
+          target: '[data-hotspot="total-licenses-owned"] > :first-child',
+          title: "Inventory",
+          question: "How many licenses do we own?",
+          role: "SAM",
+        },
+        {
+          id: "licensing",
+          // Commercial row's colour swatch (legend > row > label group > swatch).
+          target:
+            '[data-hotspot="total-licenses-owned"] > :nth-child(3) > :first-child > :first-child > :first-child',
+          title: "Licensing Models",
+          question: "How\u2019s our software broken down by billing model?",
+          role: "SAM",
+        },
+      ],
+      [
+        {
+          id: "purchases",
+          anchor: "below",
+          target: '[data-hotspot="lifecycle-stage-terms"] button:nth-of-type(1)',
+          title: "Incoming Purchases",
+          question: "What software is being purchased?",
+          role: "FIN OPS",
+        },
+        {
+          id: "preparing",
+          anchor: "below",
+          target: '[data-hotspot="lifecycle-stage-terms"] button:nth-of-type(2)',
+          title: "Preparing for Use",
+          question: "What software is being set up and added to our inventory?",
+          role: "IT OPS",
+        },
+      ],
+    ],
+    right: [
+      [
+        {
+          id: "seats",
+          // The "Assigned" label text (first <p> in the stat tile).
+          target: '[data-hotspot="assigned-licenses"] p',
+          title: "Seat Distribution",
+          question: "How many licenses have been assigned vs. remain unused?",
+          role: "SAM",
+        },
+      ],
+      [
+        {
+          id: "renewal",
+          anchor: "below",
+          target: '[data-hotspot="lifecycle-stage-terms"] button:nth-of-type(4)',
+          title: "Renewal Risk",
+          question: "What contracts are coming up for renewal?",
+          role: "FIN OPS",
+        },
+        {
+          id: "active",
+          anchor: "below",
+          target: '[data-hotspot="lifecycle-stage-terms"] button:nth-of-type(3)',
+          title: "Active Inventory",
+          question:
+            "What software do we own, manage, and deploy across the organization?",
+          role: "SAM",
+        },
+      ],
+    ],
+  },
+  // What does it cost?
+  {
+    left: [
+      [
+        {
+          id: "org-spend",
+          target: '[data-hotspot="geographic-filtering"] > :first-child > :first-child',
+          title: "Org Spend",
+          question: "How much is each organizational unit spending on software?",
+          role: "FIN OPS",
+        },
+      ],
+      [
+        {
+          id: "pipeline",
+          anchor: "below",
+          target: LIFECYCLE_TAB(1),
+          title: "Procurement Pipeline",
+          question: "What new spend is in the pipeline?",
+          role: "FIN OPS",
+        },
+      ],
+    ],
+    right: [
+      [
+        {
+          id: "annual-spend",
+          target: '[data-hotspot="spend-stats"] > :nth-child(1) p',
+          title: "Annual Spend",
+          question: "How much are we spending per year?",
+          role: ["SAM", "FIN OPS"],
+        },
+        {
+          id: "renewal-cost",
+          target: '[data-hotspot="spend-stats"] > :nth-child(2) p',
+          title: "Renewal Cost",
+          question: "How much will software renewals cost us?",
+          role: ["SAM", "FIN OPS"],
+        },
+        {
+          id: "vendors",
+          anchor: "right",
+          target: '[data-hotspot="top-spend-vendor"]',
+          title: "Vendor Concentration",
+          question:
+            "What vendors is the majority of our annual spend concentrated with?",
+          role: ["SAM", "FIN OPS"],
+        },
+      ],
+      [
+        {
+          id: "upcoming-renewals",
+          anchor: "below",
+          target: LIFECYCLE_TAB(4),
+          title: "Upcoming Renewals",
+          question: "Which software renewals are coming up, and for how much?",
+          role: ["SAM", "FIN OPS"],
+        },
+      ],
+    ],
+  },
+  // How is it used?
+  {
+    left: [
+      [
+        {
+          id: "active-inactive",
+          anchor: "left",
+          // Active row's colour swatch (legend > row > label group > swatch).
+          target:
+            '[data-hotspot="license-utilization"] + * + * > :nth-child(1) > :first-child > :first-child',
+          title: "Active vs. Inactive",
+          question:
+            "How many assigned licenses are active vs. inactive? (Overall)",
+          role: "SAM",
+        },
+        {
+          id: "reclaimable",
+          anchor: "left",
+          // Inactive row's colour swatch.
+          target:
+            '[data-hotspot="license-utilization"] + * + * > :nth-child(2) > :first-child > :first-child',
+          title: "Reclaimable Licenses",
+          question: "What licenses can be reclaimed and reassigned right now?",
+          role: "SAM",
+        },
+      ],
+      [
+        {
+          id: "rollout-adoption",
+          anchor: "below",
+          target: LIFECYCLE_TAB(2),
+          title: "Rollout Adoption",
+          question: "Is adoption of newly rolled-out software meeting target?",
+          role: "IT OPS",
+        },
+      ],
+    ],
+    right: [
+      [], // empty top group keeps the tooltip pinned to the bottom
+      [
+        {
+          id: "spend-adoption",
+          anchor: "below",
+          target: LIFECYCLE_TAB(3),
+          title: "Spend vs. Adoption",
+          question:
+            "What software has the biggest gap between high spend and low adoption?",
+          role: ["SAM", "FIN OPS"],
+        },
+      ],
+    ],
+  },
+  // Are we compliant?
+  {
+    left: [
+      [
+        {
+          id: "compliance-stance",
+          target: '[data-hotspot="compliance-granularity"]',
+          title: "Compliance Stance",
+          question: "What is our compliance stance overall?",
+          role: "SAM",
+        },
+      ],
+    ],
+    right: [
+      [
+        {
+          id: "audit-risk",
+          // Instances column header.
+          target: '[data-hotspot="top-non-compliant"] th:nth-child(2)',
+          title: "Audit Risk",
+          question: "Which software carries the most audit risk?",
+          role: "SAM",
+        },
+        {
+          id: "over-deployed",
+          // Type column header.
+          target: '[data-hotspot="top-non-compliant"] th:nth-child(3)',
+          title: "Over-Deployed Software",
+          question: "What software has over assigned licenses?",
+          role: "SAM",
+        },
+      ],
+    ],
+  },
+];
+
+// The old in-embed hotspot tooltips (QUESTION_HOTSPOTS above) are kept, not
+// deleted, but no longer rendered.
+const SHOW_LEGACY_HOTSPOTS = false;
+
+// ── Connector lines ───────────────────────────────────────────────────────
+// Each connector runs: start dot (beside the title) → straight horizontal →
+// 45° diagonal → marker dot on the target. The diagonal's run equals its rise
+// (45°), so its size is fixed by the vertical offset between the two dots
+// (dy); the horizontal takes up the rest of the distance, getting the line
+// close to the target before the diagonal attaches:
+//   horizontal length = |dx| − |dy|   (never below 0)
+// Measured live from the DOM (so it follows the embed's scale).
+type Elbow = {
+  id: string;
+  d: string;
+  end: { x: number; y: number };
+  opacity?: number;
+  subtle?: boolean;
+  span?: { x1: number; y1: number; x2: number; y2: number };
+};
+
+// Inset (px) of a "top" span line from each side of its card.
+const SPAN_INSET = 16;
+
+export function ConnectorLayer({ tips }: { tips: ColumnTooltip[] }) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [elbows, setElbows] = useState<Elbow[]>([]);
+
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    const root = svg?.parentElement;
+    if (!svg || !root) return;
+    const measure = () => {
+      const o = svg.getBoundingClientRect();
+      const next: Elbow[] = [];
+      for (const tip of tips) {
+        if (!tip.target) continue;
+        const dot = root.querySelector<HTMLElement>(
+          `[data-tip-start="${tip.id}"]`,
+        );
+        const target = root.querySelector<HTMLElement>(tip.target);
+        if (!dot || !target) continue;
+        const left = !!dot.closest('[data-tooltip-col="left"]');
+        const d = dot.getBoundingClientRect();
+        const t = target.getBoundingClientRect();
+        const sx = d.left + d.width / 2 - o.left;
+        const sy = d.top + d.height / 2 - o.top;
+        // Marker: 8px outside the target's near edge, centered on its height.
+        const below = tip.anchor === "below";
+        // "below": x is the centre of the label text (a bare text node in the
+        // tab button); y is the pill's bottom border.
+        let tr = t;
+        if (below || tip.anchor === "right") {
+          const textNode = Array.from(target.childNodes).find(
+            (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+          );
+          if (textNode) {
+            const range = document.createRange();
+            range.selectNodeContents(textNode);
+            tr = range.getBoundingClientRect();
+          }
+        }
+        const onPoint = tip.anchor === "center";
+        const ex0 = onPoint
+          ? t.left + t.width / 2 - o.left
+          : below
+          ? tr.left + tr.width / 2 - o.left
+          : tip.anchor === "left"
+          ? t.left - MARKER_GAP - DOT_R - o.left
+          : tip.anchor === "boxRight"
+          ? t.right + MARKER_GAP + DOT_R - o.left
+          : tip.anchor === "right"
+          ? tr.right + MARKER_GAP + DOT_R - o.left
+          : (left ? t.left - MARKER_GAP - DOT_R : t.right + MARKER_GAP + DOT_R) - o.left;
+        const ey0 = onPoint
+          ? t.top + t.height / 2 - o.top
+          : below
+          ? t.bottom - o.top // centred on the pill's bottom border
+          : tip.anchor === "right"
+          ? tr.top + tr.height / 2 - o.top
+          : t.top + t.height / 2 - o.top;
+        // A tooltip can pick its own end point from where its dot is (layer-local
+        // px), e.g. so the connector can run level.
+        const leftA =
+          tip.spanLine?.axis === "left"
+            ? root.querySelector<HTMLElement>(tip.spanLine.from)
+            : null;
+        const leftB =
+          tip.spanLine?.axis === "left" && typeof tip.spanLine.to === "string"
+            ? root.querySelector<HTMLElement>(tip.spanLine.to)
+            : null;
+        const leftSpan =
+          leftA && leftB
+            ? (() => {
+                const ra = leftA.getBoundingClientRect();
+                const rb = leftB.getBoundingClientRect();
+                const edge = tip.spanLine?.alignTo
+                  ? root.querySelector<HTMLElement>(tip.spanLine.alignTo)
+                  : null;
+                const x = edge
+                  ? edge.getBoundingClientRect().left - o.left
+                  : Math.min(ra.left, rb.left) - MARKER_GAP - DOT_R - o.left;
+                return {
+                  x1: x,
+                  x2: x,
+                  y1: ra.top + ra.height / 2 - o.top,
+                  y2: rb.top + rb.height / 2 - o.top,
+                };
+              })()
+            : null;
+        const rightEl =
+          tip.spanLine?.axis === "right"
+            ? root.querySelector<HTMLElement>(tip.spanLine.from)
+            : null;
+        const rightSpan = rightEl
+          ? (() => {
+              const ra = rightEl.getBoundingClientRect();
+              const x = ra.right - o.left;
+              return { x1: x, x2: x, y1: ra.top - o.top, y2: ra.bottom - o.top };
+            })()
+          : null;
+        const edgeSpan = leftSpan ?? rightSpan;
+        const topEl =
+          tip.spanLine?.axis === "top"
+            ? root.querySelector<HTMLElement>(tip.spanLine.from)
+            : null;
+        const topRect = topEl?.getBoundingClientRect();
+        const resolved = edgeSpan
+          ? { x: edgeSpan.x1, y: (edgeSpan.y1 + edgeSpan.y2) / 2 }
+          : topRect
+          ? {
+              x: topRect.left + topRect.width / 2 - o.left,
+              y: topRect.top - o.top,
+            }
+          : tip.resolveTarget?.({ x: sx, y: sy }, o, left);
+        const ex = resolved ? resolved.x : ex0;
+        const ey = resolved ? resolved.y : ey0;
+        const dir = left ? 1 : -1;
+        const dy = Math.abs(ey - sy);
+        const dx = Math.abs(ex - sx);
+        const run = Math.min(dy, dx); // diagonal's horizontal run (= rise at 45°)
+        const hx = ex - dir * run; // where the horizontal ends
+        const diagEndY = sy + Math.sign(ey - sy) * run;
+        let span: Elbow["span"];
+        if (edgeSpan) {
+          span = edgeSpan;
+        } else if (tip.spanLine) {
+          const a = root.querySelector<HTMLElement>(tip.spanLine.from);
+          const b =
+            typeof tip.spanLine.to === "function"
+              ? tip.spanLine.to(root)
+              : root.querySelector<HTMLElement>(tip.spanLine.to);
+          if (a && b) {
+            const ra = a.getBoundingClientRect();
+            const rb = b.getBoundingClientRect();
+            span =
+              tip.spanLine.axis === "top"
+                ? {
+                    x1: ra.left + SPAN_INSET - o.left,
+                    x2: ra.right - SPAN_INSET - o.left,
+                    y1: ra.top - o.top,
+                    y2: ra.top - o.top,
+                  }
+                : tip.spanLine.axis === "horizontal"
+                ? {
+                    x1: ra.left + ra.width / 2 - o.left,
+                    x2: rb.left + rb.width / 2 - o.left,
+                    y1: ey,
+                    y2: ey,
+                  }
+                : {
+                    x1: ra.right + MARKER_GAP * 2 - o.left,
+                    x2: ra.right + MARKER_GAP * 2 - o.left,
+                    y1: ra.top - o.top,
+                    y2: rb.bottom - o.top,
+                  };
+          }
+        }
+        next.push({
+          id: tip.id,
+          span,
+          d: roundedPath([
+                { x: sx, y: sy },
+                { x: hx, y: sy },
+                { x: ex, y: diagEndY },
+                { x: ex, y: ey },
+              ]),
+          end: { x: ex, y: ey },
+          opacity: tip.opacity,
+          subtle: tip.subtle,
+        });
+      }
+      setElbows(next);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(root);
+    window.addEventListener("resize", measure);
+    document.fonts?.ready?.then(measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [tips]);
+
+  return (
+    <svg ref={svgRef} className={styles.connectors} aria-hidden="true">
+      {elbows.map((e) => (
+        <g
+          key={e.id}
+          className={e.subtle ? styles.connectorSubtle : undefined}
+          style={e.opacity === undefined ? undefined : { opacity: e.opacity }}
+        >
+          <path d={e.d} className={styles.connectorPath} />
+          {e.span && (
+            <>
+              <line
+                x1={e.span.x1}
+                y1={e.span.y1}
+                x2={e.span.x2}
+                y2={e.span.y2}
+                className={styles.connectorPath}
+              />
+              <circle cx={e.span.x1} cy={e.span.y1} r={DOT_R} className={styles.connectorDot} />
+              <circle cx={e.span.x2} cy={e.span.y2} r={DOT_R} className={styles.connectorDot} />
+            </>
+          )}
+          <circle cx={e.end.x} cy={e.end.y} r={DOT_R} className={styles.connectorDot} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function TooltipColumn({
+  side,
+  groups,
+  groupOffsets,
+  centerMiddleGroup,
+}: {
+  side: "left" | "right";
+  groups: ColumnTooltip[][];
+  /** Centres the column's tooltip group vertically. */
+  centerMiddleGroup?: boolean | "bottom";
+  /** Extra space (px) above each group, by group index. */
+  groupOffsets?: number[];
+}) {
+  return (
+    <div
+      className={`${styles.tooltipColumn} ${
+        side === "right" ? styles.tooltipColumnRight : ""
+      }`}
+      data-tooltip-col={side}
+      data-center-middle={
+        centerMiddleGroup === "bottom" ? "bottom" : centerMiddleGroup ? "" : undefined
+      }
+    >
+      {groups.map((group, i) => (
+        <div
+          key={i}
+          className={styles.tooltipGroup}
+          style={groupOffsets?.[i] ? { marginTop: groupOffsets[i] } : undefined}
+        >
+          {group.map((tip) => (
+            <div
+              key={tip.id}
+              className={`${styles.tooltip}${tip.subtle ? ` ${styles.tooltipSubtle}` : ""}`}
+              style={tip.opacity === undefined ? undefined : { opacity: tip.opacity }}
+            >
+              <div
+                className={styles.tooltipHead}
+                data-connected={tip.target ? "" : undefined}
+              >
+                {side === "right" && (
+                  <>
+                    <span className={styles.tooltipLine} aria-hidden="true" />
+                    <span
+                      className={styles.tooltipDot}
+                      data-tip-start={tip.id}
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
+                <p className={styles.tooltipTitle}>{tip.title}</p>
+                {side === "left" && (
+                  <>
+                    <span
+                      className={styles.tooltipDot}
+                      data-tip-start={tip.id}
+                      aria-hidden="true"
+                    />
+                    <span className={styles.tooltipLine} aria-hidden="true" />
+                  </>
+                )}
+              </div>
+              <p className={styles.tooltipQuestion}>{tip.question}</p>
+              {tip.role && (
+                <div className={styles.tooltipRoles}>
+                  {[tip.role].flat().map((r) => (
+                    <span key={r} className={styles.tooltipRole}>
+                      {r}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function OverviewPrototype1QuestionsMap() {
   const embedWrapperRef = useRef<HTMLDivElement>(null);
-  const [questionIndex, setQuestionIndex] = useState<number | null>(null);
+  const [questionIndex, setQuestionIndex] = useState<number | null>(0);
 
   const hotspots =
-    questionIndex === null ? [] : VISIBLE_QUESTION_HOTSPOTS[questionIndex];
+    !SHOW_LEGACY_HOTSPOTS || questionIndex === null
+      ? []
+      : VISIBLE_QUESTION_HOTSPOTS[questionIndex];
+  const columns = questionIndex === null ? null : COLUMN_TOOLTIPS[questionIndex];
 
   return (
     <>
@@ -501,26 +1103,27 @@ export default function OverviewPrototype1QuestionsMap() {
         items={QUESTION_LABELS}
         value={questionIndex}
         onChange={setQuestionIndex}
+        deselectable={false}
+        slideDuration={0.25}
+        trailingDelay={0.05}
+        fadeDuration={0.2}
+        slideEase="power2.inOut"
         className={styles.tabsRow}
         data-question-row
       />
-      <ImgCard variant="embed" allowOverflow>
-        <div
-          ref={embedWrapperRef}
-          data-prototype-embed
-          style={{ position: "relative" }}
-        >
+      {columns && <TooltipColumn side="left" groups={columns.left} />}
+      <div className={styles.frame} data-prototype-frame data-prototype-embed>
+        <div ref={embedWrapperRef} style={{ position: "relative" }}>
           <LiveEmbed
             nativeWidth={1440}
+            nativeHeight={OVERVIEW_EMBED_NATIVE_HEIGHT}
             disableCanvasTransition
             className={styles.liveEmbed}
           >
             <OverviewLegacy showLogos={false} />
           </LiveEmbed>
-          {questionIndex !== null && (
-            <>
-              {SHOW_STAGE_NOTES && <StageNotes containerRef={embedWrapperRef} />}
-            </>
+          {questionIndex !== null && SHOW_STAGE_NOTES && (
+            <StageNotes containerRef={embedWrapperRef} />
           )}
           {hotspots.length > 0 && (
             <AnnotationConnectorHotspot
@@ -531,7 +1134,11 @@ export default function OverviewPrototype1QuestionsMap() {
             />
           )}
         </div>
-      </ImgCard>
+      </div>
+      {columns && <TooltipColumn side="right" groups={columns.right} />}
+      {columns && (
+        <ConnectorLayer tips={[...columns.left, ...columns.right].flat()} />
+      )}
     </>
   );
 }

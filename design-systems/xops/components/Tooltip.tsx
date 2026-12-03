@@ -2,7 +2,7 @@ import React, { ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Tooltip.module.css";
 import Icon from "./Icon";
-import { TagStatus } from "./Tag";
+import { Tag, TagStatus } from "./Tag";
 import Button from "./Button";
 
 export type TooltipLegendItem = {
@@ -113,6 +113,87 @@ function fitsInViewport(rect: { top: number; left: number }, panelHeight: number
   );
 }
 
+// The panel's content, shared by the hover panel and the static card below.
+function TooltipBody({
+  title,
+  description,
+  calculation,
+  legend,
+  tagLegend = false,
+}: Pick<TooltipProps, "title" | "description" | "calculation" | "legend"> & {
+  /** Legend rows as a small status Tag + secondary-text range, no pill fill. */
+  tagLegend?: boolean;
+}) {
+  return (
+    <>
+      <div className={styles.header}>
+        <p className={styles.title}>{title}</p>
+        <p className={styles.description}>{description}</p>
+      </div>
+      {calculation && (
+        <div className={styles.details}>
+          <div className={styles.detailsRow}>
+            <p className={styles.detailsLabel}>Calculation</p>
+            <p className={styles.detailsValue}>{calculation}</p>
+          </div>
+        </div>
+      )}
+      {legend && (
+        <div className={styles.legendItems}>
+          {legend.map((item) =>
+            tagLegend ? (
+              <div key={item.label} className={styles.legendRow}>
+                <Tag status={item.status} size="small">
+                  {item.label}
+                </Tag>
+                <p className={styles.legendRowRange}>{item.range}</p>
+              </div>
+            ) : (
+            <div
+              key={item.label}
+              className={[styles.legendPill, styles[item.status]].filter(Boolean).join(" ")}
+            >
+              <p className={styles.legendPillLabel}>{item.label}</p>
+              <p className={styles.legendPillRange}>{item.range}</p>
+            </div>
+            ),
+          )}
+        </div>
+      )}
+      <div className={styles.footer}>
+        <Button variant="link" size="xsmall" className={styles.learnMoreButton}>
+          Learn More
+        </Button>
+      </div>
+    </>
+  );
+}
+
+// The same panel rendered in normal flow (no trigger, no portal), for showing a
+// tooltip's content as a plain card — e.g. in the case study, beside an embed.
+export function TooltipCard({
+  title,
+  description,
+  calculation,
+  legend,
+  className,
+}: Pick<TooltipProps, "title" | "description" | "calculation" | "legend" | "className">) {
+  return (
+    <div
+      className={[styles.panel, styles.static, className].filter(Boolean).join(" ")}
+      role="note"
+    >
+      <TooltipBody
+        title={title}
+        description={description}
+        calculation={calculation}
+        legend={legend}
+        tagLegend
+      />
+    </div>
+  );
+}
+
 export function Tooltip({
   title,
   description,
@@ -206,36 +287,12 @@ export function Tooltip({
             onMouseEnter={show}
             onMouseLeave={hide}
           >
-            <div className={styles.header}>
-              <p className={styles.title}>{title}</p>
-              <p className={styles.description}>{description}</p>
-            </div>
-            {calculation && (
-              <div className={styles.details}>
-                <div className={styles.detailsRow}>
-                  <p className={styles.detailsLabel}>Calculation</p>
-                  <p className={styles.detailsValue}>{calculation}</p>
-                </div>
-              </div>
-            )}
-            {legend && (
-              <div className={styles.legendItems}>
-                {legend.map((item) => (
-                  <div
-                    key={item.label}
-                    className={[styles.legendPill, styles[item.status]].filter(Boolean).join(" ")}
-                  >
-                    <p className={styles.legendPillLabel}>{item.label}</p>
-                    <p className={styles.legendPillRange}>{item.range}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className={styles.footer}>
-              <Button variant="link" size="xsmall" className={styles.learnMoreButton}>
-                Learn More
-              </Button>
-            </div>
+            <TooltipBody
+              title={title}
+              description={description}
+              calculation={calculation}
+              legend={legend}
+            />
           </div>,
           document.body,
         )}

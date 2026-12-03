@@ -61,3 +61,15 @@ button.backButton:active {
   gap: var(--xops-spacing-8);
   width: 100%;
 }
+
+/* flushNames: the name link's left padding removed (element-qualified to beat
+   the Button's own .link padding). */
+button.flushLink {
+  padding-inline-start: 0;
+}
+
+/* A missing value ("Never signed in"): placeholder colour, italic. */
+.placeholderValue {
+  color: var(--xops-text-disabled);
+  font-style: italic;
+}

@@ -1,6 +1,68 @@
-/* Spacing under the PrototypeTabs row. */
+/* Spacing under the PrototypeTabs row (32px to the prototype). */
 .tabsRow {
-  margin-bottom: var(--spacing-3xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* 64px padding around the buttons; the hover/selected pills (the row's
+   direct-child spans) are inset by the same amount so they fill the buttons. */
+div.tabsRow {
+  /* Inactive labels: PrototypeTabs reads --text-secondary from the row for
+     their resting color, so re-pointing it here sets them to muted. */
+  --text-secondary: var(--text-muted);
+  width: 100%; /* spans the section's full grid width (see page module) */
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  background: none;
+  border: var(--border-card) var(--border-style-default) var(--surface-card-border);
+  border-radius: 10px;
+}
+
+/* No selected background: the second pill (selected) is hidden, and the
+   selected label takes grey-50 instead of the on-pill color
+   PrototypeTabs reads from --surface-base. */
+div.tabsRow > span:nth-child(2) {
+  display: none;
+}
+
+div.tabsRow {
+  --surface-base: var(--color-grey-50);
+  /* Unselected labels turn grey-50 while hovered (read by PrototypeTabs). */
+  --tab-hover-text: var(--color-grey-50);
+}
+
+div.tabsRow > span {
+  top: var(--spacing-xs);
+  bottom: var(--spacing-xs);
+  border-radius: 6px;
+}
+
+/* Question row buttons share the row's full width; 16px top/bottom, 32px left/right padding. */
+.tabsRow button {
+  flex: 1 1 auto;
+  padding: var(--spacing-md) var(--spacing-xl);
+  /* Unselected: no fill, transparent border (so selecting doesn't shift the
+     layout), square so the dividers below are straight lines. */
+  background: none;
+  border: var(--border-card) var(--border-style-default) transparent;
+  border-radius: 0;
+}
+
+/* Selected: card fill + full card border, 6px radius. */
+.tabsRow button[aria-pressed="true"] {
+  background: var(--surface-card);
+  border-color: var(--surface-card-border);
+  border-radius: 6px;
+}
+
+/* Question row labels: Cabinet Grotesk semibold (600), 18px,
+   sentence case (the shared PrototypeTabs stays untouched). */
+.tabsRow button > span {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: 18px;
+  line-height: 1.2;
+  text-transform: none;
+  word-spacing: normal;
 }
 
 /* A PrototypeTabs row that sits under an embed: 128px above, 64px below. */
@@ -58,4 +120,232 @@
    it. Tooltips/notes are siblings of the embed, so they aren't clipped. */
 .liveEmbed {
   border-radius: var(--border-radius-md);
+}
+
+/* Figma 325:3807 — dark rounded frame around the dashboard: 1px card-border
+   outline, 32px inset top and sides, no bottom inset (the dashboard runs off
+   the bottom edge). */
+.frame {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--spacing-md);
+  border: 1px solid var(--surface-card-border);
+  border-radius: var(--spacing-xl);
+  background: var(--surface-card);
+  overflow: hidden;
+  /* 32px of space below the prototype. */
+  margin-bottom: var(--spacing-xl);
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 4px rgba(0, 0, 0, 0.25),
+    inset 0 0 64px rgba(21, 23, 25, 0.28);
+}
+
+/* ── Column tooltips (Figma 325:3737) ── Grid placement is in the page
+   module (.overviewPrototype1Questions). Two groups per column, pinned top
+   and bottom of the frame's height. */
+.tooltipColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+/* The column box reaches the prototype's edge (for the connector lines), but
+   the copy stays within the 2 grid columns: the gap on the prototype's side is
+   padding. */
+.tooltipColumn {
+  padding-right: var(--spacing-xl);
+  padding-top: var(--spacing-3xl);
+  padding-bottom: 196px;
+}
+
+.tooltipColumnRight {
+  padding-right: 0;
+  padding-left: var(--spacing-xl);
+}
+
+.tooltipGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* A column with a single group (no top/bottom pair) centres it vertically. */
+.tooltipGroup:only-child {
+  margin-block: auto;
+}
+
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* 4px between the title and the question; the pill gets its own 8px. */
+  gap: var(--spacing-xs);
+}
+
+/* The head runs through the column's gap padding to the column's inner edge
+   (the prototype's edge), so the connector line can reach it. */
+.tooltipHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(100% + var(--spacing-xl));
+}
+
+/* Connector: a straight 1px horizontal line from the center of the dot to the
+   column's inner edge. Left column: flows after the dot and fills the rest of
+   the head. */
+.tooltipLine {
+  flex: 1;
+  height: 1px;
+  margin-left: -10px;
+  background: var(--color-blue-500);
+}
+
+/* Right column: the head starts at the column's inner edge; the line runs from
+   there to the dot's center (dot box sits 8px left of the text edge, so its
+   center is 2px right of it). */
+.tooltipColumnRight .tooltipHead {
+  margin-left: calc(-1 * var(--spacing-xl));
+  padding-left: var(--spacing-xl);
+}
+
+.tooltipColumnRight .tooltipLine {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  flex: none;
+  width: calc(var(--spacing-xl) + 2px);
+  margin: 0;
+  transform: translateY(-0.5px);
+}
+
+/* Right column: the dot's visible edge sits flush with the column's left edge
+   (its 20px box hangs 8px outside), then the title; the question and pill start
+   where the title starts (dot box 20px - 8px = 12px in). */
+.tooltipColumnRight .tooltipDot {
+  margin-left: -8px;
+}
+
+.tooltipColumnRight .tooltipQuestion,
+.tooltipColumnRight .tooltipRoles {
+  margin-left: var(--spacing-sm-md);
+}
+
+.tooltipTitle {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--text-label-xs-size);
+  line-height: 20px;
+  letter-spacing: -0.32px;
+  text-transform: uppercase;
+  color: var(--color-grey-700);
+}
+
+/* 20px box, 4px dot — the connector line will start here. */
+.tooltipDot {
+  flex: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.tooltipDot::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--color-blue-500);
+}
+
+.tooltipQuestion {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-xs-size);
+  line-height: 18px;
+  letter-spacing: -0.16px;
+  color: var(--color-grey-50);
+}
+
+.tooltipRoles {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.tooltipRole {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--spacing-sm-md);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card-border);
+  font-family: var(--font-family-display);
+  font-size: var(--text-label-xs-size);
+  line-height: 16px;
+  letter-spacing: -0.32px;
+  text-transform: uppercase;
+  color: var(--color-grey-50);
+  white-space: nowrap;
+}
+
+/* Connected tooltips draw their whole line in the SVG layer, so the plain
+   horizontal stub is hidden. */
+.tooltipHead[data-connected] .tooltipLine {
+  display: none;
+}
+
+.connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.connectorPath {
+  fill: none;
+  stroke: var(--color-blue-500);
+  stroke-width: 1;
+}
+
+.connectorDot {
+  fill: var(--color-blue-500);
+}
+
+/* Connector shadow (Figma: 0 1 2, #808998 @ 25%) on the lines and dots. */
+.tooltipLine,
+.tooltipDot::before,
+.connectorPath,
+.connectorDot {
+  filter: drop-shadow(0 1px 2px rgb(128 137 152 / 0.15));
+}
+
+/* Subtle tooltips (e.g. the mountain's follow-ups): card-border connector and
+   dots, muted title and body. */
+.connectorSubtle .connectorPath {
+  stroke: var(--surface-card-border);
+}
+
+.connectorSubtle .connectorDot {
+  fill: var(--surface-card-border);
+}
+
+.tooltipSubtle .tooltipDot::before {
+  background: var(--surface-card-border);
+}
+
+.tooltipSubtle .tooltipTitle,
+.tooltipSubtle .tooltipQuestion {
+  color: var(--text-muted);
 }

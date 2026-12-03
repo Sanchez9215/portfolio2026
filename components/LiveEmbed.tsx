@@ -10,6 +10,10 @@ interface LiveEmbedProps {
   /** Pins the container to a fixed height (a viewport window) instead of hugging the
    *  full content height — pair with `panTargetIds` to scroll the content inside it. */
   viewportHeight?: number;
+  /** Fixed height in the canvas's native px (same space as `nativeWidth`). The
+   *  container's height is this × the live scale, so the crop sits at the same
+   *  point of the content at every width. Ignored when `viewportHeight` is set. */
+  nativeHeight?: number;
   /** `data-hotspot` ids to vertically center within the viewport window (only used
    *  when `viewportHeight` is set). Null/omitted resets the pan to the top. */
   panTargetIds?: string[] | null;
@@ -45,7 +49,7 @@ interface LiveEmbedProps {
 // pinned to that fixed height instead, and the canvas pans vertically inside
 // it (via `panTargetIds`) so content taller than one viewport can still be
 // brought into view without the container itself growing.
-export default function LiveEmbed({ children, nativeWidth, className, viewportHeight, panTargetIds, scroll, disableCanvasTransition, disableScaling }: LiveEmbedProps) {
+export default function LiveEmbed({ children, nativeWidth, className, viewportHeight, nativeHeight, panTargetIds, scroll, disableCanvasTransition, disableScaling }: LiveEmbedProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState<number | null>(null);
@@ -169,7 +173,8 @@ export default function LiveEmbed({ children, nativeWidth, className, viewportHe
     );
   }
 
-  const containerHeight = viewportHeight ?? autoHeight ?? undefined;
+  const containerHeight =
+    viewportHeight ?? (nativeHeight && scale ? nativeHeight * scale : undefined) ?? autoHeight ?? undefined;
 
   return (
     <div

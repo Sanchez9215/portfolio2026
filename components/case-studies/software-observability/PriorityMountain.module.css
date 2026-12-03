@@ -2,21 +2,36 @@
    and defines --mountain-box-h (the stage height), --mountain-label-gap and
    --mountain-label-offset (see there). */
 .stage {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  justify-self: center;
-  position: sticky;
-  /* Centered in the viewport while pinned, never under the nav. */
-  top: max(var(--nav-height), calc((100vh - var(--mountain-box-h)) / 2));
-  height: var(--mountain-box-h);
+  /* Same span as the Prototype 1 frame (center 8 columns); the tooltip columns
+     flank it in the page CSS. Row 1 is the section's intro. */
+  grid-column: 3 / 11;
+  grid-row: 2;
+  position: relative;
+  width: 100%;
+  /* Tall enough to hug the whole mountain down to the front edge of its base:
+     the 2x graphic (see .world) is 2 * 9/16 of the stage's width tall, and the
+     base ends at NEAR_BASE (0.93) of that: 0.93 * 2 * 9/16 = 1.0463. */
+  aspect-ratio: 1 / 1.0463;
+  /* Not cropped: the graphic (see .world) is wider than the stage, so the wide
+     base spills out past its left and right edges (the section clips it at the
+     page edge). The base's own side/front fades in MountainTerrain still apply. */
+  overflow: visible;
+}
+
+/* The graphic at 2x the stage (same 16:9), centred horizontally and anchored at
+   the top. */
+.world {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
   aspect-ratio: 16 / 9;
-  max-width: 100%;
 }
 
 /* Scroll the timeline plays over, once the stage is pinned. */
 .runway {
   grid-column: 1 / -1;
-  grid-row: 2;
+  grid-row: 3;
   height: 300vh;
 }
 
@@ -33,6 +48,21 @@
 .terrain {
   position: absolute;
   inset: 0;
+  /* A ring around the base that fades everything out (the front, and the near
+     ends of the rows): a soft ellipse on the ground, solid in the middle and
+     transparent at its edge. The upper part (the peak and the foothills behind
+     it) is a second, opaque layer, so only the base dissolves. Controls:
+     --ring-core  how far out from the centre it stays fully solid */
+  --ring-core: 90%;
+  /* Hidden for now (not deleted):
+  mask-image:
+    linear-gradient(to bottom, #000 0, #000 45%, transparent 55%),
+    radial-gradient(
+      ellipse 48% 40% at 50% 55%,
+      #000 var(--ring-core),
+      transparent 100%
+    );
+  */
 }
 
 .svg {
@@ -98,7 +128,8 @@
 .followUpsLabel {
   position: absolute;
   left: 50%;
-  translate: calc(-50% + 16px) calc(var(--spacing-md) + var(--spacing-3xl) + var(--spacing-xl));
+  translate: calc(-50% + 16px)
+    calc(var(--spacing-md) + var(--spacing-3xl) + var(--spacing-xl));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -109,23 +140,30 @@
   box-sizing: border-box;
   width: calc(200px + 2 * var(--spacing-md));
   padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
-  /* Solid page background at the bottom fading to transparent at the top, so
-     the terrain behind shows through above the label. */
-  background: linear-gradient(to top, var(--surface-base), transparent);
 }
 
 .followUpsLabel > span:first-child {
-  color: var(--color-grey-700);
+  color: var(--color-grey-500);
 }
 
 .followUpsLine {
   display: block;
   align-self: stretch;
-  margin-inline: calc(-1 * var(--spacing-md)); /* out through the padding, edge to edge */
+  margin-inline: calc(
+    -1 * var(--spacing-md)
+  ); /* out through the padding, edge to edge */
   height: 1px;
   background: repeating-linear-gradient(
     to right,
     var(--color-grey-700) 0 4px,
     transparent 4px 8px
   );
+}
+
+/* Zero-size marker at the end of each callout's connector, on the mountain. */
+.target {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }

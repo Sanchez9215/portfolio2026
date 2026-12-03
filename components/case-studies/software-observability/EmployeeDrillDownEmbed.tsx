@@ -19,9 +19,10 @@ import {
   opportunityTooltip,
   inactiveLicensesMetricTooltip,
 } from "@/app/work/software-observability/xops-all-software/AllSoftwareScreen";
+import { CASE_STUDY_SKU } from "./caseStudyProduct";
 
 // Live Employee Drill-Down (the real EmployeeBreakdownView, same data joins and
-// audited tooltip copy as AllSoftwareScreen's side panel) for ZOOM-ONE's top
+// audited tooltip copy as AllSoftwareScreen's side panel) for the case study product's top
 // inactive department — the screen the final profile opens from "View Inactive
 // Employees". Back / Export CSV / employee links are no-ops here.
 const noop = () => {};
@@ -52,7 +53,7 @@ export default function EmployeeDrillDownEmbed({
   }, [totalHeight]);
 
   const ds = useMemo(() => getDataset(), []);
-  const row = useMemo(() => productSummary(ds, "ZOOM-ONE"), [ds]);
+  const row = useMemo(() => productSummary(ds, CASE_STUDY_SKU), [ds]);
 
   const data = useMemo(() => {
     if (!row) return null;
@@ -98,6 +99,7 @@ export default function EmployeeDrillDownEmbed({
           }}
         >
           <EmployeeBreakdownView
+            flushNames
             mode="inactive"
             unitLabel="Department"
             unitValue={data.unitValue}

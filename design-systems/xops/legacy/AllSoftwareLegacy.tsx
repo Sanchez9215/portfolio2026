@@ -7,6 +7,7 @@ import GlobalHeader from "../components/GlobalHeader";
 import PageHeader from "../components/PageHeader";
 import { Grid, GridItem } from "../components/Grid";
 import { Table, Column } from "../components/Table";
+import { Pagination } from "../components/Pagination";
 import { FilterTabs, FilterTabOption } from "../components/FilterTabs";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
@@ -163,6 +164,8 @@ export interface AllSoftwareLegacyProps {
   tableOnly?: boolean;
   /** Case study only: hides the left Sidebar so the table gets the full width. */
   hideSidebar?: boolean;
+  /** Case study only: pages the table with the final design's pagination bar. */
+  showPagination?: boolean;
 }
 
 const TABLE_ONLY_ROWS = 3;
@@ -176,6 +179,7 @@ export default function AllSoftwareLegacy({
   finalFilterButton,
   tableOnly,
   hideSidebar,
+  showPagination,
 }: AllSoftwareLegacyProps = {}) {
   const ds = useMemo(() => getDataset(), []);
   const summaries = useMemo(() => productSummaries(ds), [ds]);
@@ -185,6 +189,8 @@ export default function AllSoftwareLegacy({
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
   const [selectedRowId, setSelectedRowId] = useState<string | undefined>(undefined);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
 
   const selectedRow = useMemo(
     () => summaries.find((s) => s.sku === selectedRowId),
@@ -282,7 +288,11 @@ export default function AllSoftwareLegacy({
               <div className={styles.tableWrapper}>
                 <Table
                   columns={columns}
-                  data={summaries}
+                  data={
+                    showPagination
+                      ? summaries.slice((page - 1) * pageSize, page * pageSize)
+                      : summaries
+                  }
                   rowKey={(row) => row.sku}
                   sortKey={sortKey}
                   sortDirection={sortDirection}
@@ -297,6 +307,21 @@ export default function AllSoftwareLegacy({
                   scrollToX={scrollToX}
                   headerSurface="grey"
                   scrollFade={false}
+                  pagination={
+                    showPagination ? (
+                      <Pagination
+                        page={page}
+                        pageSize={pageSize}
+                        pageSizeOptions={[10, 20, 50]}
+                        totalItems={summaries.length}
+                        onPageChange={setPage}
+                        onPageSizeChange={(size) => {
+                          setPageSize(size);
+                          setPage(1);
+                        }}
+                      />
+                    ) : undefined
+                  }
                 />
               </div>
             </GridItem>

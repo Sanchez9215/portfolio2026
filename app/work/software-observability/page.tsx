@@ -1,11 +1,12 @@
 import dynamic from "next/dynamic";
 import LazyMount from "@/components/LazyMount";
 import { STATIC_FINAL_ATTRIBUTE } from "@/components/staticFinalState";
+import AnatomyFrame from "@/components/case-studies/software-observability/AnatomyFrame";
+import AnatomyTooltipsRow from "@/components/case-studies/software-observability/AnatomyTooltipsRow";
 import BridgeCards from "@/components/case-studies/software-observability/BridgeCards";
 import SquareGrid from "@/components/case-studies/software-observability/SquareGrid";
 import UsageBeamReveal from "@/components/case-studies/software-observability/UsageBeamReveal";
 // import BridgeLens from "@/components/case-studies/software-observability/BridgeLens"; — hidden for now, not deleted
-// import BridgeSpine from "@/components/case-studies/software-observability/BridgeSpine"; — hidden for now, not deleted
 import Section from "@/components/Section";
 import PriorityMountain from "@/components/case-studies/software-observability/PriorityMountain";
 import PriorityRings from "@/components/case-studies/software-observability/PriorityRings";
@@ -15,6 +16,7 @@ import SapAribaLogo from "@/components/case-studies/software-observability/SapAr
 import FlexeraLogo from "@/components/case-studies/software-observability/FlexeraLogo";
 import MicrosoftLogo from "@/components/case-studies/software-observability/MicrosoftLogo";
 import OktaLogo from "@/components/case-studies/software-observability/OktaLogo";
+import Tag from "@/components/Tag";
 import LabelBlock from "@/components/LabelBlock";
 import Tooltip from "@/components/Tooltip";
 import Block from "@/components/Block";
@@ -29,6 +31,8 @@ import Title from "@/components/Title";
 import SystemMapQuestionRow from "@/components/case-studies/software-observability/SystemMapQuestionRow";
 // import ContentHub from "@/components/ContentHub"; — hidden, see section.data
 import ImgCard from "@/components/ImgCard";
+import StepsTableCard from "@/components/case-studies/software-observability/StepsTableCard";
+import { STEPS } from "@/components/case-studies/software-observability/generatingEventsSteps";
 // import GapsIdentifiedHexScene from "@/components/case-studies/software-observability/GapsIdentifiedHexScene"; — hidden, see section.gaps-identified (reverted to original LabelBlock version)
 // import SoftwareProfileIssuesHotspots from "@/components/case-studies/software-observability/SoftwareProfileIssuesHotspots"; — replaced by SoftwareProfileIssuesMap in section.profile-issue-annotations
 // import InsightsGoalsContent from "@/components/case-studies/software-observability/InsightsGoalsContent"; — hidden, see section.insights-goals
@@ -45,16 +49,14 @@ import FrameworkAdaptationEyes from "@/components/case-studies/software-observab
 // import ObservabilityEyes from "@/components/case-studies/software-observability/ObservabilityEyes"; — hidden, see section.observability-eyes below
 // import FrameworkScene from "@/components/case-studies/software-observability/FrameworkScene"; — hidden, replaced by CubeLattice in section.framework
 import CubeLattice from "@/components/case-studies/software-observability/CubeLattice";
-import DataScrollController from "@/components/case-studies/software-observability/DataScrollController";
 // import DataIntroText from "@/components/case-studies/software-observability/DataIntroText"; — hidden, see section.data
 // import InactiveLicenseDistributionHotspots from "@/components/case-studies/software-observability/InactiveLicenseDistributionHotspots"; — replaced by InactiveLicenseDistributionMap in section.distribution-overview
 import InactiveLicenseDistributionMap from "@/components/case-studies/software-observability/InactiveLicenseDistributionMap";
-import GeneratingEventsContent from "@/components/case-studies/software-observability/GeneratingEventsContent";
-import ToolTipsImages from "@/components/case-studies/software-observability/ToolTipsImages";
 import CoreValueConnectors from "@/components/case-studies/software-observability/CoreValueConnectors";
 import CoreValueCard, {
   type CoreValueCardRow,
 } from "@/components/case-studies/software-observability/CoreValueCard";
+import FeasibilityDiagram from "@/components/case-studies/software-observability/FeasibilityDiagram";
 import styles from "./software-observability.module.css";
 
 // Dynamically imported: these pull in the full XOPS design system + generated
@@ -110,6 +112,10 @@ const AllSoftwareExperienceIssuesHotspots = dynamic(
 //   () =>
 //     import("@/components/case-studies/software-observability/SoftwareProfileLegacyHotspots"),
 // ); — replaced by SoftwareProfilePrototype1Map in section.profile-prototype-1
+const SoftwareProfileDesignMap = dynamic(
+  () =>
+    import("@/components/case-studies/software-observability/SoftwareProfileDesignMap"),
+);
 const SoftwareProfilePrototype1Map = dynamic(
   () =>
     import("@/components/case-studies/software-observability/SoftwareProfilePrototype1Map"),
@@ -142,14 +148,14 @@ const FinalAllSoftwareEmbed = dynamic(
   () =>
     import("@/components/case-studies/software-observability/FinalAllSoftwareEmbed"),
 );
-// const OverviewSpendLifecycleEmbed = dynamic(
-//   () =>
-//     import("@/components/case-studies/software-observability/OverviewSpendLifecycleEmbed"),
-// ); — unused while section.overview-final is hidden
+const OverviewSpendLifecycleEmbed = dynamic(
+  () =>
+    import("@/components/case-studies/software-observability/OverviewSpendLifecycleEmbed"),
+);
 // const RowAnatomyHotspots = dynamic(
 //   () =>
 //     import("@/components/case-studies/software-observability/RowAnatomyHotspots"),
-// ); — replaced by RowAnatomyMap in section.table-anatomy
+// ); — replaced by RowAnatomyMap (the table close-up in section.all-software-view)
 const RowAnatomyMap = dynamic(
   () =>
     import("@/components/case-studies/software-observability/RowAnatomyMap"),
@@ -162,8 +168,15 @@ const RowAnatomyMap = dynamic(
 // Trimmed to intro + prototype/findings/final embeds. Flip to true to bring the
 // cut sections back (context, research, framework, text-only labels, impact, reflection, archived).
 const SHOW_CUT_SECTIONS = false;
+// Unifying Systems, Setting a Blueprint and Testing The Experience — brought back
+// in (they sit in the cut-section blocks, so they have their own switch).
+const SHOW_UNIFYING_TO_TESTING = true;
+// Testing The Experience — hidden for now, not deleted. Flip to true to show it.
+const SHOW_TESTING_THE_EXPERIENCE = false;
 // The contour-ring version (PriorityRings) of the mountain — tried and dropped.
 const SHOW_PRIORITY_RINGS = false;
+// Framework Adaptation + Observability sections — hidden for now, not deleted.
+const SHOW_FRAMEWORK_ADAPTATION_AND_OBSERVABILITY = false;
 // TEMP design aid: true renders every scroll-drawn line, reveal, pin and the
 // intro/hero entrance in its finished state (no scroll animation). Set false to
 // restore the animations — nothing else needs undoing. See
@@ -317,8 +330,8 @@ export default function SoftwareObservabilityPage() {
             <div className={styles.contextHead}>
               <Label size="sm">Working Backwards</Label>
               <p className={styles.contextHeading}>
-                What must we know to guarantee zero waste, total compliance,
-                and optimized spend?
+                What must we know to guarantee zero waste, total compliance, and
+                optimized spend?
               </p>
             </div>
             <Block size="lg" className={styles.contextBody}>
@@ -339,46 +352,80 @@ export default function SoftwareObservabilityPage() {
             out what a dashboard could actually answer.
           </Block>
           */}
-          {/* <BridgeSpine /> — the snake line, hidden for now, not deleted */}
         </Section>
 
-        {/* ── section.core-value-workflow ── Figma 38:179 */}
-        <Section className={styles.coreValueWorkflow}>
-          <div className={styles.contextHead}>
-            <Label size="sm">Core value Workflow</Label>
-            <p className={styles.contextHeading}>
-              Unlocking immediate ROI through targeted license reclamation.
-            </p>
+        {/* ── section.data-limitations ── */}
+        <Section className={styles.dataLimitations}>
+          <div className={styles.dataLimitationsIntro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Data Limitations</Label>
+              <p className={styles.contextHeading}>
+                With integrations work not started,
+                <br />I was in the dark in terms of the data we could count on.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              I connected with our director of engineering to learn which
+              integrations would feed this module, then created a data
+              dictionary with Claude and API documentation, covering every data
+              point, its definition, calculation and source.
+            </Block>
+            <Block size="lg" className={styles.contextBody}>
+              This helped get PM, backend and frontend aligned, and gave me
+              realistic data to prototype against.
+            </Block>
           </div>
-          {/* Figma 40:262 */}
-          <div className={styles.coreValueSteps}>
-            {CORE_VALUE_STEPS.map((step, index) => (
-              <div key={step.label} className={styles.coreValueStep}>
-                <CoreValueCard {...step.card} />
-                <div className={styles.coreValueStepContent}>
-                  <div className={styles.coreValueStepHead}>
-                    <Label size="sm">{`0${index + 1}`}</Label>
-                    <Label size="sm">{step.label}</Label>
-                  </div>
-                  <p className={styles.coreValueStepBody}>{step.body}</p>
-                </div>
-              </div>
-            ))}
-            <CoreValueConnectors />
+          {/* TODO: add Zscaler and ServiceNow logos here (final list to confirm); see progress.md Deferred. */}
+          <div className={styles.dataLimitationsIntegrations}>
+            <SapAribaLogo
+              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoAriba}`}
+            />
+            <FlexeraLogo
+              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoFlexera}`}
+            />
+            <OktaLogo
+              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoOkta}`}
+            />
+            <MicrosoftLogo
+              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoMicrosoft}`}
+            />
           </div>
+          {/* section.data-dictionary now lives in this row: the table + intent
+              card sit to the right of the intro. */}
+          <DataDictionaryScene className={styles.dataDictionaryScene} />
+          {/* <PageCenterLine startBelow='[role="table"]' /> — the line growing
+              below the table, hidden for now, not deleted */}
+          {/* <ThresholdDropLine /> — the line growing out of the lattice, hidden for now, not deleted */}
         </Section>
 
         {/* ── section.framework ── moved up to sit right under Core value Workflow */}
         <Section className={styles.framework}>
           {/* <FrameworkScene className={styles.frameworkScene} /> — hidden,
               not deleted; replaced by the floating cube lattice. */}
-          <div className={styles.contextHead}>
-            <Label size="sm">The Framework</Label>
-            <p className={styles.contextHeading}>
-              Bringing software into the platform meant mapping it to XOPS’
-              observability framework.
-            </p>
+          <div className={styles.frameworkIntro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">The Framework</Label>
+              <p className={styles.contextHeading}>
+                To bring software into the platform,
+                <br />I mapped it to XOPS’ observability framework.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              Observability meant full visibility into enterprise assets, asset
+              relationships, and end-to-end operations by unifying data across
+              HR, IT, financial, and third-party systems.
+            </Block>
           </div>
+          {/* Eyes group hidden for now, not deleted. Square (side = the heading
+              row's height), overflow allowed, at the far right. The eyes keep
+              their own size and spill out of it.
+          <div className={styles.frameworkEyes}>
+            <FrameworkAdaptationEyes
+              standalone
+              className={styles.frameworkEyesWrap}
+            />
+          </div>
+          */}
           <CubeLattice className={styles.frameworkLattice} />
         </Section>
 
@@ -638,54 +685,56 @@ export default function SoftwareObservabilityPage() {
               wrap's own position:relative to portal/measure against. */}
           {/* data-eyes-row marks this Section for FrameworkAdaptationEyes'
               own hub-y pin ("flush with this section's bottom"). */}
-          <Section
-            className={styles.frameworkAdaptationSection}
-            data-eyes-row="true"
-          >
-            {/* data-framework-adaptation-text-block marks this block's
+          {/* Framework Adaptation + Observability hidden for now, not deleted
+              (flip to true to bring both back). */}
+          {SHOW_FRAMEWORK_ADAPTATION_AND_OBSERVABILITY && (
+            <>
+              <Section
+                className={styles.frameworkAdaptationSection}
+                data-eyes-row="true"
+              >
+                {/* data-framework-adaptation-text-block marks this block's
                 real bottom edge — FrameworkAdaptationEyes' beam only
                 starts tracking the mouse once the cursor passes below it.
                 display:contents so the marker div has no box of its own. */}
-            <div
-              data-framework-adaptation-text-block="true"
-              style={{ display: "contents" }}
-            >
-              <LabelBlock
-                className={styles.frameworkAdaptationTextBlock}
-                size="display"
-                label="Framework Adaptation"
-                body="To incorporate software into the platform I mapped it to XOPS’ observability framework."
-              />
-            </div>
-            <FrameworkAdaptationEyes
-              className={styles.frameworkAdaptationEyes}
-              beamTextOverlayLabel="Observability"
-              beamTextOverlayBody="Full visibility into enterprise assets, asset relationships, and end-to-end operations by unifying data across HR, IT, financial, and third-party systems."
-            />
-          </Section>
+                <div
+                  data-framework-adaptation-text-block="true"
+                  style={{ display: "contents" }}
+                >
+                  <LabelBlock
+                    className={styles.frameworkAdaptationTextBlock}
+                    size="display"
+                    label="Framework Adaptation"
+                    body="To incorporate software into the platform I mapped it to XOPS’ observability framework."
+                  />
+                </div>
+                {/* The eyes group now lives in section.framework (frozen). */}
+              </Section>
 
-          <Section
-            className={styles.observabilitySection}
-            data-observability-row="true"
-          >
-            {/* data-observability-text-block marks the real text box for
+              <Section
+                className={styles.observabilitySection}
+                data-observability-row="true"
+              >
+                {/* data-observability-text-block marks the real text box for
                 FrameworkAdaptationEyes' black-text mask overlay — it
                 measures this box's real position/size to lay its cloned
                 (solid black, clip-path-revealed) copy exactly on top.
                 display:contents so the marker div itself has no box of
                 its own and doesn't affect the grid layout. */}
-            <div
-              data-observability-text-block="true"
-              style={{ display: "contents" }}
-            >
-              <LabelBlock
-                className={styles.stakeholderIntroTextBlock}
-                size="display"
-                label="Observability"
-                body="Full visibility into enterprise assets, asset relationships, and end-to-end operations by unifying data across HR, IT, financial, and third-party systems."
-              />
-            </div>
-          </Section>
+                <div
+                  data-observability-text-block="true"
+                  style={{ display: "contents" }}
+                >
+                  <LabelBlock
+                    className={styles.stakeholderIntroTextBlock}
+                    size="display"
+                    label="Observability"
+                    body="Full visibility into enterprise assets, asset relationships, and end-to-end operations by unifying data across HR, IT, financial, and third-party systems."
+                  />
+                </div>
+              </Section>
+            </>
+          )}
 
           {/* <Section className={styles.observabilityEyes}>
             <ObservabilityEyes />
@@ -693,51 +742,10 @@ export default function SoftwareObservabilityPage() {
           is being reworked, see progress.md */}
         </div>
 
-        {/* ── section.data-limitations ── */}
-        <Section className={styles.dataLimitations}>
-          <LabelBlock
-            size="display"
-            label="Data Limitations"
-            body={
-              <>
-                Due to higher priorities,
-                <br />
-                Data Ops had not started integration work.
-              </>
-            }
-          />
-          <Block size="2xl" reveal>
-            I was in the dark in terms of the data we could count on. I reached
-            out to our director of engineering for insight on what integrations
-            would power this solution.
-          </Block>
-          <div className={styles.dataLimitationsIntegrations}>
-            <SapAribaLogo
-              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoAriba}`}
-            />
-            <FlexeraLogo
-              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoFlexera}`}
-            />
-            <OktaLogo
-              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoOkta}`}
-            />
-            <MicrosoftLogo
-              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoMicrosoft}`}
-            />
-          </div>
-          {/* <ThresholdDropLine /> — the line growing out of the lattice, hidden for now, not deleted */}
-        </Section>
+        {/* ── section.data-dictionary ── moved into section.data-limitations
+            (same row); the old section is gone. */}
 
-        {/* ── section.data-dictionary ── */}
-        <Section className={styles.dataDictionary}>
-          <DataDictionaryScene className={styles.dataDictionaryScene} />
-          <PageCenterLine startBelow='[role="table"]' />
-          {/* <DataGlossaryTable /> — hidden while the pinned scene above
-              (scaffold build → real data-dictionary table) is being built;
-              see PLAN.md beat 12 / progress.md. */}
-        </Section>
-
-        {/* ── section.starting-design ── */}
+        {/* ── section.starting-design ── hidden for now, not deleted:
         <Section className={styles.startingDesign}>
           <LabelBlock
             size="display"
@@ -751,6 +759,7 @@ export default function SoftwareObservabilityPage() {
           />
           <PageCenterLine />
         </Section>
+        */}
 
         {/* ── section.the-problem ── removed (animated pinned scene)
         <Section className={styles.theProblem}>
@@ -952,68 +961,100 @@ export default function SoftwareObservabilityPage() {
 
         {/* ── section.overview-prototype-1 ── */}
         <Section className={styles.overviewPrototype1}>
-          <LabelBlock
-            className={styles.overviewPrototype1TextBlock}
-            size="display"
-            label="Overview Prototype 1"
-            body="Intent: provide stakeholders with high-level portfolio health check that answered their most critical questions."
-          />
-          <Block
-            size="2xl"
-            reveal
-            className={styles.overviewPrototype1DetailBlock}
-          >
-            I built this first concept to test my assumptions, answer open
-            questions,
-            <br />
-            and share something tangible to align on.
-          </Block>
-          <PageCenterLine />
-        </Section>
-
-        {/* ── section.overview-prototype-1-questions ── */}
-        <Section className={styles.overviewPrototype1Questions}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Overview Prototype 1</Label>
+              <p className={styles.contextHeading}>
+                A high-level portfolio health check
+                <br />
+                to answer the most critical questions.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              I built this first concept to test my assumptions, answer open
+              questions,
+              <br />
+              and share something tangible we could align on as a product team.
+            </Block>
+          </div>
+          {/* <PageCenterLine /> — the line growing down from Data Limitations, hidden for now, not deleted */}
+          {/* ── questions map (was section.overview-prototype-1-questions) ── */}
           <LazyMount>
             <OverviewPrototype1QuestionsMap />
           </LazyMount>
-          <PageCenterLine endAbove="[data-question-row]" />
-          <PageCenterLine startBelow="[data-prototype-embed]" />
+          {/* <PageCenterLine endAbove="[data-question-row]" /> — the line above the question row, hidden for now, not deleted */}
+          {/* <PageCenterLine startBelow="[data-prototype-embed]" /> — the line growing down from the prototype, hidden for now, not deleted */}
         </Section>
 
         {/* ── section.overview-prototype-1-limitations ── */}
         <Section className={styles.overviewPrototype1Limitations}>
-          <LabelBlock
-            className={styles.overviewPrototype1LimitationsTextBlock}
-            size="display"
-            label="Learnings"
-            body="Through Prototype 01 I was able to identify gaps in my thinking about the problem space."
-          />
-          <PageCenterLine />
-        </Section>
-
-        {/* ── section.overview-prototype-1-learnings ── */}
-        <Section className={styles.overviewPrototype1Learnings}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Pinpointing Blindspots</Label>
+              <p className={styles.contextHeading}>
+                Stakeholder conversations exposed gaps
+                <br />
+                in my understanding and the real complexity
+                <br />
+                of the problem space.
+              </p>
+            </div>
+          </div>
+          {/* <PageCenterLine /> — the center line through Learnings, hidden for now, not deleted */}
+          {/* ── learnings map (was section.overview-prototype-1-learnings) ── */}
           <LazyMount>
             <OverviewPrototype1LearningsMap />
           </LazyMount>
-          <PageCenterLine />
         </Section>
 
         {/* ── section.overview-prototype-1-scope ── */}
-        <Section className={styles.overviewPrototype1Scope}>
-          <LabelBlock
-            className={styles.overviewPrototype1ScopeTextBlock}
-            size="display"
-            label="Focusing the MVP"
-            body="Working with DataOps and experts, we scoped the data to fit our timeline, priorities, and highest impact."
-          />
-          <PageCenterLine />
+        <Section
+          className={`${styles.overviewPrototype1Scope} ${styles.priorityMountain}`}
+        >
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Focusing the MVP</Label>
+              <p className={styles.contextHeading}>
+                Working with leadership, I narrowed the MVP to what mattered
+                most.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              I partnered with our CPO, director of product, and director of
+              engineering to set MVP priorities for the strongest value impact,
+              based on the data we could realistically get within our timeline.
+            </Block>
+          </div>
+          {/* <PageCenterLine /> — the center line through Focusing the MVP, hidden for now, not deleted */}
+          {/* ── mountain (was section.overview-prototype-1-mountain) ── */}
+          <PriorityMountain />
+          {/* <PageCenterLine endAbove="[data-priority-summit]" /> — the line down to the summit, hidden for now, not deleted */}
         </Section>
 
-        {/* ── section.overview-prototype-1-mountain ── */}
-        <Section className={styles.priorityMountain}>
-          <PriorityMountain />
-          <PageCenterLine endAbove="[data-priority-summit]" />
+        {/* ── section.core-value-workflow ── Figma 38:179 */}
+        <Section className={styles.coreValueWorkflow}>
+          <div className={styles.contextHead}>
+            <Label size="sm">Core value Workflow</Label>
+            <p className={styles.contextHeading}>
+              Unlocking immediate ROI through targeted license reclamation.
+            </p>
+          </div>
+          {/* Figma 40:262 */}
+          <div className={styles.coreValueSteps}>
+            {CORE_VALUE_STEPS.map((step, index) => (
+              <div key={step.label} className={styles.coreValueStep}>
+                <CoreValueCard {...step.card} />
+                <div className={styles.coreValueStepContent}>
+                  <div className={styles.coreValueStepHead}>
+                    <Label size="sm">{`0${index + 1}`}</Label>
+                    <Label size="sm">{step.label}</Label>
+                  </div>
+                  <p className={styles.coreValueStepBody}>{step.body}</p>
+                </div>
+              </div>
+            ))}
+            <CoreValueConnectors />
+          </div>
         </Section>
 
         {/* ── section.overview-prototype-1-priority-rings — hidden: the contour
@@ -1026,106 +1067,141 @@ export default function SoftwareObservabilityPage() {
           </Section>
         )}
 
-        {/* ── section.overview-prototype-2-intro ── */}
-        <Section className={styles.overviewPrototype2Intro}>
-          <LabelBlock
-            className={styles.overviewPrototype2IntroTextBlock}
-            size="display"
-            label="Overview Prototype 2"
-            body={
-              <>
+        {/* ── section.overview-prototype-2-intro ── (the decisions embed below now
+            lives in this section, right under the intro) */}
+        <Section className={styles.overviewPrototype2Decisions}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Overview Prototype 2</Label>
+              {/* Previous heading (hidden, not deleted):
                 The updated overview helped answer our{" "}
                 <Tooltip
                   className={styles.overviewPrototype2IntroQuestions}
-                  content={
-                    <>
-                      What do we own?
-                      <br />
-                      What does it cost?
-                      <br />
-                      How is it being used?
-                      <br />
-                      Are we compliant?
-                    </>
-                  }
+                  content={<>What do we own?<br />What does it cost?<br />How is it being used?<br />Are we compliant?</>}
                 >
                   core questions
-                </Tooltip>{" "}
+                </Tooltip>
+                <br />
                 in a more specific and actionable way.
-              </>
-            }
-          />
-        </Section>
-
-        {/* ── section.overview-prototype-2-decisions ── */}
-        <Section className={styles.overviewPrototype2Decisions}>
+              */}
+              <p className={styles.contextHeading}>
+                Shifting the Overview from{" "}
+                <span className={styles.overviewPrototype2IntroQuestion}>
+                  what do we have?
+                </span>
+                <br />
+                to{" "}
+                <span className={styles.overviewPrototype2IntroQuestion}>
+                  where can we save the most?
+                </span>
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              To direct waste recovery efforts, annual spend by billing model
+              became the focal point.
+              <br />
+              Enterprise SaaS was the priority, where we expected most waste to
+              concentrate.
+            </Block>
+            <Block size="lg" className={styles.contextBody}>
+              Compliance moved from a basic status to the root cause, and I
+              co-defined lifecycle stages,
+              <br />
+              from purchase to renewal, with our CPO.
+            </Block>
+          </div>
+          {/* ── decisions map (was section.overview-prototype-2-decisions) ── */}
           <LazyMount>
             <OverviewPrototype2DecisionsMap />
           </LazyMount>
-          <PageCenterLine startBelow="[data-prototype-embed]" />
+          {/* <PageCenterLine startBelow="[data-prototype-embed]" /> — the line growing down from the embed, hidden for now, not deleted */}
         </Section>
 
         {/* ── section.all-software-view ── */}
-        <Section className={styles.allSoftwareView}>
+        {/* section.all-software-prototype merged in below the intro */}
+        <Section
+          className={`${styles.allSoftwareView} ${styles.allSoftwarePrototype}`}
+        >
+          {/* Previous intro (hidden, not deleted):
           <LabelBlock
             className={styles.allSoftwareViewTextBlock}
             size="display"
             label="All Software View"
             body="A complete, filterable catalog of everything owned."
           />
+          */}
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">All Software View</Label>
+              <p className={styles.contextHeading}>
+                A complete, filterable catalog
+                <br />
+                of everything owned.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              Early designs surfaced the right data but never made it
+              actionable.
+            </Block>
+            <Block size="lg" className={styles.contextBody}>
+              The final design sorted software by savings opportunity, and
+              flagged renewal along with usage statuses, so priorities are clear
+              at a glance.
+            </Block>
+          </div>
           {/* Detail line hidden for now:
           <Block size="lg" className={styles.allSoftwareViewDetailBlock}>
             This would enable teams to isolate exactly the subset of titles they
             needed to act on.
           </Block>
           */}
-          <PageCenterLine />
-        </Section>
-
-        {/* ── section.all-software-prototype ── */}
-        <Section className={styles.allSoftwarePrototype}>
+          {/* <PageCenterLine /> — the snake, hidden for now, not deleted */}
           <AllSoftwareViewTabs />
-          <PageCenterLine endAbove="[data-prototype-tabs]" />
-          <PageCenterLine startBelow="[data-all-software-embed]" />
-        </Section>
-
-        {/* ── section.table-anatomy ── (absorbed section.row-anatomy — embed sits
-            128px below the label, in the same height-hugging section) */}
-        <Section className={styles.tableAnatomy}>
-          <LabelBlock
-            className={styles.tableAnatomyLabel}
-            size="display"
-            label="Table Anatomy"
-            body="Every column was redesigned to communicate status and urgency at a glance."
-          />
-          <Block size="2xl" reveal className={styles.tableAnatomyDetailBlock}>
-            Tooltips providing label definitions and calculation transparency,
-            so users can interpret data with confidence.
-          </Block>
-          <div className={styles.tableAnatomyEmbed}>
+          <div
+            className={styles.overviewPrototype1Intro}
+            data-table-anatomy-intro
+          >
+            <div className={styles.contextHead}>
+              <Label size="sm">Table Close-Up</Label>
+              <p className={styles.contextHeading}>
+                Tooltips providing label definitions and calculation
+                transparency, so users can interpret data with confidence.
+              </p>
+            </div>
+          </div>
+          <AnatomyFrame data-table-anatomy-frame>
             <LazyMount>
               <RowAnatomyMap />
             </LazyMount>
-          </div>
-          <PageCenterLine endAbove="table" />
-        </Section>
-
-        {/* ── section.tool-tips-final-design ── */}
-        <Section className={styles.toolTipsFinalDesign}>
-          <ToolTipsImages />
-          {/* Out of the bottom edge of the middle (Opportunity) tooltip card. */}
-          <PageCenterLine startBelow="[data-tooltip-images] > :nth-child(2)" />
+          </AnatomyFrame>
+          <AnatomyTooltipsRow data-table-anatomy-notes />
+          {/* <PageCenterLine endAbove="[data-prototype-tabs]" /> — the line above the tab row, hidden for now, not deleted */}
+          {/* <PageCenterLine startBelow="[data-all-software-embed]" /> — the line below the embed, hidden for now, not deleted */}
         </Section>
 
         {/* ── section.software-profile ── */}
         <Section className={styles.softwareProfile}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Software Profile</Label>
+              <p className={styles.contextHeading}>
+                The official record for a unique asset, unifying identity data
+                with operational status and history.
+              </p>
+            </div>
+          </div>
+          {/* Previous intro (hidden, not deleted):
           <LabelBlock
             className={styles.softwareProfileTextBlock}
             size="display"
             label="Software Profile"
             body="The source of truth for a unique asset, unifying identity data, organizational context, and operational history."
           />
-          <PageCenterLine />
+          */}
+          <LazyMount>
+            <SoftwareProfilePrototype1Map />
+          </LazyMount>
+          {/* <PageCenterLine /> — the snake, hidden for now, not deleted */}
         </Section>
 
         {SHOW_CUT_SECTIONS && (
@@ -1199,30 +1275,94 @@ export default function SoftwareObservabilityPage() {
               critical questions:" / "What is this software costing us? Is it
               actually being used?" */}
           <LazyMount>
-            <SoftwareProfilePrototype1Map />
+            <SoftwareProfileDesignMap />
           </LazyMount>
-          <PageCenterLine endAbove="[data-question-row]" />
-          <PageCenterLine startBelow="[data-profile-design-embed]" />
+          {/* <PageCenterLine endAbove="[data-question-row]" /> — the line above the button row, hidden for now, not deleted */}
+          {/* <PageCenterLine startBelow="[data-profile-design-embed]" /> — the line below the prototype, hidden for now, not deleted */}
         </Section>
 
         <Section className={styles.lifecycleTimeline}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Lifecycle Timeline</Label>
+              <p className={styles.contextHeading}>
+                A record of key events across an asset&apos;s operational life.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              Lifecycle events depended on integration work. To keep a holistic
+              view on this complex initiative and unblock prototyping, I
+              proposed a set of events reflecting what teams need to know about
+              an asset&apos;s history at each lifecycle stage.
+            </Block>
+          </div>
+          <div className={styles.lifecycleTimelineImages}>
+            <AnatomyFrame>
+              <ImgCard inverse>
+                <img
+                  src="/images/software-observability/claude-timeline-output.jpg"
+                  alt="Claude Output — lifecycle events"
+                />
+              </ImgCard>
+            </AnatomyFrame>
+            <AnatomyFrame>
+              <ImgCard inverse>
+                <img
+                  src="/images/software-observability/timeline-prototype-1.jpg"
+                  alt="Timeline Draft"
+                />
+              </ImgCard>
+            </AnatomyFrame>
+          </div>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Refining the Events</Label>
+              <p className={styles.contextHeading}>
+                Reaching a realistic, scalable set of
+                <br />
+                timeline events took some iterations.
+              </p>
+            </div>
+          </div>
+          {/* TEST: table version of the steps hidden, not deleted:
+          <StepsTableCard rows={STEPS} data-lifecycle-steps />
+          */}
+          {/* Copy of the steps, directly below, to compare variations. */}
+          <StepsTableCard
+            rows={STEPS}
+            variant="flow"
+            data-lifecycle-steps
+            data-lifecycle-steps-copy
+          />
+          {/* Previous intro (hidden, not deleted):
           <LabelBlock
             className={styles.lifecycleTimelineTextBlock}
             size="display"
             label="Lifecycle Timeline"
             body="A record of key events across an asset's operational life."
           />
-          <PageCenterLine />
-        </Section>
-
-        <Section className={styles.generatingEvents}>
-          <GeneratingEventsContent />
+          */}
+          {/* <PageCenterLine /> — the snake, hidden for now, not deleted */}
         </Section>
 
         {/* ── section.final-lifecycle-timeline ── */}
         {/* Static before/after CardColumns + image replaced by the live hotspot
             experience — see LifecycleTimelineHotspots.tsx. */}
         <Section className={styles.finalLifecycleTimeline}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Lifecycle Timeline Prototype 1</Label>
+              <p className={styles.contextHeading}>
+                I used Prototype 1 to put those milestones in front of product
+                leadership, who aligned on the direction.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              We later deprioritized the timeline to focus on our core value
+              flow, but the work still paid off by surfacing the requirement
+              early, so the team was ready when we picked it up.
+            </Block>
+          </div>
           {/* Display block replaced by the embed's own caption (same label size
               as By Department / By Cost Center):
           <LabelBlock
@@ -1232,139 +1372,181 @@ export default function SoftwareObservabilityPage() {
             body=""
           />
           */}
-          <div className={styles.finalLifecycleTimelineEmbed}>
-            <LazyMount>
-              <LifecycleTimelinePrototypeMap />
-            </LazyMount>
-          </div>
+          <LazyMount>
+            <LifecycleTimelinePrototypeMap />
+          </LazyMount>
         </Section>
 
-        {SHOW_CUT_SECTIONS && (
+        {SHOW_UNIFYING_TO_TESTING && (
           <>
-            <DataScrollController fadeIn>
-              <Section className={styles.unifyingSystems}>
-                <div className={styles.unifyingSystemsLeft}>
+            {/* ── section.unifying-systems ── (absorbed Setting a Blueprint) */}
+            <Section className={styles.unifyingSystems}>
+              <div className={styles.overviewPrototype1Intro}>
+                <div className={styles.contextHead}>
+                  <Label size="sm">Unifying Systems</Label>
+                  <p className={styles.contextHeading}>
+                    XOPS unifies systems to give teams observability across
+                    asset lifecycles. Every asset profile surfaced its
+                    relationships to employees, devices, and financials.
+                  </p>
+                </div>
+                <Block size="lg" className={styles.contextBody}>
+                  For software, that meant who held licenses, how active they
+                  were, where they were installed, and the contract behind them.
+                  That was everything teams needed to know what to reclaim and
+                  when, which made the profile the ideal place to start this
+                  flow.
+                </Block>
+                <Block size="lg" className={styles.contextBody}>
+                  I prototyped these views to show how those relationships could
+                  surface. They also helped product leadership and me decide
+                  whether the end-to-end reclamation flow was realistic within
+                  our project timeline.
+                </Block>
+              </div>
+              <div className={styles.coreValueSteps}>
+                <div className={styles.coreValueStep}>
+                  <AnatomyFrame>
+                    <ImgCard inverse>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/images/software-observability/financial-tab.jpg"
+                        alt="Financial tab prototype"
+                      />
+                    </ImgCard>
+                  </AnatomyFrame>
+                </div>
+                <div className={styles.coreValueStep}>
+                  <AnatomyFrame>
+                    <ImgCard inverse>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/images/software-observability/img.device-tab.jpg"
+                        alt="Devices tab prototype"
+                      />
+                    </ImgCard>
+                  </AnatomyFrame>
+                </div>
+                <div className={styles.coreValueStep}>
+                  <AnatomyFrame>
+                    <ImgCard inverse>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/images/software-observability/employee-tab.jpg"
+                        alt="Employees tab prototype"
+                      />
+                    </ImgCard>
+                  </AnatomyFrame>
+                </div>
+              </div>
+              <div className={styles.coreValueSteps}>
+                <div className={styles.coreValueStep}>
+                  <div className={styles.coreValueStepContent}>
+                    <div
+                      className={`${styles.coreValueStepHead} ${styles.unifyingSystemsStepHead}`}
+                    >
+                      <Label size="sm" color="secondary">
+                        Financial Data
+                      </Label>
+                      <Tag variant="danger">Descoped</Tag>
+                    </div>
+                    <p className={styles.coreValueStepBody}>
+                      A holistic view of finances required its own initiative.
+                      Purchase orders and invoices were scattered across systems
+                      and email, and an incomplete picture could mislead teams
+                      into costly decisions.
+                    </p>
+                  </div>
+                </div>
+                <div className={styles.coreValueStep}>
+                  <div className={styles.coreValueStepContent}>
+                    <div
+                      className={`${styles.coreValueStepHead} ${styles.unifyingSystemsStepHead}`}
+                    >
+                      <Label size="sm" color="secondary">
+                        Devices
+                      </Label>
+                      <Tag variant="danger">Descoped</Tag>
+                    </div>
+                    <p className={styles.coreValueStepBody}>
+                      Knowing where software was installed meant integrating
+                      with endpoint management tools and tying each install to a
+                      license and employee. That was a significant workstream of
+                      its own.
+                    </p>
+                  </div>
+                </div>
+                <div className={styles.coreValueStep}>
+                  <div className={styles.coreValueStepContent}>
+                    <div
+                      className={`${styles.coreValueStepHead} ${styles.unifyingSystemsStepHead}`}
+                    >
+                      <Label size="sm">Employees</Label>
+                      <Tag variant="success">Prioritized</Tag>
+                    </div>
+                    <p className={styles.coreValueStepBody}>
+                      Listing employees with assigned licenses and sorting by
+                      activity was a step forward, but teams still needed to
+                      know where to direct each reclaim. That meant knowing
+                      which department the employee belonged to and which cost
+                      center paid for the license.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Section>
+
+            {/* ── section.scoping-the-flow ── */}
+            <Section className={styles.scopingTheFlow}>
+              <div className={styles.overviewPrototype1Intro}>
+                <div className={styles.contextHead}>
+                  <Label size="sm">Scoping the Flow</Label>
+                  <p className={styles.contextHeading}>
+                    Reclaiming licenses end to end inside XOPS
+                    <br />
+                    meant new engineering and design efforts for configuration
+                    and approval experiences.
+                  </p>
+                </div>
+                <Block size="lg" className={styles.contextBody}>
+                  That was too much for the timeline and deserved its own
+                  project. I scoped this release to identifying who to reclaim
+                  from, so teams only needed to take the final step themselves.
+                </Block>
+              </div>
+              <FeasibilityDiagram className={styles.feasibilityDiagram} />
+            </Section>
+
+            {SHOW_TESTING_THE_EXPERIENCE && (
+              <Section className={styles.testingTheExperience}>
+                <div className={styles.testingTheExperienceWrapper}>
                   <LabelBlock
                     size="display"
-                    label="Unifying Systems"
-                    body="Connecting software data to employee, device, and financial records was central to delivering on XOPS' core promise."
+                    label="Testing The Experience"
+                    body="With the Overview finalized, I connected the All Software and Profile views into a single navigable prototype to test them as one experience."
                   />
+                  <Block
+                    size="lg"
+                    className={styles.testingTheExperienceDetailBlock}
+                  >
+                    Rather than validating each view in isolation, I wanted
+                    feedback to reflect how teams would actually move through
+                    the system, from portfolio to catalog to individual record,
+                    so that gaps in continuity, logic, and data consistency
+                    would surface naturally.
+                  </Block>
                 </div>
-                <div className={styles.unifyingSystemsScroll} data-scroll-body>
-                  <div className={styles.unifyingSystemsCard}>
-                    <p className={styles.unifyingSystemsCardLabel}>
-                      Claude Profile Prototype
-                    </p>
-                    <img
-                      className={styles.unifyingSystemsCardImg}
-                      src="/images/software-observability/img.claude-profile.jpg"
-                      alt="Claude Profile Prototype"
-                    />
-                  </div>
-                  <div className={styles.unifyingSystemsCard}>
-                    <p className={styles.unifyingSystemsCardLabel}>
-                      Figma Employee Tab Prototype
-                    </p>
-                    <img
-                      className={styles.unifyingSystemsCardImg}
-                      src="/images/software-observability/figma-profile-01.jpg"
-                      alt="Figma Employee Tab Prototype"
-                    />
-                  </div>
-                  <div className={styles.unifyingSystemsCard}>
-                    <p className={styles.unifyingSystemsCardLabel}>
-                      Figma Financial Tab Prototype
-                    </p>
-                    <img
-                      className={styles.unifyingSystemsCardImg}
-                      src="/images/software-observability/figma-profile-02.jpg"
-                      alt="Figma Financial Tab Prototype"
-                    />
-                  </div>
-                  <div className={styles.unifyingSystemsCard}>
-                    <p className={styles.unifyingSystemsCardLabel}>
-                      Figma Devices Tab Prototype
-                    </p>
-                    <img
-                      className={styles.unifyingSystemsCardImg}
-                      src="/images/software-observability/figma-profile-03.jpg"
-                      alt="Figma Devices Tab Prototype"
-                    />
-                  </div>
-                </div>
+                <ImgCard
+                  className={styles.testingTheExperienceImgCard}
+                  caption="Full Prototype"
+                  aspectRatio="16/9"
+                >
+                  <LazyMount>
+                    <LegacyExperienceEmbed />
+                  </LazyMount>
+                </ImgCard>
               </Section>
-            </DataScrollController>
-          </>
-        )}
-
-        {/* Setting a Blueprint + Testing The Experience — hidden for now (not removed). */}
-        {SHOW_CUT_SECTIONS && (
-          <>
-            <Section className={styles.unifyingSystemsPrototype}>
-              <div className={styles.unifyingSystemsPrototypeHeader}>
-                <LabelBlock
-                  size="display"
-                  className={styles.unifyingSystemsPrototypeLabel}
-                  label="Setting a Blueprint"
-                  body="I synthesized my findings into a prototype that covered the data relationships. "
-                />
-                <Block
-                  size="lg"
-                  className={styles.unifyingSystemsPrototypeDetailBlock}
-                >
-                  The intent wasn&apos;t to present a solution, but to walk into
-                  stakeholder and leadership chats with a starting point to
-                  align on what mattered, challenge what didn&apos;t, and define
-                  direction collectively.
-                </Block>
-              </div>
-              <ImgCard
-                className={styles.unifyingSystemsPrototypeImgCard}
-                images={[
-                  {
-                    src: "/images/software-observability/employee-tab.jpg",
-                    caption: "Employee Tab Prototype",
-                  },
-                  {
-                    src: "/images/software-observability/financial-tab.jpg",
-                    caption: "Financial Tab Prototype",
-                  },
-                  {
-                    src: "/images/software-observability/img.device-tab.jpg",
-                    caption: "Figma Devices Tab Prototype",
-                  },
-                ]}
-              />
-            </Section>
-
-            <Section className={styles.testingTheExperience}>
-              <div className={styles.testingTheExperienceWrapper}>
-                <LabelBlock
-                  size="display"
-                  label="Testing The Experience"
-                  body="With the Overview finalized, I connected the All Software and Profile views into a single navigable prototype to test them as one experience."
-                />
-                <Block
-                  size="lg"
-                  className={styles.testingTheExperienceDetailBlock}
-                >
-                  Rather than validating each view in isolation, I wanted
-                  feedback to reflect how teams would actually move through the
-                  system, from portfolio to catalog to individual record, so
-                  that gaps in continuity, logic, and data consistency would
-                  surface naturally.
-                </Block>
-              </div>
-              <ImgCard
-                className={styles.testingTheExperienceImgCard}
-                caption="Full Prototype"
-                aspectRatio="16/9"
-              >
-                <LazyMount>
-                  <LegacyExperienceEmbed />
-                </LazyMount>
-              </ImgCard>
-            </Section>
+            )}
           </>
         )}
 
@@ -1604,48 +1786,49 @@ export default function SoftwareObservabilityPage() {
           </>
         )}
 
-        {SHOW_CUT_SECTIONS && (
-          <>
-            {/* ── section.inactive-license-distribution ── */}
-            <Section className={styles.inactiveLicenseDistribution}>
-              <LabelBlock
-                size="display"
-                label="Inactive License Distribution"
-                body="Phase 1's focus was lowering spend through confident license reclamation. To achieve this,"
-                support="the employee tab evolved into an organizational breakdown of inactivity, showing where waste was concentrated and who to target first."
-              />
-            </Section>
-          </>
-        )}
-
-        {/* ── section.distribution-overview ── */}
-        {/* Static Assumption/Finding cards + images across all 3 static sections
-            (section.distribution-overview / .inactive-by-departments /
-            .inactive-by-costCenter) replaced by the live hotspot experience —
-            see InactiveLicenseDistributionHotspots.tsx. */}
-        <Section className={styles.inactiveLicenseDistributionEmbed}>
+        {/* ── section.inactive-license-distribution ── */}
+        <Section className={styles.inactiveLicenseDistribution}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Inactive License Distribution</Label>
+              <p className={styles.contextHeading}>
+                The profile&apos;s utilization summary showed how many licenses
+                are inactive. To show teams who to reclaim from, I followed it
+                with the employees, departments,
+                <br />
+                and cost centers holding them.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              Inactive licenses tend to concentrate in a few departments and
+              cost centers, so each breakdown shows only the top ten. That
+              points teams to where reclaiming pays off most, and keeps the view
+              easy to scan.
+            </Block>
+          </div>
+          {/* Was section.distribution-overview, now part of this section: the
+              static Assumption/Finding cards + images across the 3 static sections
+              (distribution-overview / inactive-by-departments /
+              inactive-by-costCenter) were replaced by the live embeds — see
+              InactiveLicenseDistributionHotspots.tsx. */}
           <InactiveLicenseDistributionMap />
         </Section>
 
-        {SHOW_CUT_SECTIONS && (
-          <>
-            {/* ── section.overview-revisit ── */}
-            <Section className={styles.overviewRevisit}>
-              <LabelBlock
-                className={styles.overviewRevisitTextBlock}
-                size="display"
-                label="Software Overview Revisit"
-                body="Early Software Insights discussions revealed utilization and compliance would have dedicated dashboards, making them redundant in the Overview page."
-              />
-              <Block size="lg" className={styles.overviewRevisitDetailBlock}>
-                I removed them, refocusing the page on annual spend, licensing
-                models, and lifecycle stage distribution.
-              </Block>
-            </Section>
-          </>
-        )}
+        {/* ── section.overview-revisit ── */}
+        <Section className={styles.overviewRevisit}>
+          <LabelBlock
+            className={styles.overviewRevisitTextBlock}
+            size="display"
+            label="Software Overview Revisit"
+            body="Early Software Insights discussions revealed utilization and compliance would have dedicated dashboards, making them redundant in the Overview page."
+          />
+          <Block size="lg" className={styles.overviewRevisitDetailBlock}>
+            I removed them, refocusing the page on annual spend, licensing
+            models, and lifecycle stage distribution.
+          </Block>
+        </Section>
 
-        {/* ── section.overview-final ── hidden for now (not removed)
+        {/* ── section.overview-final ── */}
         <Section className={styles.overviewFinal}>
           <ImgCard caption="Final Overview Page">
             <LazyMount>
@@ -1653,7 +1836,6 @@ export default function SoftwareObservabilityPage() {
             </LazyMount>
           </ImgCard>
         </Section>
-        */}
 
         {/* ── section.final-experience ── */}
         <Section className={styles.finalExperience}>

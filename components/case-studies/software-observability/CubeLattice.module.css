@@ -7,13 +7,23 @@
 
 .lattice {
   display: block;
+  margin-inline: auto; /* centred in the root, which spans the prototype's 8 columns */
   height: auto;
   overflow: visible;
 }
 
 .face {
-  fill: var(--surface-card);
-  stroke: var(--color-grey-800);
+  /* --emit (0 to 1) is set per cube while a flock leaves it. */
+  fill: color-mix(
+    in srgb,
+    var(--emit-color, var(--color-grey-800)) calc(var(--emit, 0) * 100%),
+    var(--surface-card)
+  );
+  stroke: color-mix(
+    in srgb,
+    var(--surface-base) calc(var(--emit, 0) * 100%),
+    var(--color-grey-800)
+  );
   stroke-width: 1px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -30,8 +40,9 @@
 /* Fill is the radial gradient, set on the element (a CSS fill would override it). */
 .outline {
   stroke: var(--surface-card-border);
-  opacity: 0.2;
-  stroke-width: 1px;
+  fill: none; /* border only: the three cube faces below carry the fill */
+  opacity: 0.5;
+  stroke-width: 2px;
   stroke-linejoin: miter;
   vector-effect: non-scaling-stroke;
 }
@@ -42,11 +53,66 @@
   stroke: none;
 }
 
+/* Data dots + their neck to a dash, drawn over the cubes. Colour = meaning:
+   white other, green healthy, yellow warning, red issue. */
+/* Opacity sits on the dot + neck together, so where they overlap it doesn't
+   double up. */
+.dotGroup {
+  opacity: 0.5;
+}
+
+.dot {
+  stroke: none;
+}
+
+.other {
+  fill: var(--color-grey-50);
+}
+
+.healthy {
+  fill: var(--color-success-500);
+}
+
+.warning {
+  fill: var(--color-yellow-500);
+}
+
+.issue {
+  fill: var(--color-danger-500);
+}
+
+/* Insights web lines: spokes take their cluster's colour, web links are grey. */
+.line {
+  fill: none;
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.webLine {
+  stroke: var(--color-grey-500);
+}
+
+.otherLine {
+  stroke: var(--color-grey-50);
+}
+
+.healthyLine {
+  stroke: var(--color-success-500);
+}
+
+.warningLine {
+  stroke: var(--color-yellow-500);
+}
+
+.issueLine {
+  stroke: var(--color-danger-500);
+}
+
 /* Insights ring — same flat 1px grey-500 line as the hexagon. */
 .ring {
   /* fill is the radial gradient, set on the element */
   fill-opacity: 0.05;
-  stroke: var(--surface-card-border);
+  stroke: var(--color-grey-800);
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 }
@@ -68,4 +134,54 @@
   stroke-width: 0.25px;
   stroke-dasharray: 4 4;
   vector-effect: non-scaling-stroke;
+}
+
+/* TEST: every dot and line of the Insights web in grey-900, inside and
+   outside the hexagon (the dimmed copy sets --web-color). New ones start grey-500
+   and fade to it. */
+.insightWeb circle {
+  fill: color-mix(
+    in srgb,
+    var(--color-grey-500) calc(var(--fresh, 0) * 100%),
+    var(--web-color, var(--color-grey-900))
+  );
+}
+
+.insightWeb line {
+  stroke: color-mix(
+    in srgb,
+    var(--color-grey-500) calc(var(--fresh, 0) * 100%),
+    var(--web-color, var(--color-grey-900))
+  );
+}
+
+.webInside {
+  --web-color: var(--color-grey-900);
+}
+
+/* TEST: the Insights web fully opaque (the flock dots stay at 50%). */
+.insightWeb {
+  opacity: 1;
+}
+
+/* The hexagon as an isometric cube: card colour, a different opacity per face. */
+.hexFaceTop {
+  fill: var(--color-grey-1000);
+  fill-opacity: 0.45;
+}
+
+.hexFaceLeft {
+  fill: var(--color-grey-1000);
+  fill-opacity: 0.25;
+}
+
+.hexFaceRight {
+  fill: var(--color-grey-1000);
+  fill-opacity: 0.15;
+}
+
+/* Landing flash on a dash: pale blue-white, soft (blurred by an SVG filter). */
+.flare {
+  fill: var(--color-blue-100);
+  stroke: none;
 }

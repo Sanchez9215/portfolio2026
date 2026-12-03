@@ -8,6 +8,19 @@ import { AnnotationHotspotData } from "./AnnotationConnectorHotspot";
 import HotspotNotesColumn from "./HotspotNotesColumn";
 import { HotspotNote } from "./HotspotNotesRow";
 import pageStyles from "@/app/work/software-observability/software-observability.module.css";
+import frameStyles from "./OverviewPrototype1QuestionsMap.module.css";
+
+// Each embed sits in the dark rounded frame the other prototypes use, so its
+// height is measured without the frame's padding.
+const contentHeight = (el: HTMLElement | null) => {
+  if (!el) return 0;
+  const cs = getComputedStyle(el);
+  return (
+    el.clientHeight -
+    (parseFloat(cs.paddingTop) || 0) -
+    (parseFloat(cs.paddingBottom) || 0)
+  );
+};
 
 // Two final-profile embeds side by side in the center — "By Department" on the
 // left, "By Cost Center" on the right — with each one's notes stacked in a
@@ -81,9 +94,7 @@ export default function InactiveLicenseDistributionMap() {
     // Next frame: the embeds drop their previous height in their own effects
     // first, so this reads their natural heights.
     const frame = requestAnimationFrame(() => {
-      const heights = [leftRef.current, rightRef.current].map(
-        (el) => el?.offsetHeight ?? 0,
-      );
+      const heights = [leftRef.current, rightRef.current].map(contentHeight);
       setRowHeight(Math.max(...heights) || undefined);
       setMeasuring(false);
     });
@@ -107,7 +118,7 @@ export default function InactiveLicenseDistributionMap() {
     const observer = new ResizeObserver(() => {
       if (measuring) return;
       const off = [left, right].some(
-        (el) => Math.abs(el.offsetHeight - (rowHeight ?? 0)) > 1,
+        (el) => Math.abs(contentHeight(el) - (rowHeight ?? 0)) > 1,
       );
       if (off) setMeasuring(true);
     });
@@ -120,28 +131,31 @@ export default function InactiveLicenseDistributionMap() {
 
   return (
     <>
-      <div className={pageStyles.inactiveLicenseDistributionLeft} ref={leftRef}>
+      <div
+        className={`${pageStyles.inactiveLicenseDistributionLeft} ${frameStyles.frame}`}
+        ref={leftRef}
+      >
         <LazyMount>
           <SoftwareProfileFinalMap
             hotspots={SHOW_NOTES ? DEPARTMENT_HOTSPOTS : []}
-            caption="By Department"
             initialViewBy="top-departments"
             distributionOnly
+            utilizationPeek
             notesSide="left"
             totalHeight={totalHeight}
           />
         </LazyMount>
       </div>
       <div
-        className={pageStyles.inactiveLicenseDistributionRight}
+        className={`${pageStyles.inactiveLicenseDistributionRight} ${frameStyles.frame}`}
         ref={rightRef}
       >
         <LazyMount>
           <SoftwareProfileFinalMap
             hotspots={SHOW_NOTES ? COST_CENTER_HOTSPOTS : []}
-            caption="By Cost Center"
             initialViewBy="cost-center"
             distributionOnly
+            utilizationPeek
             notesSide="right"
             totalHeight={totalHeight}
           />
@@ -150,11 +164,11 @@ export default function InactiveLicenseDistributionMap() {
       {/* Live employee drill-down, in the same row, matched to By Department's
           height. */}
       <div
-        className={pageStyles.inactiveLicenseDistributionMiddle}
+        className={`${pageStyles.inactiveLicenseDistributionMiddle} ${frameStyles.frame}`}
         style={{ position: "relative" }}
       >
         <LazyMount>
-          <EmployeeDrillDownEmbed totalHeight={totalHeight} />
+          <EmployeeDrillDownEmbed caption="" totalHeight={totalHeight} />
         </LazyMount>
         {SHOW_NOTES && (
           <HotspotNotesColumn side="left" notes={EMPLOYEE_DRILL_DOWN_NOTES} />

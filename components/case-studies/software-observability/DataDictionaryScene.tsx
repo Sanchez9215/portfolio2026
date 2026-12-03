@@ -12,6 +12,20 @@ import styles from "./DataDictionaryScene.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// The connector line and the display text (label + detail block) — hidden, not
+// deleted; Data Limitations' intro covers the text now.
+const SHOW_TEXT_AND_CONNECTOR = false;
+// The table + card build-in on scroll (outline wipe, cells rising in). Off = both
+// sit in their finished state from the start.
+const ANIMATE_TABLE = false;
+// Each body row is this much fainter than the one above it (first row full), like
+// the Core Value cards' rows — spread so the 10th row is still faintly visible.
+const ROW_OPACITY_STEP = 0.09;
+// The table is cut off halfway into the 7th body row (index 6), so 6 rows show
+// in full plus half of the 7th — the proportions locked in at a 1688px screen.
+const CUT_ROW_INDEX = 6;
+const CUT_ROW_FRACTION = 0.5;
+
 // Scroll-scrubbed table entrance (timeline units are arbitrary — the scrub
 // maps the whole timeline onto the scroll range): the Document Intent card
 // first, then the table builds column by column, left to right, each column's
@@ -546,11 +560,93 @@ export default function DataDictionaryScene({
     };
   }, []);
 
+  // Lock the card + table group to one fixed-proportion unit. It is laid out at a
+  // fixed design width (.perspectiveWrap, the 6 columns at a 1688px screen), so
+  // the text wrapping, row heights and cut never change; the whole group is then
+  // scaled uniformly so its widest point (the table's near edge, as rendered
+  // after the tilt) spans exactly the scene's width. Its top edge sits flush
+  // with the section's inner top padding, and the scene is given the group's
+  // scaled height so the section grows to fit it.
+  useLayoutEffect(() => {
+    const wrap = perspectiveWrapRef.current;
+    const table = tableRef.current;
+    if (!wrap || !table) return;
+    let lastKey = "";
+    const fit = () => {
+      const section = wrap.closest("section");
+      const scene = wrap.parentElement;
+      const card = wrap.querySelector<HTMLElement>(`.${styles.card}`);
+      const row = rowRefs.current[CUT_ROW_INDEX];
+      if (!section || !scene || !card || !row) return;
+      const sectionRect = section.getBoundingClientRect();
+      const contentTop =
+        sectionRect.top +
+        (parseFloat(getComputedStyle(section).paddingTop) || 0);
+      const sceneRect = scene.getBoundingClientRect();
+
+      // Fixed cut: CUT_ROW_FRACTION of the way down row CUT_ROW_INDEX (layout
+      // pixels, so unaffected by the scale).
+      const border = parseFloat(getComputedStyle(table).borderTopWidth) || 0;
+      const cut = border + row.offsetTop + row.offsetHeight * CUT_ROW_FRACTION;
+      // Skip when nothing that affects the fit has changed.
+      const key = [sceneRect.width, sceneRect.left, contentTop, cut, card.offsetHeight, window.innerHeight].join("|");
+      if (key === lastKey) return;
+      lastKey = key;
+      table.style.maxHeight = `${cut}px`;
+
+      const edges = () => {
+        const c = card.getBoundingClientRect();
+        const t = table.getBoundingClientRect();
+        return {
+          left: Math.min(c.left, t.left),
+          right: Math.max(c.right, t.right),
+          top: Math.min(c.top, t.top),
+          bottom: Math.max(c.bottom, t.bottom),
+        };
+      };
+      wrap.style.transform = "translate(0px, 0px) scale(1)";
+      const natural = edges();
+      // Scale so the group's height fills the section (one screen) between its
+      // top and bottom inner padding; the width follows and may run off the right.
+      const paddingBottom =
+        parseFloat(getComputedStyle(section).paddingBottom) || 0;
+      const targetHeight =
+        window.innerHeight - (contentTop - sectionRect.top) - paddingBottom;
+      const scale = targetHeight / (natural.bottom - natural.top);
+      wrap.style.transform = `translate(0px, 0px) scale(${scale})`;
+      const scaled = edges();
+      wrap.style.transform = `translate(${sceneRect.left - scaled.left}px, ${
+        contentTop - scaled.top
+      }px) scale(${scale})`;
+      // The scene takes the group's scaled height, so the section hugs it.
+      scene.style.height = `${scaled.bottom - scaled.top}px`;
+    };
+    fit();
+    // The scene's width follows the screen; the card's height changes when its
+    // text re-wraps (fonts), which does not resize the wrap (the card is
+    // absolutely positioned), so watch both.
+    const observer = new ResizeObserver(fit);
+    const scene = wrap.parentElement;
+    if (scene) observer.observe(scene);
+    observer.observe(wrap);
+    const card = wrap.querySelector<HTMLElement>(`.${styles.card}`);
+    if (card) observer.observe(card);
+    document.fonts?.ready?.then(fit);
+    window.addEventListener("load", fit);
+    window.addEventListener("resize", fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", fit);
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+
   useEffect(() => {
     const wrap = perspectiveWrapRef.current;
     const table = tableRef.current;
     if (!wrap || !table) return;
-    if (isStaticFinal(wrap)) return;
+    // Table and card stay in their finished state (nothing builds in).
+    if (!ANIMATE_TABLE || isStaticFinal(wrap)) return;
     const card = wrap.querySelector<HTMLElement>(`.${styles.card}`);
     const headerCells = Array.from(
       table.querySelectorAll<HTMLElement>(`.${styles.headerCell}`),
@@ -657,6 +753,12 @@ export default function DataDictionaryScene({
 
   return (
     <>
+      {/* The connector and the display text (label + detail block) are hidden
+          for now, not deleted: the table + card now sit beside Data
+          Limitations' intro, which covers both. The connector is only measured
+          while the text block exists. */}
+      {SHOW_TEXT_AND_CONNECTOR && (
+        <>
       {/* Connector — computed sharp-cornered "C" (see the measure() effect
           above), not a traced SVG asset. Rendered as a SIBLING of .scene
           (not nested inside it) so its absolute positioning resolves
@@ -680,8 +782,11 @@ export default function DataDictionaryScene({
           />
         )}
       </svg>
+        </>
+      )}
 
       <div className={`${styles.scene}${className ? ` ${className}` : ""}`}>
+        {SHOW_TEXT_AND_CONNECTOR && (
         <div className={styles.textBlock} ref={textBlockRef}>
           <LabelBlock
             size="display"
@@ -699,6 +804,7 @@ export default function DataDictionaryScene({
             calculations and sources that were required to achieve our goals.
           </Block>
         </div>
+        )}
 
         <div className={styles.perspectiveWrap} ref={perspectiveWrapRef}>
           {/* Rake — a real fan-out trapezoid (shoulder bar + fixed-angle
@@ -725,6 +831,9 @@ export default function DataDictionaryScene({
             </svg>
           )}
 
+          {/* One shared plane: the card and table lie on it together, so they
+              tilt as a single surface. */}
+          <div className={styles.plane}>
           <div className={styles.card}>
             <p className={styles.cardTitle}>Document Intent</p>
             <p className={styles.cardBody}>
@@ -765,6 +874,11 @@ export default function DataDictionaryScene({
                   key={row.term}
                   className={styles.bodyRow}
                   role="row"
+                  style={
+                    i === 0
+                      ? undefined
+                      : { opacity: 1 - ROW_OPACITY_STEP * i }
+                  }
                   ref={(el) => {
                     rowRefs.current[i] = el;
                   }}
@@ -817,6 +931,7 @@ export default function DataDictionaryScene({
                 );
               })}
             </div>
+          </div>
           </div>
         </div>
       </div>

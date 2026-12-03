@@ -13,6 +13,34 @@ export const NEAR_BASE = 0.93; // near edge of the ground plane, fraction of can
 export const PLANE_HALF_WIDTH = 0.45; // near edge half-width, fraction of canvas width
 export const PEAK_PX = 0.8; // hero crest height, fraction of canvas height
 
+// The ground footprint's shape: front half-width (fraction of canvas width) and
+// the horizon (fraction of canvas height). The defaults are the original look;
+// PriorityMountain passes its own so the base can span a chosen number of columns.
+export type Geometry = { halfWidth: number; horizon: number };
+export const DEFAULT_GEOMETRY: Geometry = {
+  halfWidth: PLANE_HALF_WIDTH,
+  horizon: HORIZON,
+};
+
+// Pulls the outer edges of the footprint inward without touching the middle.
+// Plane x (-1..1) maps to a screen position fraction (of the row's half-width):
+// unchanged (x -> x) out to WARP_KEEP, then eased in so the plane's edge (x = 1)
+// lands near WARP_EDGE. Smooth (matching slope at WARP_KEEP) and monotonic, so
+// the peak and the ridge shapes around it are untouched. Every place that turns
+// a plane x into a screen x uses this.
+const WARP_KEEP = 0.3; // plane x within this is not moved
+const WARP_EDGE = 0.5; // where the plane's edge (x = 1) ends up, as a fraction of the half-width
+// Off for now: the footprint is back at its full width (flip to true to pull the
+// outer edges in again).
+const PULL_IN_EDGES = false;
+export function warpX(x: number) {
+  if (!PULL_IN_EDGES) return x;
+  const a = Math.abs(x);
+  if (a <= WARP_KEEP) return x;
+  const reach = WARP_EDGE - WARP_KEEP;
+  return Math.sign(x) * (WARP_KEEP + reach * (1 - Math.exp(-(a - WARP_KEEP) / reach)));
+}
+
 // Heights are relative to the hero (1). The foothills are ~1/7 of it, as in the
 // reference. x/z in plane space: x -1..1 across, z 0 near .. 1 far.
 const FOOTHILL = 1 / 7;

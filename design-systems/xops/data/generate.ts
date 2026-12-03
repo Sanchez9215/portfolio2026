@@ -588,14 +588,15 @@ function buildContractsAndUsage(
 
     for (const emp of assignees) {
       const assignedAt = addDays(effective, rng.int(0, Math.max(1, Math.floor((AS_OF.getTime() - effective.getTime()) / DAY_MS))));
-      publisher.push({
+      const pubRow: PublisherAssignmentRow = {
         userPrincipalName: emp.email,
         skuPartNumber: product.sku,
         servicePlanName: product.edition,
         assignmentStatus: rng.chance(0.97) ? "Assigned" : "Enabled",
         assignedDateTime: iso(assignedAt),
         usageLocation: REGIONS.find((r) => r.code === emp.region)?.country ?? "US",
-      });
+      };
+      publisher.push(pubRow);
 
       const active = emp.workerStatus === "Terminated" ? rng.chance(0.05) : rng.chance(activeProb);
       let lastActivityAt: string | null;
@@ -604,7 +605,9 @@ function buildContractsAndUsage(
       } else if (rng.chance(0.15)) {
         lastActivityAt = null; // never signed in
       } else {
-        lastActivityAt = iso(addDays(AS_OF, -rng.int(91, 500)));
+        // 91–365 days, skewed toward the 90-day line (cubed): most inactive seats sit
+        // a few months past it, a few reach a year. One rng draw, same as before.
+        lastActivityAt = iso(addDays(AS_OF, -(91 + Math.floor(274 * rng.float(0, 1) ** 3))));
       }
       // Already-lapsed SaaS contracts: guarantee most active users' last login lands
       // after the contract's own expiration date, not just "fresh" — this is what
@@ -620,6 +623,19 @@ function buildContractsAndUsage(
           const span = Math.max(1, Math.floor((AS_OF.getTime() - floor.getTime()) / DAY_MS));
           lastActivityAt = iso(addDays(floor, lapseRng.int(1, span)));
         }
+      }
+      // 90-day rule: a seat assigned under 90 days ago can't be flagged inactive
+      // yet, so a "never signed in" seat that new has its first sign-in the day
+      // after it was assigned. Deterministic (no rng draw), so nothing else shifts.
+      if (lastActivityAt === null && AS_OF.getTime() - assignedAt.getTime() < 90 * DAY_MS) {
+        lastActivityAt = iso(new Date(Math.min(addDays(assignedAt, 1).getTime(), AS_OF.getTime())));
+      }
+      // Never-signed-in seats show days since assignment as their days inactive, so
+      // keep that within the same 91–365 skewed range (a seat assigned longer ago is
+      // re-dated, still after the contract start). Own hashed rng: nothing else shifts.
+      if (lastActivityAt === null && AS_OF.getTime() - assignedAt.getTime() > 365 * DAY_MS) {
+        const neverRng = createRng(hashString(product.sku + "|" + emp.email + "|neverassigned"));
+        pubRow.assignedDateTime = iso(addDays(AS_OF, -(91 + Math.floor(274 * neverRng.float(0, 1) ** 3))));
       }
       identity.push({
         userEmail: emp.email,

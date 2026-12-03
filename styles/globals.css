@@ -130,10 +130,42 @@
   /* Red */
   --color-red-500: #FF7878;
 
-  /* Status — copied from XOPS's 500 anchors (success/caution/danger) */
+  /* Status ramps — copied from XOPS (success/caution/danger), 500 = anchor */
+  --color-success-50: #F2FDF9;
+  --color-success-100: #D9FCF0;
+  --color-success-200: #AFF8E0;
+  --color-success-300: #77F3CA;
+  --color-success-400: #30EDAF;
   --color-success-500: #10B981;
+  --color-success-600: #0D9669;
+  --color-success-700: #0A7552;
+  --color-success-800: #07553B;
+  --color-success-900: #043424;
+  --color-success-950: #051A13;
+
+  --color-caution-50: #FDF8F1;
+  --color-caution-100: #FFEED6;
+  --color-caution-200: #FFDBA8;
+  --color-caution-300: #FFC16A;
+  --color-caution-400: #FFA11D;
   --color-caution-500: #FF9500;
-  --color-danger-500:  #EF4444;
+  --color-caution-600: #D57D00;
+  --color-caution-700: #A25F00;
+  --color-caution-800: #6F4100;
+  --color-caution-900: #412600;
+  --color-caution-950: #1E1304;
+
+  --color-danger-50: #FCF2F2;
+  --color-danger-100: #FCD9D9;
+  --color-danger-200: #F8AFAF;
+  --color-danger-300: #F37777;
+  --color-danger-400: #ED3030;
+  --color-danger-500: #EF4444;
+  --color-danger-600: #E21313;
+  --color-danger-700: #A90E0E;
+  --color-danger-800: #750A0A;
+  --color-danger-900: #4B0606;
+  --color-danger-950: #220707;
 
   /* ----------------------------------------------------------
      PRIMITIVES — Typography

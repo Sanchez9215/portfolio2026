@@ -14,6 +14,7 @@ import AnnotationConnectorHotspot, {
   AnnotationHotspotData,
 } from "./AnnotationConnectorHotspot";
 import HotspotNotesRow, { HotspotNote } from "./HotspotNotesRow";
+import { ANATOMY_NOTES } from "./anatomyNotes";
 
 // Static Table Anatomy embed — bare live Table (header + 3 rows) at the full
 // 1440 reference width so all 8 columns are fully visible, one spotlight over
@@ -69,32 +70,7 @@ const SPOTLIGHT: AnnotationHotspotData = {
   body: "",
 };
 
-const NOTES: HotspotNote[] = [
-  {
-    title: "Publisher Logo",
-    body: "Publisher logos created an immediate visual anchor, helping users recognize the product instantly without needing to read the full text.",
-  },
-  {
-    title: "Vendor",
-    body: "Vendor provides instant procurement context, helping teams link spend, renewals, and contracts without digging through external systems.",
-  },
-  {
-    title: "Category",
-    body: "Category gives clarity as to what the tool does, reducing interpretation effort and helping identify redundant software.",
-  },
-  {
-    title: "Utilization Tag",
-    body: "Color-coded tags made usage status instantly scannable, without requiring interpretation of raw numbers.",
-  },
-  {
-    title: "Opportunity",
-    body: 'Introducing a monetary "opportunity" value turned low usage into clear business impact, helping teams quickly understand where savings exist.',
-  },
-  {
-    title: "Renewal Date + Countdown",
-    body: "Pairing renewal dates with a countdown provided urgency at a glance, reducing the cognitive load of mentally calculating proximity.",
-  },
-];
+const NOTES: HotspotNote[] = ANATOMY_NOTES;
 
 // The column descriptions under the table are hidden for now (flip to true to
 // restore).

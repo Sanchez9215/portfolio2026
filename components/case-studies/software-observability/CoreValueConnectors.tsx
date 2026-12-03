@@ -27,6 +27,10 @@ interface Paths {
 //  - card 1 row 1 → card 2 row 1: one straight line
 //  - card 2 row 1 → card 3 row 1: straight; rows 2–6 of card 3 branch off that
 //    line at card 2's right edge and curve down into each row's left edge.
+// The branches go from card 2 to card 3's rows 2-6 (Sales, Customer Support, IT,
+// Finance, Legal): blue-600, 700, then 800 for IT, Finance and Legal.
+const BRANCH_BLUES = [600, 700, 800, 800, 800];
+
 export default function CoreValueConnectors() {
   const svgRef = useRef<SVGSVGElement>(null);
   const [paths, setPaths] = useState<Paths | null>(null);
@@ -99,16 +103,20 @@ export default function CoreValueConnectors() {
       height={paths?.height}
       aria-hidden="true"
     >
-      {paths?.main.map((d, i) => (
-        <path key={`main-${i}`} d={d} className={styles.main} />
-      ))}
+      {/* Branches first, the main lines after, so the main lines paint on top. */}
       {paths?.branches.map((d, i) => (
         <path
           key={`branch-${i}`}
           d={d}
           className={styles.branch}
-          style={{ opacity: 1 - OPACITY_STEP * (i + 1) }}
+          style={{
+            opacity: 1 - OPACITY_STEP * (i + 1),
+            stroke: `var(--color-blue-${BRANCH_BLUES[Math.min(i, BRANCH_BLUES.length - 1)]})`,
+          }}
         />
+      ))}
+      {paths?.main.map((d, i) => (
+        <path key={`main-${i}`} d={d} className={styles.main} />
       ))}
     </svg>
   );

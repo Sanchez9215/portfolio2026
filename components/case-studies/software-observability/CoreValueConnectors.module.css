@@ -12,3 +12,8 @@
   stroke: var(--surface-card-border);
   stroke-width: var(--border-width-xs);
 }
+
+/* The main line matches the first rows' blue border. */
+.main {
+  stroke: var(--color-blue-500);
+}

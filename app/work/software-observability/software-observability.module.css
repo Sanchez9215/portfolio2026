@@ -269,29 +269,32 @@ section.systemMap {
   text-wrap: wrap;
 }
 
-/* Data Limitations' label/display block and detail block are narrower than the
-   rest (6 columns). */
-.dataLimitations > :first-child,
-.dataLimitations > :nth-child(2) {
-  grid-column: 1 / 6;
+/* Intro: same recipe as .frameworkIntro / .bridgeIntro (label + heading, then
+   18px copy), 6 columns. Element-qualified path so it beats the full-width rule
+   above. */
+.dataLimitations > .dataLimitationsIntro {
+  grid-column: 1 / 7;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: var(--spacing-3xl);
+  row-gap: var(--spacing-md);
 }
 
-/* Detail block (32px): 1.2 — see .brief above. (The integrations line below is a
-   regular 18px detail block and keeps its own line height.) */
-.dataLimitations > :nth-child(2) {
-  line-height: var(--detail-line-height, 1.2);
+.dataLimitationsIntro > .contextHead {
+  grid-column: 1 / -1;
 }
 
-/* The integrations list: the original 18px detail block (Block lg), in subtle
-   text (--text-subtle, grey-700) instead of the default secondary. */
-.dataLimitations > :nth-child(3) {
-  color: var(--text-subtle);
+.dataLimitationsIntro > p.contextBody {
+  grid-column: 1 / -1;
 }
 
 /* Integrations row: logos (24px tall, single color via currentColor) next to
    the names that don't have a logo yet — logos replace names as they arrive. */
-.dataLimitationsIntegrations {
-  margin-top: var(--spacing-xl);
+.dataLimitations > .dataLimitationsIntegrations {
+  grid-column: 1 / 7;
+  align-self: start;
+  /* Lines up with the intro text, which is inset by the intro's own padding. */
+  padding-inline-start: var(--spacing-3xl);
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -319,10 +322,10 @@ section.systemMap {
 .dataLimitationsLogoMicrosoft {
 }
 
-/* The two text blocks end 64px to the left of the snake: --snake-x is the
+/* The intro ends 64px to the left of the snake: --snake-x is the
    line's x from the section's left edge (set by ThresholdDropLine), minus the
    grid's inline padding and the gap. Height just follows the wrapped text. */
-.dataLimitations > :nth-child(-n + 2) {
+.dataLimitations > .dataLimitationsIntro {
   max-width: calc(
     var(--snake-x, 9999px) - var(--spacing-xl) - var(--spacing-3xl)
   );
@@ -614,7 +617,8 @@ section.bridge {
 /* Three steps in a row (Figma 40:262): equal-width columns that fill the row,
    64px apart. Not a subgrid — its padding would shrink the outer two columns.
    Element-qualified so it beats the rule above. */
-.coreValueWorkflow > .coreValueSteps {
+.coreValueWorkflow > .coreValueSteps,
+.unifyingSystems > .coreValueSteps {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -795,24 +799,81 @@ section.theOpportunity {
   grid-column: 1 / -1;
 }
 
-/* Regular section (hugs its content): text block on the usual 8 columns,
+/* Regular section (hugs its content): text block on 8 columns (3–10),
    lattice centered across all 12, no gap between them. */
 section.framework {
   row-gap: 0;
 }
 
+/* Same placement as the Prototype 1 intro: starts at column 3, 8 columns wide,
+   no left padding so the text lines up with the frame's left edge. */
 .framework > :first-child {
-  grid-column: 1 / 7;
-  padding: var(--spacing-3xl);
+  grid-column: 3 / 11;
+  padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-3xl) 0;
 }
 
 .framework > :first-child p {
   text-wrap: wrap;
 }
 
-.frameworkLattice {
+/* Same pattern as .bridgeIntro: heading and 18px copy both across the
+   full block width. */
+.frameworkIntro {
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--spacing-md);
+}
+
+.frameworkIntro > .contextHead {
   grid-column: 1 / -1;
-  justify-self: center;
+}
+
+/* Detail copy: 6 columns (the intro's own subgrid, from its left edge). */
+.frameworkIntro > p.contextBody {
+  grid-column: 1 / 7;
+}
+
+/* Square container for the eyes group: far right of the heading row, side =
+   the row's height, overflow allowed (the eyes keep their size and spill out). */
+.frameworkEyes {
+  grid-column: 8 / -1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: stretch;
+  height: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: visible;
+}
+
+/* The group's own frame keeps the size it had in Framework Adaptation: 6 of the
+   12 columns wide ((content width - one gap) / 2) and 70vh tall, anchored to
+   the container's top right. Doubled class so it beats the component's own
+   .wrap sizing. */
+.frameworkEyesWrap.frameworkEyesWrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc((100vw - 2 * var(--spacing-4xl) - var(--spacing-xl)) / 2);
+  height: 70vh;
+}
+
+@media (max-width: 900px) {
+  .frameworkEyesWrap.frameworkEyesWrap {
+    width: calc((100vw - 2 * var(--spacing-xl) - var(--spacing-xl)) / 2);
+  }
+}
+
+.frameworkLattice {
+  /* Center 6 columns (one column in from the Prototype 1 frame on each side),
+     expanded one gap (32px) into the outer gaps on each side; the figure fills
+     it and the tooltip columns sit just outside it. */
+  grid-column: 4 / 10;
+  margin-inline: calc(-1 * var(--spacing-xl));
+  /* 128px above the figure, enough for the Insights outline's tallest spike to
+     clear the heading. A margin, not padding: the callouts position themselves
+     from the figure's own top edge. */
+  margin-top: var(--spacing-5xl);
 }
 
 /* ── section.research ───────────────────────────────────── */
@@ -1282,18 +1343,47 @@ section.observabilityEyes {
 
 /* ── section.overview-prototype-1 ──────────────────────────── */
 
-.overviewPrototype1 {
-  row-gap: var(--spacing-xl);
+/* No row gap: the 64px between the intro text and the question row is the
+   intro's own bottom padding. Bottom padding is the old questions section's. */
+section.overviewPrototype1 {
+  row-gap: 0;
+  padding-bottom: var(--spacing-3xl);
 }
 
-.overviewPrototype1TextBlock {
+/* Intro: same recipe as .dataLimitationsIntro (label + heading, then 18px
+   copy), 6 columns. */
+.overviewPrototype1 > .overviewPrototype1Intro,
+.overviewPrototype2Decisions > .overviewPrototype1Intro,
+.allSoftwareView > .overviewPrototype1Intro,
+.softwareProfile > .overviewPrototype1Intro,
+.lifecycleTimeline > .overviewPrototype1Intro,
+.finalLifecycleTimeline > .overviewPrototype1Intro,
+.unifyingSystems > .overviewPrototype1Intro,
+.scopingTheFlow > .overviewPrototype1Intro,
+.inactiveLicenseDistribution > .overviewPrototype1Intro,
+.overviewPrototype1Limitations > .overviewPrototype1Intro,
+.overviewPrototype1Scope > .overviewPrototype1Intro {
+  /* Starts at the question row's left edge (column 3), 8 columns wide. */
+  grid-column: 3 / 11;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-3xl) 0;
+  row-gap: var(--spacing-md);
+}
+
+.overviewPrototype1Intro > .contextHead {
+  grid-column: 1 / -1;
+}
+
+/* Detail copy: 5 columns (the intro's own subgrid, from its left edge). */
+.overviewPrototype1Intro > p.contextBody {
   grid-column: 1 / 7;
-  max-width: 907px;
 }
 
-.overviewPrototype1DetailBlock {
-  grid-column: 1 / 6;
-  line-height: var(--detail-line-height, 1.2);
+/* Prototype 2 detail copy: 4 columns (one fewer than the others), left-aligned
+   with the heading. */
+.overviewPrototype2Decisions > .overviewPrototype1Intro > p.contextBody {
+  grid-column: 1 / 5.5;
 }
 
 /* ── section.overview-prototype-1-questions ──────────────────
@@ -1301,37 +1391,64 @@ section.observabilityEyes {
    reuses AnnotationConnectorHotspot's always-on mode (see
    OverviewPrototype1QuestionsMap.tsx). Full-width, no Timeline sidebar. */
 
-section.overviewPrototype1Questions {
-  padding-bottom: var(--spacing-3xl);
-  /* PageCenterLine runs down the page center to the question row's top edge,
-     behind the content (z-index -1). */
-  position: relative;
-  isolation: isolate;
-}
-
-.overviewPrototype1Questions > * {
+.overviewPrototype1 > * {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
+  position: relative; /* containing block for the connector SVG layer */
 }
 
 /* Question row and embed card: center 10 columns. */
-.overviewPrototype1Questions > * > * {
+.overviewPrototype1 > * > * {
   grid-column: 2 / 12;
+}
+
+/* Question row: same width as the prototype frame (center 8 columns). */
+.overviewPrototype1 > * > [data-question-row] {
+  grid-column: 3 / 11;
+}
+
+/* Prototype frame: center 8 columns. Row 2,
+   with the two tooltip columns flanking it. */
+.overviewPrototype1 > * > [data-prototype-frame] {
+  grid-column: 3 / 11;
+  grid-row: 2;
+}
+
+/* Tooltip columns: 2 grid columns + the gap on the prototype's side, so each
+   ends flush with the prototype's edge. */
+.overviewPrototype1 > * > [data-tooltip-col="left"] {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  margin-right: calc(-1 * var(--spacing-xl));
+}
+
+.overviewPrototype1 > * > [data-tooltip-col="right"] {
+  grid-column: 11 / 13;
+  grid-row: 2;
+  margin-left: calc(-1 * var(--spacing-xl));
 }
 
 /* ── section.overview-prototype-1-limitations ── */
 
-section.overviewPrototype1Limitations,
-section.overviewPrototype1Scope {
+section.overviewPrototype1Limitations {
   min-height: 100vh;
   align-content: center;
+}
+
+/* Learnings intro sits at the top of its section, 6 columns wide (its own
+   grid-column, separate from the Prototype 1 intro's). */
+section.overviewPrototype1Limitations {
+  align-content: start;
+}
+
+.overviewPrototype1Limitations > .overviewPrototype1Intro {
+  grid-column: 3 /10;
 }
 
 /* PageCenterLine runs down the page center through each of these sections
    (behind the content); --center-line-x comes from it. */
 section.overviewPrototype1Limitations,
-section.overviewPrototype1Learnings,
 section.overviewPrototype1Scope,
 section.overviewPrototype1Mountain {
   position: relative;
@@ -1344,6 +1461,46 @@ section.overviewPrototype1Mountain {
   max-width: 939px;
   /* Copy starts 32px right of the line, like Starting Design. */
   margin-left: calc(var(--center-line-x, 0px) + var(--spacing-xl));
+}
+
+/* Focusing the MVP intro: the first 6 columns (1-6), with 64px left padding. */
+.overviewPrototype1Scope > .overviewPrototype1Intro {
+  grid-column: 1 / 7;
+  padding-left: var(--spacing-3xl);
+}
+
+/* The mountain's wide base spills past the stage; clip it at the section's own
+   edge (no scrollbar). */
+section.overviewPrototype1Scope {
+  overflow-x: clip;
+  /* 64px between the intro and the mountain content (on top of the intro's own
+     bottom padding). */
+  row-gap: var(--spacing-3xl);
+}
+
+/* Focusing the MVP: the mountain's tooltip columns, same placement as the
+   Prototype 1 frame's (columns 1-2 and 11-12, row 2 beside the stage), stacked
+   from the top of the stage with 32px between cards. */
+.overviewPrototype1Scope > [data-tooltip-col="left"] {
+  grid-column: 1 / 3; /* the outer two columns, beside the stage */
+  grid-row: 2;
+  margin-right: calc(-1 * var(--spacing-xl));
+  padding-block: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-xl);
+  position: relative;
+  z-index: 1;
+}
+
+.overviewPrototype1Scope > [data-tooltip-col="right"] {
+  grid-column: 11 / 13;
+  grid-row: 2;
+  margin-left: calc(-1 * var(--spacing-xl));
+  padding-block: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-xl);
+  position: relative;
+  z-index: 1;
 }
 
 /* The priority mountain (MountainTerrain), full width. */
@@ -1363,11 +1520,11 @@ section.priorityMountain {
   align-content: start;
   --mountain-box-h: min(calc(100cqw * 9 / 16), calc(100vh - var(--nav-height)));
   /* "MVP" label above the peak: the gap from label to peak, and from the peak
-     up to the label's top (gap + one md label line). PageCenterLine ends at the
+     up to the label's top (gap + one sm label line). PageCenterLine ends at the
      label's top. */
   --mountain-label-gap: var(--spacing-xl);
   --mountain-label-offset: calc(
-    var(--mountain-label-gap) + var(--text-label-md-lh)
+    var(--mountain-label-gap) + var(--text-label-sm-lh)
   );
 }
 
@@ -1386,8 +1543,30 @@ section.priorityRings {
 
 /* ── section.overview-prototype-1-learnings ── */
 
-.overviewPrototype1Learnings > * {
-  grid-column: 2 / 12;
+/* Same layout as the Prototype 1 questions map (no question row, so the frame
+   and the tooltip columns share row 1). */
+.overviewPrototype1Limitations > * {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  position: relative; /* containing block for the connector SVG layer */
+}
+
+.overviewPrototype1Limitations > * > [data-prototype-frame] {
+  grid-column: 3 / 11;
+  grid-row: 1;
+}
+
+.overviewPrototype1Limitations > * > [data-tooltip-col="left"] {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  margin-right: calc(-1 * var(--spacing-xl));
+}
+
+.overviewPrototype1Limitations > * > [data-tooltip-col="right"] {
+  grid-column: 11 / 13;
+  grid-row: 1;
+  margin-left: calc(-1 * var(--spacing-xl));
 }
 
 /* ── section.overview-prototype-2-decisions ── */
@@ -1416,8 +1595,30 @@ section.profilePrototype1 {
   isolation: isolate;
 }
 
+/* Same layout as the Prototype 1 questions map (no question row, so the frame
+   and the tooltip columns share row 1 of the map's own subgrid). */
 .overviewPrototype2Decisions > * {
-  grid-column: 2 / 12;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  position: relative; /* containing block for the connector SVG layer */
+}
+
+.overviewPrototype2Decisions > * > [data-prototype-frame] {
+  grid-column: 3 / 11;
+  grid-row: 1;
+}
+
+.overviewPrototype2Decisions > * > [data-tooltip-col="left"] {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  margin-right: calc(-1 * var(--spacing-xl));
+}
+
+.overviewPrototype2Decisions > * > [data-tooltip-col="right"] {
+  grid-column: 11 / 13;
+  grid-row: 1;
+  margin-left: calc(-1 * var(--spacing-xl));
 }
 
 /* ── section.data-dictionary ─────────────────────────────────
@@ -1441,11 +1642,36 @@ section.dataDictionary {
   row-gap: 0;
 }
 
-.dataDictionaryScene {
-  /* All 12 columns, so the header row (DataDictionaryScene's .textBlock) spans the
-     full width. The table group keeps its previous 8-column width — see
-     DataDictionaryScene.module.css's .perspectiveWrap. */
-  grid-column: 1 / -1;
+.dataLimitations > .dataDictionaryScene {
+  /* Table + intent card sit in the right 6 columns of the Data Limitations row
+     (the grid's 32px column gap is the space between them and the intro),
+     spanning the rows. */
+  grid-column: 7 / -1;
+}
+
+/* The intro (row 2) and the logo row (row 3) sit together, vertically centered
+   between two spacer rows. The dictionary group spans all four rows; the section
+   is as tall as that group (scaled as one unit, DataDictionaryScene.tsx sets the
+   scene's height) or the intro, whichever is taller. */
+section.dataLimitations {
+  grid-template-rows: 1fr auto auto 1fr;
+  min-height: 100vh;
+  padding-bottom: var(--spacing-5xl);
+}
+
+.dataLimitations > .dataLimitationsIntro {
+  grid-row: 2;
+}
+
+.dataLimitations > .dataLimitationsIntegrations {
+  grid-row: 3;
+}
+
+.dataLimitations > .dataDictionaryScene {
+  grid-row: 1 / span 4;
+  align-self: start;
+  /* The group is laid out wider than a narrow column; don't let it widen the track. */
+  min-width: 0;
 }
 
 /* ── section.prototype-validation ────────────────────────────
@@ -1516,9 +1742,399 @@ section.allSoftwarePrototype {
   isolation: isolate;
 }
 
-/* Tab row and embed: center 10 columns, like the other embed tab rows. */
+/* Tab row and embed frame: center 8 columns, like the Overview prototypes. */
 .allSoftwarePrototype > * {
-  grid-column: 2 / 12;
+  grid-column: 3 / 11;
+}
+
+/* TEST: the frame wraps only the main prototype (the 1440 page), not the table
+   overflow, and is narrowed so page + overflow together fit inside the 8
+   columns. LegacyFrame sets --over-native (native px the table runs past the
+   page); the frame takes 1440 / (1440 + over) of the columns' width, the page
+   fills it, and the overflow spills out past its right edge into the space
+   that's left. (This replaces LegacyFrame's inline narrowing of the inner box,
+   which is overridden to full width.) */
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) {
+  /* 17px = the frame's 16px padding + 1px border per side: the page and its
+     overflow together fill the columns out to their right edge. */
+  width: calc(
+    34px + (100% - 17px) * 1440 / (1440 + var(--frame-over, var(--over-native, 0)))
+  );
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) > div {
+  width: 100% !important;
+}
+
+/* The frame's inset-shadow overlay (::after) and border paint over in-flow
+   content, so they showed on top of the table where it runs past the frame.
+   The frame becomes its own stacking context and the overlay drops behind its
+   content, so the table sits above the frame. */
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) {
+  isolation: isolate;
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame])::after {
+  z-index: -1;
+}
+
+/* Prototype 01's tooltip columns: columns 1-2 and 11-12, beside the embed
+   (row 3, under the intro and tab row), stacked from the top with 32px between
+   cards. Same recipe as the mountain's. */
+.allSoftwarePrototype > [data-tooltip-col="left"] {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  margin-right: calc(-1 * var(--spacing-xl));
+  padding-block: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-xl);
+  position: relative;
+  z-index: 1;
+}
+
+.allSoftwarePrototype > [data-tooltip-col="right"] {
+  grid-column: 11 / 13;
+  grid-row: 3;
+  margin-left: calc(-1 * var(--spacing-xl));
+  padding-block: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-xl);
+  position: relative;
+  z-index: 1;
+}
+
+/* The table close-up intro sits 64px below the prototypes, then the frame follows it. The prototype frames'
+   own bottom margin (32px, shared with the Overview prototypes) is zeroed here
+   so the two don't add up. */
+.allSoftwarePrototype > [data-table-anatomy-intro] {
+  margin-top: var(--spacing-3xl);
+  padding-top: 0;
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]),
+.allSoftwarePrototype > [data-table-anatomy-frame] {
+  margin-bottom: 0;
+}
+
+/* The framed tooltips sit 32px below the table close-up frame, in one row. */
+.allSoftwarePrototype > [data-table-anatomy-notes] {
+  margin-top: var(--spacing-xl);
+}
+
+/* Each Prototype 01 tooltip column has a single group, which the shared tooltip
+   styles centre vertically; here it sits at the top of the column instead. */
+.allSoftwarePrototype [data-tooltip-col] > [class*="tooltipGroup"]:only-child {
+  margin-block: 0;
+}
+
+/* Prototype 01 only: nothing clips the table. The frame, LiveEmbed's container,
+   the table's rounded wrapper + scroll box, and the legacy page's inline
+   overflow:hidden wrapper are all visible, so content past the table's edge
+   (e.g. columns running off to the right) shows. Hashed CSS-module class names,
+   so matched by substring. */
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]),
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="LiveEmbed_container"],
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  > div,
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="Table_scroll"] {
+  overflow: visible;
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="LiveEmbed_canvas"]
+  > div {
+  overflow: visible !important;
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="Table_scroll"] {
+  overflow-x: visible;
+  overflow-y: visible;
+}
+
+/* With the container no longer clipping, the page rounds its own corners: the
+   page root, plus the header (a white bar that would otherwise poke out of the
+   top-right corner next to the user name). */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="LiveEmbed_canvas"]
+  > div {
+  border-radius: 32px;
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="GlobalHeader_header"] {
+  border-top-right-radius: 32px;
+}
+
+/* Same for the bottom-right corner: the main area's grey background would
+   otherwise show square past the page root's rounded corner. */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="LiveEmbed_canvas"]
+  > div
+  main {
+  border-bottom-right-radius: 32px;
+}
+
+/* Prototype 01's table gets a white background (the XOPS white, as the shared
+   Table's own .wrapper uses). */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  > div,
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  tbody
+  td {
+  background-color: var(--xops-white);
+}
+
+/* The table's border runs the full width, overflow included: the wrapper's own
+   border goes transparent (so the box doesn't shift) and a pseudo-element draws
+   the same border, extended right by --over-native (native px, inside the
+   scaled canvas, so 1px = 1 native px). */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  > div {
+  position: relative;
+  border-color: transparent;
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  > div::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--xops-border-width-1))
+    calc(-1px * var(--over-native, 0) - var(--xops-border-width-1))
+    calc(-1 * var(--xops-border-width-1)) calc(-1 * var(--xops-border-width-1));
+  border: var(--xops-border-width-1) solid var(--xops-border-divider);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 32px 64px
+    color-mix(in srgb, var(--xops-brand-800) 12%, transparent);
+  pointer-events: none;
+}
+
+/* Prototype 01's table: 16px corners (was the legacy table's 12px). */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  > div {
+  border-radius: var(--border-radius-md);
+}
+
+/* With the wrapper no longer clipping, the corner cells round themselves: the
+   first/last header cell on top, the first/last cell of the last row below. */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  thead
+  th:first-child {
+  border-top-left-radius: var(--border-radius-md);
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  thead
+  th:last-child {
+  border-top-right-radius: var(--border-radius-md);
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  tbody
+  tr:last-child
+  td:first-child {
+  border-bottom-left-radius: var(--border-radius-md);
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="tableWrapper"]
+  tbody
+  tr:last-child
+  td:last-child {
+  border-bottom-right-radius: var(--border-radius-md);
+}
+
+/* The page's own top-right corner (the header next to the avatar) sits at the
+   embed's right edge, inside the clip, so it rounds itself. The page's root
+   (its grey background) rounds too, or its square corner shows behind the
+   header's. */
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) header,
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="LiveEmbed_canvas"]
+  > div {
+  border-top-right-radius: var(--border-radius-md);
+}
+
+/* The page shell's bottom-right corner too (16px); the spilled table's own
+   right end is already rounded by its corner cells above. */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="LiveEmbed_canvas"]
+  > div {
+  border-bottom-right-radius: var(--border-radius-md);
+}
+
+/* Only the right side overflows: the embed's container is open to the right as
+   far as the table's overflow (--over-native, in native px, set by LegacyFrame;
+   the percentage is of the container's width, which is 1440 native px), clipped
+   there, so all four corners round at 16px, the right ones at the overflow's end. */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="LiveEmbed_container"] {
+  clip-path: inset(
+    0 calc(-100% * var(--over-native, 0) / 1440) 0 0 round
+      var(--border-radius-md)
+  );
+}
+
+/* The section's row gap is zero; the gap under the intro is the intro's own
+   64px bottom padding, like the other intros. */
+section.allSoftwareView.allSoftwarePrototype {
+  row-gap: 0;
+}
+
+/* The final design's table, in the same open-overflow treatment as Prototype
+   01's: its own clip and scroll box are visible, the table element carries the
+   white fill (so it covers the overflow too), the corner cells round
+   themselves, and an outline + shadow runs the full width, overflow included
+   (--over-native). Hashed CSS-module class names, matched by substring. */
+/* The final page is laid out wider than 1440 (--native-scale = its native width
+   / 1440, set by OverflowFrame) so the whole prototype scales down to fit its
+   overflow within the columns; its page is taller by the same factor, so it
+   shows more of the design and ends up the same on-screen height as
+   Prototype 01's. */
+.allSoftwarePrototype [data-final-frame] [class*="LiveEmbed_canvas"] > div {
+  height: calc(100vh * var(--native-scale, 1)) !important;
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_wrapper"],
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_scroll"] {
+  overflow: visible;
+}
+
+/* The likely culprit for the square bottom-right corner: with the scroll box's
+   overflow visible, the rows run on past the bottom of the table and are cut
+   off flat by the embed's crop. Clipping the scroll box itself, open to the
+   right as far as the overflow, with 16px corners, ends the rows at the table's
+   bottom in a rounded corner, like the top-right one. */
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="Table_scroll"] {
+  clip-path: inset(
+    0 calc(-1px * var(--table-spill, var(--over-native, 0))) 0 0 round var(--border-radius-md)
+  );
+}
+
+/* TEST: the pagination bar runs the table's full width, overflow included, so it
+   closes the bottom of the whole open-ended table box, and its bottom corners
+   round with the outline. */
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_paginationOverlay"] {
+  right: calc(-1px * var(--table-spill, var(--over-native, 0)));
+  border-bottom-left-radius: var(--border-radius-md);
+  border-bottom-right-radius: var(--border-radius-md);
+}
+
+/* The table's left/right scroll-fade gradients make no sense with the overflow
+   showing, so they're hidden. */
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_scrollFade"] {
+  display: none;
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_wrapper"] {
+  position: relative;
+  border-radius: var(--border-radius-md);
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_table"] {
+  background-color: var(--xops-white);
+  /* The white fill's own corners round too (a collapsed-border table doesn't
+     honour border-radius), or its square corners show behind the rounded cells. */
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--border-radius-md);
+}
+
+/* The spilled part of the table is only as tall as its rows, while the outline
+   (below) is as tall as the whole table box (rows + the pagination bar under
+   the page's part), so the corner looked square. A white fill the size of the
+   outline, behind the table, makes the whole open-ended box one rounded
+   rectangle. */
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_wrapper"] {
+  isolation: isolate;
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_wrapper"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1px * var(--table-spill, var(--over-native, 0))) 0 0;
+  z-index: -1;
+  background-color: var(--xops-white);
+  border-radius: var(--border-radius-md);
+  pointer-events: none;
+}
+
+.allSoftwarePrototype :is([data-legacy-frame], [data-final-frame]) [class*="Table_wrapper"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1px * var(--table-spill, var(--over-native, 0))) 0 0;
+  border: var(--xops-border-width-1) solid var(--xops-border-divider);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 32px 64px
+    color-mix(in srgb, var(--xops-brand-800) 12%, transparent);
+  pointer-events: none;
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="Table_table"]
+  thead
+  th:first-child {
+  border-top-left-radius: var(--border-radius-md);
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="Table_table"]
+  thead
+  th:last-child {
+  border-top-right-radius: var(--border-radius-md);
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="Table_table"]
+  tbody
+  tr:last-child
+  td:first-child {
+  border-bottom-left-radius: var(--border-radius-md);
+}
+
+.allSoftwarePrototype
+  :is([data-legacy-frame], [data-final-frame])
+  [class*="Table_table"]
+  tbody
+  tr:last-child
+  td:last-child {
+  border-bottom-right-radius: var(--border-radius-md);
 }
 
 /* ── section.gaps-identified ────────────────────────────────── */
@@ -1650,7 +2266,8 @@ section.allSoftwarePrototype1 {
 /* ── section.final-lifecycle-timeline — live-embed hotspot experience ─────── */
 
 section.finalLifecycleTimeline {
-  row-gap: var(--spacing-3xl);
+  /* The intro's own bottom padding is the gap above the embed. */
+  row-gap: 0;
 }
 
 .finalLifecycleTimelineTextBlock {
@@ -1693,24 +2310,140 @@ section.experienceIssueAnnotations {
    visible next to the embed for the whole pinned hotspot sequence, rather
    than being centered inside what would otherwise be one huge grid row. */
 
-/* Question row + embed card, centered — same subgrid wrapper trick as
-   .overviewPrototype1Questions (LazyMount's wrapper is the only child). */
-.profilePrototype1 > * {
+/* Profile question row + prototype (in section.software-profile, under the
+   intro): LazyMount's wrapper — every child except the intro — is a subgrid of
+   the 12 columns hosting the question row, the frame in row 2 flanked by the two
+   tooltip columns, and the connector layer. */
+:is(
+  .softwareProfile > :not(.overviewPrototype1Intro),
+  .profilePrototype1 > *,
+  .finalLifecycleTimeline > :not(.overviewPrototype1Intro)
+) {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  position: relative;
+}
+
+/* Question row: same width as the frame (center 8 columns), like Overview
+   Prototype 1. */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > :is([data-question-row], [data-profile-tabs-below]) {
+  grid-column: 3 / 11;
+  grid-row: 1;
+}
+
+/* The dark prototype frame (shared with the other prototypes), center 8 columns
+   in row 2; the shared 32px bottom margin is zeroed. It's a subgrid so the card
+   inside keeps its 6 columns, aligned right. */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  [data-profile-frame] {
+  grid-column: 3 / 11;
+  grid-row: 2;
+  margin-bottom: 0;
   display: grid;
   grid-template-columns: subgrid;
 }
 
-/* Embed card: center 6 columns. */
-.profilePrototype1 > * > * {
-  grid-column: 4 / 10;
+/* The legacy All Software page behind the profile card (ProfileBackdrop) is
+   positioned over the whole frame; it takes no grid cell. The card sits above. */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  [data-profile-frame]
+  > [data-profile-backdrop] {
+  grid-column: auto;
 }
 
-/* Tab rows above and below the embed: center 10 columns, same as
-   .overviewPrototype1Questions. */
-.profilePrototype1 > * > :first-child,
-.profilePrototype1 > * > :nth-child(3) {
-  grid-column: 2 / 12;
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  [data-profile-frame]
+  > :not([data-profile-backdrop]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 3 / 9;
+}
+
+/* Tooltip columns: 2 grid columns + the gap on the frame's side, so each ends
+   flush with the frame's edge. */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col="left"] {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  margin-right: calc(-1 * var(--spacing-xl));
+  padding-block: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-xl);
+  position: relative;
+  z-index: 1;
+}
+
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col="right"] {
+  grid-column: 11 / 13;
+  grid-row: 2;
+  margin-left: calc(-1 * var(--spacing-xl));
+  padding-block: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-xl);
+  position: relative;
+  z-index: 1;
+}
+
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  [data-tooltip-col]
+  > [class*="tooltipGroup"]:only-child {
+  margin-block: 0;
+}
+
+/* Left column whose tooltip group is centred vertically. */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col][data-center-middle] {
+  justify-content: center;
+}
+
+/* Two groups: the first pinned to the top, the second centred in the column
+   (equal 1fr rows above and below it). */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col][data-center-middle]:has(> :nth-child(2)) {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  gap: 0;
+}
+
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col][data-center-middle]:has(> :nth-child(2))
+  > :nth-child(1) {
+  grid-row: 1;
+  align-self: start;
+}
+
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col][data-center-middle]:has(> :nth-child(2))
+  > :nth-child(2) {
+  grid-row: 2;
+}
+
+/* "bottom": the second group is pinned to the column's bottom instead. */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col][data-center-middle="bottom"]:has(> :nth-child(2))
+  > :nth-child(2) {
+  grid-row: 2 / 4;
+  align-self: end;
+}
+
+/* Three groups: top, centred, bottom. */
+:is(.softwareProfile, .profilePrototype1, .finalLifecycleTimeline)
+  > *
+  > [data-tooltip-col][data-center-middle]:has(> :nth-child(3))
+  > :nth-child(3) {
+  grid-row: 3;
+  align-self: end;
 }
 
 /* ── section.core-attribute-intent ─────────────────────────── */
@@ -1741,11 +2474,40 @@ section.experienceIssueAnnotations {
 /* ── section.lifecycle-timeline ─────────────────────────────── */
 
 section.lifecycleTimeline {
-  min-height: 100vh;
-  align-content: center;
+  /* Flows straight after the section above (was a full-viewport block with its
+     content centered, which left a half-screen gap above the heading). */
+  align-content: start;
   row-gap: 0;
   position: relative;
   isolation: isolate;
+}
+
+/* The framed images (Claude Output + Timeline Draft) side by side, then the
+   steps row, under the intro: center 8 columns, 16px apart. */
+.lifecycleTimeline > [data-lifecycle-steps] {
+  grid-column: 3 / 11;
+}
+
+/* The steps sit 64px below the detail copy above: that is the intro's own bottom
+   padding, so no extra top margin. */
+.lifecycleTimeline > [data-lifecycle-steps-copy] {
+  margin-top: 0;
+}
+
+.lifecycleTimelineImages {
+  grid-column: 3 / 11;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.lifecycleTimelineImages > * {
+  margin-bottom: 0;
+}
+
+.lifecycleTimelineImages img {
+  border-radius: var(--border-radius-md);
 }
 
 .lifecycleTimelineTextBlock {
@@ -1788,17 +2550,6 @@ section.generatingEvents {
 
 .generatingEventsDetailBlock {
   grid-column: 1 / 4;
-}
-
-.generatingEventsImages {
-  grid-column: 1 / 9;
-  display: flex;
-  gap: var(--spacing-xl);
-}
-
-/* Claude Output + Timeline Draft: 16px rounded corners. */
-.generatingEventsImages img {
-  border-radius: var(--border-radius-md);
 }
 
 .generatingEventsSteps {
@@ -1913,68 +2664,34 @@ section.profileFinalDesign {
    scroll-scrubs. */
 
 section.unifyingSystems {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  padding-block: 0;
+  /* Intro only: it flows with the page (the scrolling image column that made
+     this a sticky full-height stage is gone). */
 }
 
-.unifyingSystemsLeft {
-  grid-column: 1 / 7;
-  align-self: center;
-  display: grid;
-  grid-template-columns: subgrid;
-  align-content: center;
-  row-gap: var(--spacing-xl);
+/* Step label row: title + "Descoped" side by side (core value steps stack
+   number over label). Cut items get a struck-through title. */
+.unifyingSystemsStepHead {
+  flex-direction: row;
+  align-items: center;
 }
 
-.unifyingSystemsLeft > * {
+/* Card titles share the status tags' weight (the core value step title is
+   semibold by default). */
+.unifyingSystemsStepHead > :first-child {
+  font-weight: var(--font-weight-regular);
+}
+
+/* ── section.scoping-the-flow ───────────────────────────────── */
+
+.scopingTheFlow > .feasibilityDiagram {
   grid-column: 1 / -1;
 }
 
-.unifyingSystemsScroll {
-  grid-column: 8 / -1;
-  height: 100vh;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-4xl);
-}
-
-/* FLAG: replicates parallelPrototypingCard's image + sticky-label pattern
-   inline; to be standardised into ImgCard (a bare/sticky variant) or a
-   shared PrototypeCard later — see progress.md Deferred. */
-.unifyingSystemsCard {
-  display: flex;
-  flex-direction: column;
-}
-
-.unifyingSystemsCardLabel {
-  position: sticky;
-  top: var(--nav-height);
-  z-index: 1;
-  margin: 0;
-  padding-block: var(--spacing-md);
-  background: var(--surface-base);
-  font-family: var(--font-family-display);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--text-label-xs-size);
-  line-height: var(--text-label-xs-lh);
-  letter-spacing: var(--text-label-xs-ls);
-  word-spacing: var(--word-spacing-display);
-  text-transform: uppercase;
-  color: var(--text-primary);
-}
-
-.unifyingSystemsCard:first-child .unifyingSystemsCardImg {
-  padding-top: var(--nav-height);
-}
-
-.unifyingSystemsCardImg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-default);
+/* Image cards and descriptions run edge to edge (no 64px side inset), 32px
+   apart. */
+.unifyingSystems > .coreValueSteps {
+  padding: 0;
+  column-gap: var(--spacing-xl);
 }
 
 /* ── section.unifying-systems-prototype ─────────────────────── */
@@ -2097,52 +2814,10 @@ section.twoTrackValidation {
   grid-column: 1 / -1;
 }
 
-/* ── section.table-anatomy — absorbed section.row-anatomy ────── */
-/* Height-hugging (no min-height) — the embed's own centered pin provides
-   its own runway; the section just wraps the label + embed at their
-   natural content height. */
-
-section.tableAnatomy {
-  padding-bottom: var(--spacing-3xl);
-  /* Hosts PageCenterLine (to the top of the table). */
-  position: relative;
-  isolation: isolate;
-}
-
-.tableAnatomyLabel {
-  grid-column: 1 / 7;
-}
-
-.tableAnatomyEmbed {
-  grid-column: 1 / -1;
-  margin-top: var(--spacing-5xl);
-}
-
-.tableAnatomyDetailBlock {
-  grid-column: 1 / 6;
-  line-height: var(--detail-line-height, 1.2);
-  margin-top: var(--spacing-xl);
-}
-
 /* ── section.tool-tips ───────────────────────────────────────── */
 
 .toolTips > * {
   grid-column: 1 / -1;
-}
-
-/* ── section.tool-tips-final-design ─────────────────────────── */
-
-section.toolTipsFinalDesign {
-  padding-top: var(--spacing-3xl);
-  /* Hosts PageCenterLine (Opportunity tooltip -> Software Profile). */
-  position: relative;
-  isolation: isolate;
-}
-
-.toolTipsFinalDesignImages {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: var(--spacing-xl);
 }
 
 /* ── section.design-system-refinements ──────────────────────── */
@@ -2192,17 +2867,16 @@ section.toolTipsFinalDesign {
 
 /* ── section.inactive-license-distribution ── */
 
+.inactiveLicenseDistribution {
+  /* Intro + frames in one section, spaced like the Software Profile one. */
+  row-gap: var(--spacing-xl);
+}
+
 .inactiveLicenseDistribution > * {
   grid-column: 1 / 7;
 }
 
 /* ── section.distribution-overview — live-embed hotspot experience ────────── */
-
-section.inactiveLicenseDistributionEmbed {
-  row-gap: var(--spacing-3xl);
-  /* The two embeds (different chart heights) center on each other. */
-  align-items: center;
-}
 
 /* Three embeds in one row, a third of the width each (By Department | By Cost
    Center | Employee Drill-Down). */
@@ -2219,6 +2893,12 @@ section.inactiveLicenseDistributionEmbed {
 .inactiveLicenseDistributionRight {
   grid-column: 5 / 9;
   align-self: start;
+}
+
+/* The frames (shared prototype frame class) sit 32px apart — the grid's column
+   gap — with no extra space below. */
+section.inactiveLicenseDistribution > :is(.inactiveLicenseDistributionLeft, .inactiveLicenseDistributionMiddle, .inactiveLicenseDistributionRight) {
+  margin-bottom: 0;
 }
 
 /* ── section.final-experience ── */
@@ -2346,4 +3026,12 @@ section.launchCta::before {
   gap: var(--spacing-xl);
   padding-bottom: var(--spacing-5xl);
   text-align: center;
+}
+
+/* Prototype 2 intro heading: the two questions in Cabinet regular italic,
+   subtle text colour (tried: Clash Display regular, all caps). */
+.overviewPrototype2IntroQuestion {
+  font-weight: var(--font-weight-regular);
+  font-style: italic;
+  color: var(--text-subtle);
 }

@@ -1,0 +1,27 @@
+/* Same pill as SectionIntroduction's "0 → 1" badge (Cabinet Grotesk bold,
+   label-sm 14px, 12px sides / 0 vertical padding), recolored per status variant. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-label-sm-size);
+  line-height: var(--text-label-sm-lh);
+  letter-spacing: var(--text-label-sm-ls);
+  padding-inline: var(--spacing-sm-md);
+  padding-block: 0;
+  white-space: nowrap;
+}
+
+.danger {
+  background: var(--color-danger-900);
+  color: var(--color-danger-500);
+}
+
+.success {
+  background: var(--color-success-900);
+  color: var(--color-success-500);
+}

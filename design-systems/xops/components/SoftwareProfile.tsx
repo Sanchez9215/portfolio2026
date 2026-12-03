@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { LogoTile } from "./LogoTile";
 import { Stat } from "./Stat";
 import { Legend } from "./Legend";
@@ -113,7 +113,54 @@ export type SoftwareProfileProps = {
   /** Case study only: drops the Inactive License Distribution section (both
    *  ranked-bar cards and its View By / Metric controls). */
   hideDistribution?: boolean;
+  /** Case study only: renders just the Utilization Status card (no header, no
+   *  opportunity/licenses cards, no distribution). */
+  utilizationOnly?: boolean;
+  /** Case study only, with `distributionOnly`: shows the bottom third of the
+   *  Utilization Status card above the distribution — faded, non-interactive —
+   *  as context for where the inactive count comes from. */
+  utilizationPeek?: boolean;
 };
+
+// Fraction of the card's height kept (its bottom three quarters), the opacity it's shown at,
+// and where along it the fade to the panel's white begins.
+const PEEK_FRACTION = 0.75;
+const PEEK_OPACITY = 0.4;
+const PEEK_FADE_START = "75%";
+
+function UtilizationPeek({ children }: { children: React.ReactNode }) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | undefined>(undefined);
+  useLayoutEffect(() => {
+    const el = innerRef.current;
+    if (!el) return;
+    const measure = () => setHeight(el.offsetHeight * PEEK_FRACTION);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    document.fonts?.ready?.then(measure);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: "relative",
+        height,
+        overflow: "hidden",
+        opacity: PEEK_OPACITY,
+        pointerEvents: "none",
+        maskImage: `linear-gradient(to bottom, #000 ${PEEK_FADE_START}, transparent)`,
+        WebkitMaskImage: `linear-gradient(to bottom, #000 ${PEEK_FADE_START}, transparent)`,
+      }}
+    >
+      {/* Bottom-aligned, so the clip keeps the card's bottom third. */}
+      <div ref={innerRef} style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export function SoftwareProfile({
   logo,
@@ -166,6 +213,8 @@ export function SoftwareProfile({
   onViewTerminatedEmployees,
   distributionOnly,
   hideDistribution,
+  utilizationOnly,
+  utilizationPeek,
 }: SoftwareProfileProps) {
   const [metric, setMetric] = useState<"count" | "opportunity">("count");
 
@@ -185,9 +234,54 @@ export function SoftwareProfile({
   const rankedBarValueFormat = (value: number) =>
     metric === "opportunity" ? formatCurrency(value, { compact: true }) : formatCount(value, { compact: true });
 
+  const utilizationSection = (
+        <Section className={styles.utilizationCard} hotspotId="utilization-status">
+          <p className={styles.summaryCardTitle}>Utilization Status</p>
+          <BarChart
+            total={licensesPurchasedCount}
+            segments={[
+              { value: activeCount, color: "var(--xops-status-success-solid)" },
+              { value: inactiveCount, color: "var(--xops-status-warning-solid)" },
+            ]}
+          />
+          <Legend
+            items={[
+              {
+                label: "Active",
+                value: activeValue,
+                meta: activePercent,
+                color: "var(--xops-status-success-solid)",
+                tooltip: activeTooltip,
+              },
+              {
+                label: "Inactive",
+                value: inactiveValue,
+                meta: inactivePercent,
+                color: "var(--xops-status-warning-solid)",
+                tooltip: inactiveTooltip,
+              },
+              {
+                label: "Unassigned",
+                value: unassignedLicensesValue,
+                meta: unassignedLicensesPercent,
+                color: "var(--xops-grey-500)",
+                tooltip: unassignedTooltip,
+              },
+            ]}
+          />
+          <div className={styles.unusedLicensesRow} data-hotspot="reclaimable-total">
+            <p className={styles.unusedLicensesLabel}>Unused Licenses (Inactive + Unassigned)</p>
+            <div className={styles.unusedLicensesValueGroup}>
+              <span className={styles.unusedLicensesValue}>{unusedLicensesValue}</span>
+              <span className={styles.unusedLicensesMeta}>{unusedLicensesPercent}</span>
+            </div>
+          </div>
+        </Section>
+  );
+
   return (
     <SectionStack className={styles.profile}>
-      {!distributionOnly && (
+      {!distributionOnly && !utilizationOnly && (
       <Section className={styles.headerSection}>
         <div className={styles.appHeader}>
           <div className={styles.identity}>
@@ -239,6 +333,8 @@ export function SoftwareProfile({
       )}
       <SectionStack className={styles.content}>
         {!distributionOnly && (
+        <>
+        {!utilizationOnly && (
         <>
         <Section hotspotId="opportunity-summary">
           <MagicSurface className={styles.summaryCard}>
@@ -297,51 +393,15 @@ export function SoftwareProfile({
             />
           </div>
         </Section>
-        <Section className={styles.utilizationCard} hotspotId="utilization-status">
-          <p className={styles.summaryCardTitle}>Utilization Status</p>
-          <BarChart
-            total={licensesPurchasedCount}
-            segments={[
-              { value: activeCount, color: "var(--xops-status-success-solid)" },
-              { value: inactiveCount, color: "var(--xops-status-warning-solid)" },
-            ]}
-          />
-          <Legend
-            items={[
-              {
-                label: "Active",
-                value: activeValue,
-                meta: activePercent,
-                color: "var(--xops-status-success-solid)",
-                tooltip: activeTooltip,
-              },
-              {
-                label: "Inactive",
-                value: inactiveValue,
-                meta: inactivePercent,
-                color: "var(--xops-status-warning-solid)",
-                tooltip: inactiveTooltip,
-              },
-              {
-                label: "Unassigned",
-                value: unassignedLicensesValue,
-                meta: unassignedLicensesPercent,
-                color: "var(--xops-grey-500)",
-                tooltip: unassignedTooltip,
-              },
-            ]}
-          />
-          <div className={styles.unusedLicensesRow} data-hotspot="reclaimable-total">
-            <p className={styles.unusedLicensesLabel}>Unused Licenses (Inactive + Unassigned)</p>
-            <div className={styles.unusedLicensesValueGroup}>
-              <span className={styles.unusedLicensesValue}>{unusedLicensesValue}</span>
-              <span className={styles.unusedLicensesMeta}>{unusedLicensesPercent}</span>
-            </div>
-          </div>
-        </Section>
         </>
         )}
-        {!hideDistribution && (
+        {utilizationSection}
+        </>
+        )}
+        {distributionOnly && utilizationPeek && (
+          <UtilizationPeek>{utilizationSection}</UtilizationPeek>
+        )}
+        {!hideDistribution && !utilizationOnly && (
         <Section className={styles.detailContainer}>
           <div className={styles.detailHeader}>
             <div className={styles.summaryCardTitleRow}>

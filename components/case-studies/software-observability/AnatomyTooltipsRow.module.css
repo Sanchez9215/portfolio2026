@@ -1,0 +1,16 @@
+/* The real table tooltips (Utilization, Opportunity, Renewal) as static cards,
+   each in a dark frame like the prototypes', side by side in one row. */
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  align-items: start;
+}
+
+.frame {
+  box-sizing: border-box;
+  padding: var(--spacing-md);
+  border: 1px solid var(--surface-card-border);
+  border-radius: var(--border-radius-md);
+  background: var(--surface-card);
+}

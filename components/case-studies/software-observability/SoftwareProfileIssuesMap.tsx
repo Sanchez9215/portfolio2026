@@ -11,6 +11,7 @@ import { lifecycleEvents } from "@/design-systems/xops/data/lifecycle";
 import AnnotationConnectorHotspot, {
   AnnotationHotspotData,
 } from "./AnnotationConnectorHotspot";
+import { CASE_STUDY_SKU } from "./caseStudyProduct";
 
 // Same status-tooltip copy as SoftwareProfileLegacyHotspots — this embed
 // mounts SoftwareProfileLegacy standalone, not through AllSoftwareLegacy's
@@ -44,7 +45,7 @@ const NO_INSIGHT = { label: "", insightLabel: "", insight: "" };
 // SoftwareProfileIssuesHotspots' HotspotOverlay copy; targets are the same
 // `data-hotspot` ids. "No Renewal Context" points at the sticky header (the
 // profile never surfaces a renewal date). Placement is a blind pass.
-const HOTSPOTS: AnnotationHotspotData[] = [
+export const ISSUES_PROFILE_HOTSPOTS: AnnotationHotspotData[] = [
   {
     ...NO_INSIGHT,
     targetId: "product-identity",
@@ -69,24 +70,35 @@ const HOTSPOTS: AnnotationHotspotData[] = [
   {
     ...NO_INSIGHT,
     targetId: "mixed-metrics",
+    flip: true,
     title: "Mixed Metrics",
     body: "Mixing cost, volume, and utilization metrics in the same block disrupts the flow of information, forcing users to piece together related data on their own.",
   },
   {
     ...NO_INSIGHT,
     targetId: "cost-impact",
+    flip: true,
     flipVertical: true,
     title: "Low Visibility of Underutilized Cost",
     body: "Educational tooltips help clarify status definitions and calculation logic in context, improving transparency and decision speed by reducing ambiguity.",
   },
 ];
 
-export default function SoftwareProfileIssuesMap() {
+export default function SoftwareProfileIssuesMap({
+  hotspots = ISSUES_PROFILE_HOTSPOTS,
+  drawer = false,
+}: {
+  /** Pass [] to show the card with no on-card callouts. */
+  hotspots?: AnnotationHotspotData[];
+  /** Drawer look (the Profile prototype frame): square bottom-left corner and
+   *  the drop shadow shared with the overflow table. */
+  drawer?: boolean;
+}) {
   const embedWrapperRef = useRef<HTMLDivElement>(null);
 
   const ds = useMemo(() => getDataset(), []);
-  const row = useMemo(() => productSummary(ds, "ZOOM-ONE"), [ds]);
-  const events = useMemo(() => lifecycleEvents(ds, "ZOOM-ONE"), [ds]);
+  const row = useMemo(() => productSummary(ds, CASE_STUDY_SKU), [ds]);
+  const events = useMemo(() => lifecycleEvents(ds, CASE_STUDY_SKU), [ds]);
 
   if (!row) return null;
 
@@ -103,9 +115,14 @@ export default function SoftwareProfileIssuesMap() {
               flexDirection: "column",
               padding: "var(--xops-spacing-16)",
               backgroundColor: "var(--xops-white)",
-              border: "var(--xops-border-width-1) solid var(--xops-border-divider)",
-              borderRadius: "var(--xops-radius-12)",
-              boxShadow: "var(--xops-elevation-1-left)",
+              border:
+                "var(--xops-border-width-1) solid var(--xops-border-divider)",
+              borderRadius: drawer
+                ? "var(--xops-radius-12) var(--xops-radius-12) var(--xops-radius-12) 0"
+                : "var(--xops-radius-12)",
+              boxShadow: drawer
+                ? "var(--xops-elevation-1-left), 0 32px 64px color-mix(in srgb, var(--xops-brand-800) 12%, transparent)"
+                : "var(--xops-elevation-1-left)",
             }}
           >
             <SoftwareProfileLegacy
@@ -119,13 +136,15 @@ export default function SoftwareProfileIssuesMap() {
             />
           </div>
         </LiveEmbed>
-        <AnnotationConnectorHotspot
-          cardStyle
-          accentColor="var(--color-grey-700)"
-          containerRef={embedWrapperRef}
-          nativeWidth={580}
-          hotspots={HOTSPOTS}
-        />
+        {hotspots.length > 0 && (
+          <AnnotationConnectorHotspot
+            cardStyle
+            accentColor="var(--color-grey-700)"
+            containerRef={embedWrapperRef}
+            nativeWidth={580}
+            hotspots={hotspots}
+          />
+        )}
       </div>
     </ImgCard>
   );

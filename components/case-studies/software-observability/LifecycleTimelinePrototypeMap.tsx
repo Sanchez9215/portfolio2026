@@ -2,13 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import ImgCard from "@/components/ImgCard";
+import AllSoftwareLegacy from "@/design-systems/xops/legacy/AllSoftwareLegacy";
+import ProfileDrawerFrame from "./ProfileDrawerFrame";
 import LiveEmbed from "@/components/LiveEmbed";
 import { LifecycleTimeline } from "@/design-systems/xops/components/LifecycleTimeline";
 import { getDataset } from "@/design-systems/xops/data/generate";
 import { lifecycleEvents } from "@/design-systems/xops/data/lifecycle";
-import AnnotationConnectorHotspot, {
-  AnnotationHotspotData,
-} from "./AnnotationConnectorHotspot";
+import type { AnnotationHotspotData } from "./AnnotationConnectorHotspot";
+import type { ColumnTooltip } from "./OverviewPrototype1QuestionsMap";
+import { CASE_STUDY_SKU } from "./caseStudyProduct";
 
 // Static, all-at-once tooltips over the Lifecycle Timeline — same connector
 // style as the Overview/All Software/Profile maps, but role-agnostic (it's a
@@ -18,8 +20,6 @@ import AnnotationConnectorHotspot, {
 // Placement is a blind pass — tune in-browser.
 const NO_INSIGHT = { label: "", insightLabel: "", insight: "" };
 
-// Tooltips hidden for now (flip to true to restore).
-const SHOW_TOOLTIPS = false;
 const NATIVE_WIDTH = 580;
 
 const HOTSPOTS: AnnotationHotspotData[] = [
@@ -60,6 +60,25 @@ const HOTSPOTS: AnnotationHotspotData[] = [
   },
 ];
 
+// The tooltips in the side columns with connector lines, like the Profile
+// prototype: a hotspot's title is the title and its body the text; flipped ones
+// go in the left column, the rest on the right. Placement is a first pass.
+const COLUMNS = (() => {
+  const left: ColumnTooltip[] = [];
+  const right: ColumnTooltip[] = [];
+  for (const h of HOTSPOTS) {
+    const tip: ColumnTooltip = {
+      id: `lifecycle-${h.targetId}`,
+      title: h.title,
+      question: h.body,
+      target: h.targetSelectors?.[0],
+    };
+    (h.flip ? left : right).push(tip);
+  }
+  // The right column holds one tooltip (Timeline Navigation), centred.
+  return { left: [left], right: [right], centerMiddleRight: true };
+})();
+
 export default function LifecycleTimelinePrototypeMap() {
   const embedWrapperRef = useRef<HTMLDivElement>(null);
   // The embed is one viewport tall (100vh). The content is laid out at the
@@ -68,7 +87,7 @@ export default function LifecycleTimelinePrototypeMap() {
   const [nativeHeight, setNativeHeight] = useState<number | null>(null);
 
   const ds = useMemo(() => getDataset(), []);
-  const events = useMemo(() => lifecycleEvents(ds, "ZOOM-ONE"), [ds]);
+  const events = useMemo(() => lifecycleEvents(ds, CASE_STUDY_SKU), [ds]);
 
   useEffect(() => {
     const wrapper = embedWrapperRef.current;
@@ -87,41 +106,39 @@ export default function LifecycleTimelinePrototypeMap() {
     };
   }, []);
 
+  // Same frame as the Profile prototype: the card (right-aligned) over a
+  // zoomed-in crop of the legacy All Software page, no tooltip columns.
   return (
-    <ImgCard
-      variant="embed"
-      allowOverflow
-      caption="Lifecycle Timeline Prototype 01"
+    <ProfileDrawerFrame
+      columns={COLUMNS}
+      page={<AllSoftwareLegacy hideRegionFilter finalFilterButton />}
     >
-      <div ref={embedWrapperRef} style={{ position: "relative" }}>
-        <LiveEmbed nativeWidth={NATIVE_WIDTH} disableCanvasTransition>
-          {/* LifecycleTimeline is normally a Lifecycle-tab body inside
+      <ImgCard variant="embed" allowOverflow>
+        <div ref={embedWrapperRef} style={{ position: "relative" }}>
+          <LiveEmbed nativeWidth={NATIVE_WIDTH} disableCanvasTransition>
+            {/* LifecycleTimeline is normally a Lifecycle-tab body inside
               SoftwareProfileLegacy's SidePanel — reproduces that panel's
               chrome around it, as in LifecycleTimelineHotspots. */}
-          <div
-            style={{
-              display: "flex",
-              boxSizing: "border-box",
-              height: nativeHeight ?? undefined,
-              padding: "var(--xops-spacing-16)",
-              backgroundColor: "var(--xops-white)",
-              border:
-                "var(--xops-border-width-1) solid var(--xops-border-divider)",
-              borderRadius: "var(--xops-radius-12)",
-              boxShadow: "var(--xops-elevation-1-left)",
-            }}
-          >
-            <LifecycleTimeline events={events} />
-          </div>
-        </LiveEmbed>
-        {SHOW_TOOLTIPS && (
-          <AnnotationConnectorHotspot
-            containerRef={embedWrapperRef}
-            nativeWidth={580}
-            hotspots={HOTSPOTS}
-          />
-        )}
-      </div>
-    </ImgCard>
+            <div
+              style={{
+                display: "flex",
+                boxSizing: "border-box",
+                height: nativeHeight ?? undefined,
+                padding: "var(--xops-spacing-16)",
+                backgroundColor: "var(--xops-white)",
+                border:
+                  "var(--xops-border-width-1) solid var(--xops-border-divider)",
+                borderRadius:
+                  "var(--xops-radius-12) var(--xops-radius-12) var(--xops-radius-12) 0",
+                boxShadow:
+                  "var(--xops-elevation-1-left), 0 32px 64px color-mix(in srgb, var(--xops-brand-800) 12%, transparent)",
+              }}
+            >
+              <LifecycleTimeline events={events} />
+            </div>
+          </LiveEmbed>
+        </div>
+      </ImgCard>
+    </ProfileDrawerFrame>
   );
 }

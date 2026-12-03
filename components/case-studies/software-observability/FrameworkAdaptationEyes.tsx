@@ -47,10 +47,14 @@ gsap.registerPlugin(ScrollTrigger);
 type ChildKey = "satelliteA" | "satelliteB" | "bigEye" | ScatterKey;
 type LeafKey = string;
 
+// The big eye (and its connector to the hub) is hidden for now, not deleted —
+// turn off to bring it back.
+const HIDE_BIG_EYE = true;
+
 const CHILD_KEYS: ChildKey[] = [
   "satelliteA",
   "satelliteB",
-  "bigEye",
+  ...(HIDE_BIG_EYE ? [] : (["bigEye"] as const)),
   "scatter-0",
 ];
 
@@ -177,12 +181,7 @@ function getRotationDeg(el: Element): number {
 // circle's own far-side cap, away from the other). Replaces the earlier
 // lightbeam.svg teardrop asset with an exact, accurate frustum instead of
 // an approximation.
-function frustumPath(
-  c1: Point,
-  r1: number,
-  c2: Point,
-  r2: number,
-): string {
+function frustumPath(c1: Point, r1: number, c2: Point, r2: number): string {
   const dx = c2.x - c1.x;
   const dy = c2.y - c1.y;
   const d = Math.hypot(dx, dy) || 1;
@@ -237,8 +236,7 @@ function computeBeam(
   maxBottom: number = Infinity,
 ) {
   const flareRate =
-    ((BEAM_BASE_RATIO - 1) * topRadius) /
-    (BEAM_DISTANCE_RATIO * bigEyeWidthPx);
+    ((BEAM_BASE_RATIO - 1) * topRadius) / (BEAM_DISTANCE_RATIO * bigEyeWidthPx);
   let distance = Math.hypot(
     baseCenter.x - topCenter.x,
     baseCenter.y - topCenter.y,
@@ -301,8 +299,13 @@ export default function FrameworkAdaptationEyes({
   className,
   beamTextOverlayLabel,
   beamTextOverlayBody,
+  standalone = false,
 }: {
   className?: string;
+  // Frozen in its final arrangement and free of the old section: no pinning
+  // to the data dictionary's drop line or a Framework Adaptation row, no
+  // dragging, and the pupils are already filled (no scroll animation).
+  standalone?: boolean;
   // Content for the black-text mask overlay (see outerWrapEl/textOverlay
   // below) — a clone of the Observability text, colored solid black,
   // clipped to the same shape as the beam, so the beam reads as turning
@@ -348,7 +351,11 @@ export default function FrameworkAdaptationEyes({
       CHILD_INITIAL_POSITIONS,
     );
   const { positions: leafPositions, startDrag: startLeafDrag } =
-    useDragPlacementLogger<LeafKey>(wrapRef, "leaf-eyes", LEAF_INITIAL_POSITIONS);
+    useDragPlacementLogger<LeafKey>(
+      wrapRef,
+      "leaf-eyes",
+      LEAF_INITIAL_POSITIONS,
+    );
   // satelliteA/B's rotation lives only in CSS (rotate(-8deg)/rotate(14deg))
   // — captured from the real computed style the first time each is
   // dragged, so the drag override can preserve it without duplicating
@@ -492,7 +499,7 @@ export default function FrameworkAdaptationEyes({
 
       const dropLineEl = document.querySelector("[data-fan-drop-line]");
       const hub = centerOf(hubEl);
-      if (dropLineEl) {
+      if (dropLineEl && !standalone) {
         const r = dropLineEl.getBoundingClientRect();
         const dropX = r.left + r.width / 2 - wrapRect.left;
         if (hubLeftPxRef.current !== dropX) {
@@ -508,15 +515,12 @@ export default function FrameworkAdaptationEyes({
       // bottom rather than floating mid-section. Framework Adaptation is
       // its own independent <section> again (data-eyes-row marks it,
       // page.tsx), so this is just that section's own box.
-      const rowEl = wrapEl.closest("[data-eyes-row]");
+      const rowEl = standalone ? null : wrapEl.closest("[data-eyes-row]");
       if (rowEl) {
         const r = rowEl.getBoundingClientRect();
-        const paddingBottom = parseFloat(
-          getComputedStyle(rowEl).paddingBottom,
-        );
+        const paddingBottom = parseFloat(getComputedStyle(rowEl).paddingBottom);
         const hubHeight = hubEl.getBoundingClientRect().height;
-        const sectionBottomY =
-          r.top + r.height - paddingBottom - wrapRect.top;
+        const sectionBottomY = r.top + r.height - paddingBottom - wrapRect.top;
         const hubFlushY = sectionBottomY - hubHeight / 2;
         if (hubTopPxRef.current !== hubFlushY) {
           hubTopPxRef.current = hubFlushY;
@@ -583,11 +587,13 @@ export default function FrameworkAdaptationEyes({
           if (!outerEl) return Infinity;
           const nextSectionPaddingTop = parseFloat(
             getComputedStyle(
-              (outerEl.nextElementSibling as HTMLElement | null) ?? document.body,
+              (outerEl.nextElementSibling as HTMLElement | null) ??
+                document.body,
             ).paddingTop,
           );
           return (
-            outerEl.getBoundingClientRect().height + (nextSectionPaddingTop || 0)
+            outerEl.getBoundingClientRect().height +
+            (nextSectionPaddingTop || 0)
           );
         };
         beamGeometryRef.current = {
@@ -897,7 +903,7 @@ export default function FrameworkAdaptationEyes({
     if (!wrapEl) return;
     const rowEl = wrapEl.closest("[data-eyes-row]") ?? wrapEl;
     const fills = wrapEl.querySelectorAll("[data-pupil-fill]");
-    if (isStaticFinal(wrapEl)) {
+    if (standalone || isStaticFinal(wrapEl)) {
       gsap.set(fills, { scale: 1 });
       return;
     }
@@ -922,7 +928,7 @@ export default function FrameworkAdaptationEyes({
 
   return (
     <div
-      className={`${styles.wrap}${className ? ` ${className}` : ""}`}
+      className={`${styles.wrap}${standalone ? ` ${styles.still}` : ""}${className ? ` ${className}` : ""}`}
       ref={wrapRef}
     >
       <svg className={styles.connectors} aria-hidden="true">
@@ -1011,7 +1017,9 @@ export default function FrameworkAdaptationEyes({
             }}
             aria-hidden="true"
           >
-            <div className={`${labelBlockStyles.labelBlock} ${labelBlockStyles.display}`}>
+            <div
+              className={`${labelBlockStyles.labelBlock} ${labelBlockStyles.display}`}
+            >
               <Label size="xl" color="default" className={styles.forceBlack}>
                 {beamTextOverlayLabel}
               </Label>
@@ -1032,7 +1040,7 @@ export default function FrameworkAdaptationEyes({
       <div
         className={styles.hub}
         ref={hubRef}
-        data-eyes-hub="true"
+        data-eyes-hub={standalone ? undefined : "true"}
         data-eye="hub"
         style={{
           ...(hubLeftPx !== null ? { left: `${hubLeftPx}px` } : null),
@@ -1042,36 +1050,40 @@ export default function FrameworkAdaptationEyes({
         <EyeShape className={styles.eyeInner} fillPupil />
       </div>
 
-      {(["satelliteA", "satelliteB", "bigEye"] as const).map((key) => {
-        const dragged = childPositions[key];
-        const style = dragged
-          ? {
-              left: `${dragged.x}px`,
-              top: `${dragged.y}px`,
-              transform: `translate(-50%, -50%) rotate(${dragRotations.current[key] ?? 0}deg)`,
-            }
-          : undefined;
-        return (
-          <div
-            key={key}
-            className={styles[key]}
-            style={style}
-            data-eye={key}
-            onPointerDown={(e) => handleChildPointerDown(key, e)}
-            ref={(el) => {
-              childRefs.current[key] = el;
-            }}
-          >
-            <EyeShape
-              fillPupil={key === "satelliteB"}
-              className={styles.eyeInner}
-              pupilRef={(el) => {
-                childPupilRefs.current[key] = el;
+      {(["satelliteA", "satelliteB", "bigEye"] as const)
+        .filter((key) => !(HIDE_BIG_EYE && key === "bigEye"))
+        .map((key) => {
+          const dragged = childPositions[key];
+          const style = dragged
+            ? {
+                left: `${dragged.x}px`,
+                top: `${dragged.y}px`,
+                transform: `translate(-50%, -50%) rotate(${dragRotations.current[key] ?? 0}deg)`,
+              }
+            : undefined;
+          return (
+            <div
+              key={key}
+              className={styles[key]}
+              style={style}
+              data-eye={key}
+              onPointerDown={
+                standalone ? undefined : (e) => handleChildPointerDown(key, e)
+              }
+              ref={(el) => {
+                childRefs.current[key] = el;
               }}
-            />
-          </div>
-        );
-      })}
+            >
+              <EyeShape
+                fillPupil={key === "satelliteB"}
+                className={styles.eyeInner}
+                pupilRef={(el) => {
+                  childPupilRefs.current[key] = el;
+                }}
+              />
+            </div>
+          );
+        })}
 
       {SCATTER_START.map((s) => {
         const dragged = childPositions[s.key];
@@ -1092,7 +1104,9 @@ export default function FrameworkAdaptationEyes({
             className={styles.scatterEye}
             style={style}
             data-eye={s.key}
-            onPointerDown={(e) => handleChildPointerDown(s.key, e)}
+            onPointerDown={
+              standalone ? undefined : (e) => handleChildPointerDown(s.key, e)
+            }
             ref={(el) => {
               childRefs.current[s.key] = el;
             }}

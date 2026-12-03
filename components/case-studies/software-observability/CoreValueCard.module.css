@@ -67,7 +67,7 @@
 .rowFocus {
   color: var(--text-secondary);
   border: var(--border-card) var(--border-style-default)
-    var(--surface-card-border);
+    var(--color-blue-500);
 }
 
 .statusValue {

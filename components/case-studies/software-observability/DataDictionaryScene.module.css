@@ -86,16 +86,47 @@
 
 .perspectiveWrap {
   position: relative;
-  /* Same width the table had when the whole scene spanned 8 of 12 columns
-     (8 column widths + 7 gutters, gutter = --spacing-xl) — the scene itself now
-     spans all 12 so the header row can. */
-  width: calc((100% - 11 * var(--spacing-xl)) / 12 * 8 + 7 * var(--spacing-xl));
-  perspective: 2500px;
-  perspective-origin: right;
+  /* Fixed design width: the 6 columns at a 1688px screen ((1688 - 2 * 96px
+     padding - 11 * 32px gaps) / 12 * 6 + 5 * 32px). The group is laid out at
+     this width on every screen and scaled as one unit (see the .tsx). */
+  width: 732px;
+  /* Natural-looking camera: a closer viewpoint than before (was 2500px) with
+     the vanishing point centred (was the right edge). */
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  /* The group is scaled down from its top right corner (see the .tsx fit). */
+  transform-origin: top right;
   /* x, y — right/down positive, left/up negative. Repositions the whole
-     tilted group without disturbing .scene's flex gap or the rotateX
-     transforms on .card/.table inside it. */
-  transform: translate(500px, 0px);
+     tilted group without disturbing .scene's flex gap or the .plane's tilt. */
+  transform: translate(0px, 0px);
+}
+
+/* The single surface the card and table lie on: tilted once, here, instead of
+   each tilting on its own pivot. */
+.plane {
+  position: relative;
+  transform: rotateX(14deg);
+  transform-origin: 50% 50%;
+  /* Right-side fade: a real mask on the card + table group, so it dissolves
+     into whatever sits behind it. Controls, in the group's design px (the
+     group is 732px wide, left edge = 0):
+       --fade-start  where it begins to fade (fully visible left of this)
+       --fade-end    where it's fully gone (nothing visible right of this)
+     Earlier start / smaller gap = stronger. --fade-bleed only extends the mask
+     past the box so the translated card and table aren't clipped. */
+  --fade-start: 100px;
+  --fade-end: 700px;
+  --fade-bleed: 1000px;
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(var(--fade-bleed) + var(--fade-start)),
+    transparent calc(var(--fade-bleed) + var(--fade-end))
+  );
+  mask-size: calc(100% + 2 * var(--fade-bleed))
+    calc(100% + 2 * var(--fade-bleed));
+  mask-position: calc(-1 * var(--fade-bleed)) calc(-1 * var(--fade-bleed));
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
 }
 
 .card {
@@ -111,11 +142,11 @@
      inside a taller box. */
   padding: var(--spacing-lg) var(--spacing-lg) calc(var(--spacing-lg) + 72px)
     var(--spacing-lg);
-  /* translate (x, y — right/down positive) repositions the card;
-     rotateX/transform-origin keep it matched to .table's own tilt. */
-  transform: translate(0px, -64px) rotateX(24deg);
-  transform-origin: right;
-  border: var(--border-card) solid var(--color-grey-650);
+  /* translate (x, y — right/down positive) repositions the card on the plane
+     (-64px pushed down by 16px). */
+  transform: translate(0px, -48px);
+  background: var(--surface-card);
+  border: var(--border-card) solid var(--surface-card-border);
   border-radius: var(--radius-default);
   /* Outline build-out: --draw (0 → 1, tweened in the .tsx) wipes the whole
      card, border included, in from the left. Defaults to fully drawn. */
@@ -133,7 +164,7 @@
   /* Placeholder literal px (not a type-scale token) — this whole card +
      table renders at a small, scaled-down size with no clean match in
      the existing tier set; confirmed as a stand-in to tune later. */
-  font-size: 11px;
+  font-size: 8px;
   line-height: 1.5;
   color: var(--text-subtle);
   margin: 0 0 var(--spacing-xs) 0;
@@ -142,7 +173,7 @@
 .cardBody {
   font-family: var(--font-family-body);
   font-weight: var(--font-weight-regular);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--text-subtle);
   margin: 0;
@@ -152,19 +183,32 @@
   position: relative;
   z-index: 1;
   display: grid;
+  /* Space between rows — same as the Core Value cards' rows. */
+  row-gap: var(--spacing-sm);
+  /* Rows inset 8px from the table edge, like the Core Value table. */
+  padding-inline: var(--spacing-sm);
   width: 110%;
-  /* translate (x, y — right/down positive) repositions the table;
-     rotateX/transform-origin control its tilt, unaffected by this. */
-  transform: translate(-112px, -88px) rotateX(24deg);
-  transform-origin: bottom;
+  /* translate (x, y — right/down positive) repositions the table on the plane.
+     y is -88px pushed down by 156px (= 68px) so the intent card shows above it. */
+  transform: translate(-112px, 68px);
   background: var(--surface-base);
-  border: var(--border-card) solid var(--color-grey-650);
+  /* Same soft outline as the Core Value table: the card fill colour. */
+  border: var(--border-card) solid var(--surface-card);
   border-radius: var(--radius-default);
   overflow: hidden;
   /* Outline build-out: --draw (0 → 1, tweened in the .tsx) wipes the table's
      border and its inner lines in from the left, in step with the column-by-
      column cell build. Defaults to fully drawn. */
-  clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0);
+  /* The draw-in wipe only moves the right edge; the other three edges are pushed
+     out so the drop shadow below isn't clipped. */
+  clip-path: inset(
+    -100px calc((1 - var(--draw, 1)) * 100% - 100px) -100px -100px
+  );
+  /* Smooth drop shadow in the page surface colour: three soft layers. */
+  box-shadow:
+    0 4px 8px color-mix(in srgb, var(--surface-base) 12%, transparent),
+    0 16px 32px color-mix(in srgb, var(--surface-base) 18%, transparent),
+    0 32px 64px color-mix(in srgb, var(--surface-base) 24%, transparent);
   --table-grid-template: 0.8fr 1.4fr 1fr 1.2fr 1.6fr 0.9fr;
 }
 
@@ -210,13 +254,22 @@
   pointer-events: none;
 }
 
+/* Header styled like the Core Value table's: no fill, 4px above the first row
+   (the table's 8px row-gap, pulled in by 4px). */
 .headerRow {
-  background: var(--color-grey-1000);
+  margin-bottom: calc(var(--spacing-xs) - var(--spacing-sm));
 }
 
-.bodyRow:not(:last-child) {
-  border-bottom: var(--border-card) solid var(--surface-card-border);
+.bodyRow {
+  background: var(--surface-card);
 }
+
+/* Rounded like the Core Value cards' rows (6px). */
+.bodyRow {
+  border-radius: var(--border-radius-sm);
+}
+
+/* Row borders removed — the rows are separate cards now (as in Core Value). */
 
 /* Real DOM child of its row, so it's subject to the exact same table
    transform (rotateX/perspective) as the row itself — measuring it in
@@ -240,25 +293,31 @@
 
 .headerCell {
   min-width: 0;
-  padding: var(--spacing-sm-md);
-  font-family: var(--font-family-display);
+  /* 12px top, 4px bottom (Core Value's header); the 16px sides match the body
+     cells' so each label lines up with its values. */
+  padding: var(--spacing-sm-md) var(--spacing-md) var(--spacing-xs);
+  font-family: var(--font-family-body);
   font-weight: var(--font-weight-semibold);
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--text-primary);
-  text-transform: uppercase;
-  border-right: var(--border-card) solid var(--surface-card-border);
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: var(--text-body-xs-ls);
+  color: var(--text-subtle);
+  /* Vertical column lines hidden for now (transparent, so the cell widths
+     stay put); restore with var(--surface-card-border). */
+  border-right: var(--border-card) solid transparent;
 }
 
 .bodyCell {
   min-width: 0;
-  padding: var(--spacing-sm-md);
+  padding: var(--spacing-sm-md) var(--spacing-md);
   font-family: var(--font-family-body);
   font-weight: var(--font-weight-regular);
-  font-size: 11px;
+  font-size: 8px;
   line-height: 1.5;
   color: var(--text-secondary);
-  border-right: var(--border-card) solid var(--surface-card-border);
+  /* Vertical column lines hidden for now (transparent, so the cell widths
+     stay put); restore with var(--surface-card-border). */
+  border-right: var(--border-card) solid transparent;
 }
 
 .headerCell:last-child,

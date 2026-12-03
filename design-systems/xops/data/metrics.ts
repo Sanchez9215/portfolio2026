@@ -349,7 +349,9 @@ export function inactiveEmployees(
       employeeId: emp.employeeId,
       name: emp.workerName,
       department: idx.deptName.get(emp.department) ?? emp.department,
-      daysInactive: last ? daysBetween(new Date(last), AS_OF) : null,
+      // Never signed in: days since the license was assigned (always 90+ here,
+      // since a newer seat isn't flagged inactive); lastActivity stays null.
+      daysInactive: last ? daysBetween(new Date(last), AS_OF) : daysBetween(new Date(a.assignedDateTime), AS_OF),
       lastActivity: last,
       workerStatus: emp.workerStatus,
     });

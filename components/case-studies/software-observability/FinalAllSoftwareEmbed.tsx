@@ -23,6 +23,9 @@ export default function FinalAllSoftwareEmbed({
         width: "100%",
         height: "100%",
         isolation: "isolate",
+        ...(rounded
+          ? { borderRadius: "var(--border-radius-md)", overflow: "hidden" }
+          : null),
       }}
     >
       <LiveEmbed

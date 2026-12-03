@@ -180,3 +180,34 @@
 .leafEye:active {
   cursor: grabbing;
 }
+
+/* Standalone (frozen) mode: nothing to grab, and the wrap is only a
+   coordinate frame, so it must not block clicks on what it overlaps. */
+.still {
+  pointer-events: none;
+}
+
+.still .satelliteA,
+.still .satelliteB,
+.still .scatterEye {
+  cursor: default;
+}
+
+/* Everything in the frozen group is the card outline colour: eye outline (the
+   fill is the page surface), pupil ring and disc, and the lines to the hub. */
+.still .eyeShape path {
+  fill: var(--surface-base);
+  stroke: var(--surface-card-border);
+}
+
+.still .pupil {
+  border-color: var(--surface-card-border);
+}
+
+.still .pupilFill {
+  background: var(--surface-card-border);
+}
+
+.still .connectors line {
+  stroke: var(--surface-card-border);
+}

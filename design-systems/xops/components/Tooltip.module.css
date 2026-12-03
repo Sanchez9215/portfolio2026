@@ -32,6 +32,13 @@
   white-space: normal;
 }
 
+/* TooltipCard: the panel in normal flow, filling its container. */
+.static {
+  position: static;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .header {
   display: flex;
   flex-direction: column;
@@ -103,6 +110,43 @@
   width: 96px;
   padding: var(--xops-spacing-6);
   border-radius: var(--xops-radius-6);
+}
+
+/* TEST (TooltipCard only; the hover panel is unchanged): the legend stacks as a
+   column, each pill's label and range on one row, pushed to opposite ends. */
+.static .header {
+  padding-bottom: var(--xops-spacing-8);
+}
+
+.static .footer {
+  padding-top: var(--xops-spacing-8);
+}
+
+.static .detailsRow {
+  padding: var(--xops-spacing-6);
+}
+
+.static .legendItems {
+  flex-direction: column;
+  gap: var(--xops-spacing-12);
+}
+
+/* Tag legend: a small status Tag and the range as secondary text, one row each,
+   pushed to opposite ends, with no fill behind the row. */
+.legendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.legendRowRange {
+  margin: 0;
+  font-family: var(--xops-font-family);
+  font-size: var(--xops-typography-body-12-font-size);
+  line-height: var(--xops-typography-body-12-line-height);
+  font-weight: var(--xops-font-weight-regular);
+  color: var(--xops-text-secondary);
 }
 
 .legendPillLabel {

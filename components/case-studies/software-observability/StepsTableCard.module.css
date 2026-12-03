@@ -1,0 +1,148 @@
+/* The core value step card's table look (the row as a rounded card on a
+   bordered table, no border on the row), one table per step, equal widths,
+   staggered down and to the right across the container. Each table has the step's label above its cell and the step's text
+   inside it, at 14px. */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--steps-count, 3), minmax(0, 1fr));
+  align-items: start;
+  /* Horizontal space between the tables (where the connector curves run) and
+     how far each step sits lower than the one before it. */
+  --steps-gap: var(--spacing-3xl);
+  --steps-offset: 96px;
+  column-gap: var(--steps-gap);
+}
+
+.table:nth-child(2),
+.flowStep:nth-child(2) {
+  margin-top: var(--steps-offset);
+}
+
+.table:nth-child(3),
+.flowStep:nth-child(3) {
+  margin-top: calc(var(--steps-offset) * 2);
+}
+
+.table {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  padding-top: 0;
+  border-radius: var(--border-radius-sm-md);
+  border: var(--border-card) var(--border-style-default) var(--surface-card);
+}
+
+.row {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  background: var(--surface-card);
+  /* Same blue outline as the focus row in the core value cards. */
+  border: var(--border-card) var(--border-style-default) var(--color-blue-500);
+}
+
+/* Same type as the core value step card's column headers (Cabinet, 12px). */
+/* Badge + label, side by side. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm-md) var(--spacing-lg) var(--spacing-xs) 0;
+}
+
+/* The step badge from the Generating Realistic Events steps. */
+.badge {
+  flex-shrink: 0;
+  /* Pill: hugs the number, 8px on each side and no top/bottom padding. */
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--border-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--badge-fill);
+  color: var(--badge-text);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-xs-size);
+  line-height: var(--text-body-xs-lh);
+  letter-spacing: var(--text-body-xs-ls);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-xs-size);
+  line-height: var(--text-body-xs-lh);
+  letter-spacing: var(--text-body-xs-ls);
+  color: var(--text-subtle);
+}
+
+.body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.16px;
+  color: var(--color-grey-50);
+}
+
+/* Curved connectors from each cell's right edge to the next cell's left edge
+   (drawn from measured rects), the core value cards' main-line blue. */
+.connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connector {
+  fill: none;
+  stroke: var(--surface-card-border);
+  stroke-width: 1px;
+}
+
+/* variant="flow": the core value flow steps' text block — number over label,
+   then the body. */
+.flowContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.flowHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+/* The number sits in a wrapper span (for the connectors), so the weight goes on
+   the Label inside it, as the core value steps put it on their number Label. */
+.flowHead > :first-child > * {
+  font-weight: var(--font-weight-semibold);
+}
+
+.flowBody {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-md-size);
+  line-height: var(--text-body-md-lh);
+  letter-spacing: var(--text-body-md-ls);
+  color: var(--text-primary-strong);
+}
+
+/* Arrowhead at each connector's end, in the card border colour. */
+.arrow {
+  fill: var(--surface-card-border);
+  stroke: none;
+}

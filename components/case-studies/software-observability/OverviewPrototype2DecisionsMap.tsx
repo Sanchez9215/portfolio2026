@@ -1,13 +1,18 @@
 "use client";
 
 import { useRef } from "react";
-import ImgCard from "@/components/ImgCard";
+import { OVERVIEW_EMBED_NATIVE_HEIGHT } from "./overviewEmbed";
 import LiveEmbed from "@/components/LiveEmbed";
 import { OverviewScreen } from "@/app/work/software-observability/xops-overview/OverviewScreen";
 import AnnotationConnectorHotspot, {
   AnnotationHotspotData,
 } from "./AnnotationConnectorHotspot";
-import styles from "./OverviewEmbedRadius.module.css";
+import {
+  ColumnTooltip,
+  ConnectorLayer,
+  TooltipColumn,
+} from "./OverviewPrototype1QuestionsMap";
+import styles from "./OverviewPrototype1QuestionsMap.module.css";
 
 // Static, all-at-once decisions over the Overview 2 screen — the same
 // elements and connector style as OverviewPrototypeHotspots.tsx's
@@ -89,38 +94,111 @@ const DECISION_HOTSPOTS: AnnotationHotspotData[] = [
   },
 ];
 
+// The old in-embed tooltips (DECISION_HOTSPOTS above) are kept, not deleted, but
+// no longer rendered: the decisions now show in the same flanking tooltip
+// columns and connectors as the Prototype 1 questions map (reused from
+// OverviewPrototype1QuestionsMap). Each decision's text goes in the tooltip's
+// body line (`question` field); no role tags; no spotlight cutouts.
+const SHOW_LEGACY_HOTSPOTS = false;
+
+// Tooltip columns and their connectors are hidden for now (not deleted); flip
+// to true to bring them back.
+const SHOW_TOOLTIPS = false;
+
+const decisionTip = (
+  index: number,
+  target: string,
+  anchor?: ColumnTooltip["anchor"],
+): ColumnTooltip => {
+  const h = DECISION_HOTSPOTS[index];
+  return { id: `decision-${index}`, target, title: h.title, question: h.body, anchor };
+};
+
+const LEFT_TOOLTIPS: ColumnTooltip[][] = [
+  [
+    // Geographic Filtering: the page header.
+    decisionTip(0, '[data-hotspot="geographic-filtering"]'),
+    decisionTip(1, '[data-hotspot="licensing-model-breakdown"]'),
+    // Inactivity Threshold: the Inactive legend row's colour swatch, marker on
+    // its left.
+    decisionTip(
+      3,
+      '[data-hotspot="inactive-legend"] > :first-child > :first-child',
+      "left",
+    ),
+    // Compliance Granularity: the Compliance card's title, marker on its left.
+    decisionTip(
+      4,
+      '[data-hotspot="compliance-granularity"] > :first-child > :first-child > :first-child',
+      "left",
+    ),
+  ],
+];
+
+const RIGHT_TOOLTIPS: ColumnTooltip[][] = [
+  [
+    // Expiring Licenses: the License Utilization card's title.
+    decisionTip(
+      2,
+      '[data-hotspot="license-utilization-card"] > :first-child > :first-child',
+    ),
+  ],
+  [
+    // Lifecycle Stages: the lifecycle card's title; Renewal Approach: the
+    // Renewal tab (4th).
+    decisionTip(5, 'p:has(+ [data-hotspot="lifecycle-stages"])'),
+    decisionTip(
+      6,
+      '[data-hotspot="lifecycle-stages"] [role="radio"]:nth-child(4)',
+    ),
+  ],
+];
+
 export default function OverviewPrototype2DecisionsMap() {
   const embedWrapperRef = useRef<HTMLDivElement>(null);
 
   return (
-    <ImgCard variant="embed" allowOverflow>
+    <>
+      {SHOW_TOOLTIPS && <TooltipColumn side="left" groups={LEFT_TOOLTIPS} />}
       <div
         ref={embedWrapperRef}
+        className={styles.frame}
+        data-prototype-frame
         data-prototype-embed
-        style={{ position: "relative" }}
       >
-        <LiveEmbed
-          nativeWidth={1440}
-          disableCanvasTransition
-          className={styles.liveEmbed}
-        >
-          <OverviewScreen
-            showLogos={false}
-            showUtilizationTags={false}
-            showScrollFade={false}
-            showOpportunity={false}
-            lockTableScroll
-            initialLifecycleStage="renewal"
-          />
-        </LiveEmbed>
-        <AnnotationConnectorHotspot
-          cardStyle
-          accentColor="var(--color-grey-700)"
-          containerRef={embedWrapperRef}
-          nativeWidth={1440}
-          hotspots={DECISION_HOTSPOTS}
-        />
+        <div style={{ position: "relative" }}>
+          <LiveEmbed
+            nativeWidth={1440}
+            nativeHeight={OVERVIEW_EMBED_NATIVE_HEIGHT}
+            disableCanvasTransition
+            className={styles.liveEmbed}
+          >
+            <OverviewScreen
+              showLogos={false}
+              showUtilizationTags={false}
+              showScrollFade={false}
+              showOpportunity={false}
+              lockTableScroll
+              initialLifecycleStage="renewal"
+            />
+          </LiveEmbed>
+          {SHOW_LEGACY_HOTSPOTS && (
+            <AnnotationConnectorHotspot
+              cardStyle
+              accentColor="var(--color-grey-700)"
+              containerRef={embedWrapperRef}
+              nativeWidth={1440}
+              hotspots={DECISION_HOTSPOTS}
+            />
+          )}
+        </div>
       </div>
-    </ImgCard>
+      {SHOW_TOOLTIPS && (
+        <>
+          <TooltipColumn side="right" groups={RIGHT_TOOLTIPS} />
+          <ConnectorLayer tips={[...LEFT_TOOLTIPS, ...RIGHT_TOOLTIPS].flat()} />
+        </>
+      )}
+    </>
   );
 }

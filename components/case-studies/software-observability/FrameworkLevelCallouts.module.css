@@ -1,5 +1,6 @@
-/* Column of always-on annotation cards + leader lines (see the .tsx header).
-   Leader lines are grey-500. */
+/* Column of always-on tooltips + connectors (see the .tsx header). The type,
+   dot and connector styles are the Prototype 1 questions map's
+   (OverviewPrototype1QuestionsMap.module.css). */
 .column {
   position: absolute;
   display: flex;
@@ -12,33 +13,31 @@
   position: relative; /* title.offsetTop is measured from the card */
   display: flex;
   flex-direction: column;
-  gap: 8px; /* title -> description */
+  align-items: flex-start;
+  /* 4px between the title and the body. */
+  gap: var(--spacing-xs);
   box-sizing: border-box;
 }
 
-/* Card titles (Overview, All Assets, Profiles, Insights) in the page's Label xs
-   style (Clash Display, regular, uppercase, 12px) instead of the shared callout
-   title's bold Cabinet Grotesk 12px. Qualified so it beats AnnotationCallout's
-   .title without depending on stylesheet order. */
-.card > .title {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-weight-regular);
-  text-transform: uppercase;
-  word-spacing: var(--word-spacing-display);
-  color: var(--text-primary);
-  font-size: var(--text-label-xs-size);
-  line-height: var(--text-label-xs-lh);
-  letter-spacing: var(--text-label-xs-ls);
+/* Title row: dot and title side by side. */
+.head {
+  display: flex;
+  align-items: center;
 }
 
-/* Card descriptions at the body-sm tier (14px), same reasoning as the title. */
-.card > .text {
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--text-body-sm-size);
-  line-height: var(--text-body-sm-lh);
-  letter-spacing: var(--text-body-sm-ls);
+/* Left column: text left-aligned; the dot sits right after the title (like
+   Prototype 1's left tooltips) and the connector starts there. */
+.cardRight .head > span {
+  margin-left: -8px;
 }
 
+/* Right: the body starts where the title starts (dot box 20px - 8px = 12px in). */
+.cardRight > p:last-child {
+  margin-left: var(--spacing-sm-md);
+}
+
+/* The connector layer fills the figure; the paths are drawn in the proto
+   module's connector styles. */
 .lines {
   position: absolute;
   inset: 0;
@@ -46,12 +45,4 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  color: var(--color-grey-500);
-}
-
-.line {
-  stroke: currentColor;
-  stroke-width: 1px;
-  stroke-linejoin: miter;
-  vector-effect: non-scaling-stroke;
 }

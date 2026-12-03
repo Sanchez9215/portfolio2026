@@ -37,6 +37,12 @@ Write the way you'd explain it to a smart colleague who isn't reading the code: 
 - [ ] **every source file Resume Context names** (components, data, stories, screens) and the files the next task will touch — whole files
 - [ ] the auto-memory index (`MEMORY.md`) and any memory it points to that applies to the task
 
+**Read in tiers, not all at once.** Read each tier completely, but only the tiers the session needs:
+1. **Always, first:** the communication rule (the Communication section above, plus the concise-responses memory file itself, not just its index line), the rest of this file, the project's `progress.md` including Resume Context, and `PLAN.md`. Most important of all: concise and effective communication.
+2. **When the user says we're building something:** the component-builder skill (plus any skill the task names, read as reference), then the component registry and the token files (`styles/globals.css`, `design-system/tokens.json`).
+3. **When animating:** the relevant GSAP skill(s) in `.claude/skills/gsap-*` before touching animation code.
+4. **Everything else on the checklist** (DECISIONS.md, files Resume Context names, other memories): read when the task touches it.
+
 ---
 
 ## Documenting Build State

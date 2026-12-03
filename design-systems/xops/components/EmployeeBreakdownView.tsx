@@ -37,6 +37,9 @@ export type EmployeeBreakdownViewProps = {
   onExportCsv?: () => void;
   // Roadmap: names render as link buttons (example only) — real navigation wired later.
   onEmployeeClick?: (name: string) => void;
+  /** Case study only: drops the name links' left padding so names line up with
+   *  the column header and the other cells. */
+  flushNames?: boolean;
 };
 
 export function EmployeeBreakdownView({
@@ -54,6 +57,7 @@ export function EmployeeBreakdownView({
   onBack,
   onExportCsv,
   onEmployeeClick,
+  flushNames,
 }: EmployeeBreakdownViewProps) {
   const [sortKey, setSortKey] = useState<string | undefined>(undefined);
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
@@ -68,7 +72,12 @@ export function EmployeeBreakdownView({
   };
 
   const nameCell = (name: string) => (
-    <Button variant="link" size="small" onClick={() => onEmployeeClick?.(name)}>
+    <Button
+      variant="link"
+      size="small"
+      className={flushNames ? styles.flushLink : undefined}
+      onClick={() => onEmployeeClick?.(name)}
+    >
       {name}
     </Button>
   );
@@ -78,12 +87,25 @@ export function EmployeeBreakdownView({
     {
       key: "daysInactive",
       label: "Days Inactive",
-      width: "flex",
+      width: "auto",
+      align: "right",
       sortable: true,
-      render: (row) => (row.daysInactive === null ? "Never signed in" : `${row.daysInactive} days`),
+      render: (row) => (row.daysInactive === null ? "Never signed in" : String(row.daysInactive)),
     },
-    { key: "lastActivity", label: "Last Activity", width: "flex", sortable: true },
-    { key: "status", label: "Status", width: "flex", sortable: true },
+    {
+      key: "lastActivity",
+      label: "Last Activity",
+      width: "auto",
+      sortable: true,
+      // "Never signed in" isn't a date, so it's styled like placeholder text.
+      render: (row) =>
+        row.lastActivity === "Never signed in" ? (
+          <span className={styles.placeholderValue}>{row.lastActivity}</span>
+        ) : (
+          row.lastActivity
+        ),
+    },
+    { key: "status", label: "Status", width: "auto", sortable: true },
   ];
 
   const terminatedColumns: Column<TerminatedEmployeeRow>[] = [
@@ -93,8 +115,9 @@ export function EmployeeBreakdownView({
       key: "daysSinceTermination",
       label: "Days Since Termination",
       width: "flex",
+      align: "right",
       sortable: true,
-      render: (row) => `${row.daysSinceTermination} days`,
+      render: (row) => String(row.daysSinceTermination),
     },
     { key: "licenseStatus", label: "License Status", width: "flex", sortable: true },
   ];

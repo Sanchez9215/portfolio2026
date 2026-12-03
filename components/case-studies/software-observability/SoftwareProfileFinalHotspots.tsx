@@ -30,9 +30,10 @@ import {
   inactiveTooltip,
   distributionTooltip,
 } from "@/app/work/software-observability/xops-all-software/AllSoftwareScreen";
+import { CASE_STUDY_SKU } from "./caseStudyProduct";
 
 // Live final Software Profile — same real component, same real join-and-count data
-// (ZOOM-ONE row), and the same audited tooltip/status thresholds already confirmed
+// (the case study product's row), and the same audited tooltip/status thresholds already confirmed
 // and shipped in AllSoftwareScreen.tsx, reused verbatim rather than re-derived here.
 // View By is genuinely functional (both department/cost-center data paths already
 // exist in metrics.ts); drill-down clicks (View Inactive/Terminated Employees) are
@@ -112,7 +113,7 @@ export default function SoftwareProfileFinalHotspots({
   const active = activeIndex !== null ? hotspots[activeIndex] : null;
 
   const ds = useMemo(() => getDataset(), []);
-  const row = useMemo(() => productSummary(ds, "ZOOM-ONE"), [ds]);
+  const row = useMemo(() => productSummary(ds, CASE_STUDY_SKU), [ds]);
   const [manualViewBy, setManualViewBy] = useState("top-departments");
   const scriptedCostCenter =
     costCenterFromIndex !== undefined && activeIndex !== null && activeIndex >= costCenterFromIndex;

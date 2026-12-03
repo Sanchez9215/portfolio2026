@@ -10,6 +10,7 @@ import { getDataset } from "@/design-systems/xops/data/generate";
 import { productSummary } from "@/design-systems/xops/data/metrics";
 import { lifecycleEvents } from "@/design-systems/xops/data/lifecycle";
 import { useScrollHotspotSequence } from "@/hooks/useScrollHotspotSequence";
+import { CASE_STUDY_SKU } from "./caseStudyProduct";
 
 // Same shared status-tooltip copy used on the legacy All Software profile
 // (see AllSoftwareLegacy.tsx) — duplicated here since this embed mounts
@@ -94,8 +95,8 @@ export default function SoftwareProfileLegacyHotspots({
   const active = activeIndex !== null ? hotspots[activeIndex] : null;
 
   const ds = useMemo(() => getDataset(), []);
-  const row = useMemo(() => productSummary(ds, "ZOOM-ONE"), [ds]);
-  const events = useMemo(() => lifecycleEvents(ds, "ZOOM-ONE"), [ds]);
+  const row = useMemo(() => productSummary(ds, CASE_STUDY_SKU), [ds]);
+  const events = useMemo(() => lifecycleEvents(ds, CASE_STUDY_SKU), [ds]);
 
   // Fills the space below the nav, minus ImgCard's own chrome (caption + padding),
   // measured directly — same approach as the Overview/All Software embeds.

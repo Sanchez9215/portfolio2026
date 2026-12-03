@@ -1,13 +1,18 @@
 "use client";
 
+import { OVERVIEW_EMBED_NATIVE_HEIGHT } from "./overviewEmbed";
 import { useRef } from "react";
-import ImgCard from "@/components/ImgCard";
 import LiveEmbed from "@/components/LiveEmbed";
 import OverviewLegacy from "@/design-systems/xops/legacy/OverviewLegacy";
 import AnnotationConnectorHotspot, {
   AnnotationHotspotData,
 } from "./AnnotationConnectorHotspot";
-import styles from "./OverviewEmbedRadius.module.css";
+import {
+  ColumnTooltip,
+  ConnectorLayer,
+  TooltipColumn,
+} from "./OverviewPrototype1QuestionsMap";
+import styles from "./OverviewPrototype1QuestionsMap.module.css";
 
 // Static, all-at-once learnings over the legacy Overview embed — the same
 // elements and connector style as OverviewPrototypeHotspots.tsx's Prototype 1
@@ -82,27 +87,94 @@ const LEARNING_HOTSPOTS: AnnotationHotspotData[] = [
   },
 ];
 
+// The old in-embed tooltips (LEARNING_HOTSPOTS above) are kept, not deleted,
+// but no longer rendered — the learnings now show in the same flanking tooltip
+// columns and connectors as the Prototype 1 questions map (reused from
+// OverviewPrototype1QuestionsMap). Each learning's text goes in the tooltip's
+// body line (`question` field); no role tags. The spotlight cutouts are gone.
+const SHOW_LEGACY_HOTSPOTS = false;
+
+const byId = (id: string) => LEARNING_HOTSPOTS.find((h) => h.targetId === id)!;
+
+const learningTip = (id: string, target: string): ColumnTooltip => {
+  const h = byId(id);
+  return { id, target, title: h.title, question: h.body };
+};
+
+const LEFT_TOOLTIPS: ColumnTooltip[][] = [
+  [
+    learningTip("geographic-filtering", '[data-hotspot="geographic-filtering"]'),
+    learningTip(
+      "licensing-model-breakdown",
+      '[data-hotspot="licensing-model-breakdown"]',
+    ),
+    {
+      ...learningTip(
+        "inactivity-threshold",
+        // Inactive row's colour swatch (legend > row > label group > swatch),
+        // marker on the swatch's left.
+        '[data-hotspot="license-utilization"] + * + * > :nth-child(2) > :first-child > :first-child',
+      ),
+      anchor: "left",
+    },
+    {
+      ...learningTip(
+        "compliant-legend",
+        // The Compliance card's title label (card > header > title), marker on
+        // its left.
+        '[data-hotspot="compliance-granularity"] > :first-child > :first-child > :first-child',
+      ),
+      anchor: "left",
+    },
+  ],
+  [
+    {
+      // The lifecycle card's title ("Software By Lifecycle Stage"), marker on
+      // its left.
+      ...learningTip(
+        "lifecycle-stage-terms",
+        '[data-hotspot="lifecycle-stage-scope"] > p',
+      ),
+      anchor: "left",
+    },
+  ],
+];
+
+// Expiring Licenses hidden: its target (the expiring banner) isn't shown in
+// the embed (OverviewLegacy's SHOW_EXPIRING_BANNER=false). Nothing else is on
+// the right for now.
+// learningTip("expiring-licenses", '[data-hotspot="expiring-licenses"]'),
+const RIGHT_TOOLTIPS: ColumnTooltip[][] = [];
+
 export default function OverviewPrototype1LearningsMap() {
   const embedWrapperRef = useRef<HTMLDivElement>(null);
 
   return (
-    <ImgCard variant="embed" allowOverflow>
-      <div ref={embedWrapperRef} style={{ position: "relative" }}>
-        <LiveEmbed
-          nativeWidth={1440}
-          disableCanvasTransition
-          className={styles.liveEmbed}
-        >
-          <OverviewLegacy showLogos={false} />
-        </LiveEmbed>
-        <AnnotationConnectorHotspot
-          cardStyle
-          accentColor="var(--color-grey-700)"
-          containerRef={embedWrapperRef}
-          nativeWidth={1440}
-          hotspots={LEARNING_HOTSPOTS}
-        />
+    <>
+      <TooltipColumn side="left" groups={LEFT_TOOLTIPS} />
+      <div className={styles.frame} data-prototype-frame data-prototype-embed>
+        <div ref={embedWrapperRef} style={{ position: "relative" }}>
+          <LiveEmbed
+            nativeWidth={1440}
+            nativeHeight={OVERVIEW_EMBED_NATIVE_HEIGHT}
+            disableCanvasTransition
+            className={styles.liveEmbed}
+          >
+            <OverviewLegacy showLogos={false} />
+          </LiveEmbed>
+          {SHOW_LEGACY_HOTSPOTS && (
+            <AnnotationConnectorHotspot
+              cardStyle
+              accentColor="var(--color-grey-700)"
+              containerRef={embedWrapperRef}
+              nativeWidth={1440}
+              hotspots={LEARNING_HOTSPOTS}
+            />
+          )}
+        </div>
       </div>
-    </ImgCard>
+      <TooltipColumn side="right" groups={RIGHT_TOOLTIPS} />
+      <ConnectorLayer tips={[...LEFT_TOOLTIPS, ...RIGHT_TOOLTIPS].flat()} />
+    </>
   );
 }

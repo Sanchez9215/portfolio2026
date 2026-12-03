@@ -5,9 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import LabelBlock from "@/components/LabelBlock";
 import Block from "@/components/Block";
-import ImgCard from "@/components/ImgCard";
 import styles from "@/app/work/software-observability/software-observability.module.css";
 import { scheduleScrollTriggerRefresh } from "./scrollTriggerRefresh";
+import { STEPS } from "./generatingEventsSteps";
 import { isStaticFinal } from "@/components/staticFinalState";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -24,33 +24,9 @@ const STEP_REVEAL_DURATION = 0.1;
 // matches LabelBlock's own display-size scroll window.
 const BLOCK_FADE_START = "top 67%";
 const BLOCK_FADE_END = "center center";
-// Image cards stagger in right after the detail block's own reveal
-// finishes — scroll distance for that follow-on phase, and the per-card
-// fade duration/gap as fractions of it (matches this file's other
-// buffer/duration constant conventions).
-const IMAGES_REVEAL_RUNWAY = 250;
-const IMAGE_FADE_DURATION = 0.6;
-const IMAGE_STAGGER = 0.4;
-
-const STEPS = [
-  {
-    title: "Initial Generation",
-    body: "Using the latest software lifecycle stages developed with our CPO, I leveraged Claude to generate a set of key events spanning a software title's life.",
-  },
-  {
-    title: "Evaluation",
-    body: "The output was events that were too granular for enterprise scale and too specific to generalize across other software titles.",
-  },
-  {
-    title: "Refining for Scale",
-    body: "I worked with Claude to refine the events into reusable aggregate milestones, structured to lead with a quantitative data point where applicable, for easy digestion and scale comprehension.",
-  },
-];
-
 export default function GeneratingEventsContent() {
   const detailBlockRef = useRef<HTMLDivElement>(null);
   const stepsIntroRef = useRef<HTMLDivElement>(null);
-  const imagesRef = useRef<HTMLDivElement>(null);
   const stepsColRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
@@ -58,18 +34,14 @@ export default function GeneratingEventsContent() {
   const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Detail block + steps-intro block: simple fade-up as each enters view.
-  // Image cards stagger in right after the detail block's own reveal ends.
   useEffect(() => {
     const detailEl = detailBlockRef.current;
     const introEl = stepsIntroRef.current;
-    const imageEls = imagesRef.current
-      ? (Array.from(imagesRef.current.children) as HTMLElement[])
-      : [];
-    if (!detailEl || !introEl || imageEls.length === 0) return;
+    if (!detailEl || !introEl) return;
     if (isStaticFinal(detailEl)) return;
 
     const ctx = gsap.context(() => {
-      gsap.set([detailEl, introEl, ...imageEls], { opacity: 0, y: 16 });
+      gsap.set([detailEl, introEl], { opacity: 0, y: 16 });
 
       [detailEl, introEl].forEach((el) => {
         gsap.to(el, {
@@ -84,23 +56,6 @@ export default function GeneratingEventsContent() {
           },
         });
       });
-
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: detailEl,
-            start: BLOCK_FADE_END,
-            end: () => `+=${IMAGES_REVEAL_RUNWAY}`,
-            scrub: true,
-          },
-        })
-        .to(imageEls, {
-          opacity: 1,
-          y: 0,
-          ease: "none",
-          duration: IMAGE_FADE_DURATION,
-          stagger: IMAGE_STAGGER,
-        });
     });
 
     return () => ctx.revert();
@@ -234,21 +189,6 @@ export default function GeneratingEventsContent() {
             productive cross-functional conversations.
           </Block>
         </div>
-      </div>
-
-      <div ref={imagesRef} className={styles.generatingEventsImages}>
-        <ImgCard caption="Claude Output" inverse>
-          <img
-            src="/images/software-observability/claude-timeline-output.jpg"
-            alt="Claude Output — lifecycle events"
-          />
-        </ImgCard>
-        <ImgCard caption="Timeline Draft" inverse>
-          <img
-            src="/images/software-observability/timeline-prototype-1.jpg"
-            alt="Timeline Draft"
-          />
-        </ImgCard>
       </div>
 
       <div ref={stepsColRef} className={styles.generatingEventsSteps}>

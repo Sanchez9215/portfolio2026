@@ -37,10 +37,21 @@ function renderPill(pill: PillState) {
   });
 }
 
-function movePill(pill: PillState, target: { l: number; r: number } | null) {
+interface PillTiming {
+  slideDuration: number;
+  trailingDelay: number;
+  fadeDuration: number;
+  slideEase: string;
+}
+
+function movePill(
+  pill: PillState,
+  target: { l: number; r: number } | null,
+  timing: PillTiming,
+) {
   const instant = prefersReducedMotion();
   const fade = {
-    duration: instant ? 0 : PILL_FADE_DURATION,
+    duration: instant ? 0 : timing.fadeDuration,
     ease: PILL_FADE_EASE,
     onUpdate: () => renderPill(pill),
   };
@@ -66,13 +77,13 @@ function movePill(pill: PillState, target: { l: number; r: number } | null) {
   const stretchEdge = (edge: "l" | "r", delay: number) =>
     gsap.to(pill, {
       [edge]: target[edge],
-      duration: instant ? 0 : PILL_STRETCH_DURATION,
-      ease: PILL_STRETCH_EASE,
+      duration: instant ? 0 : timing.slideDuration,
+      ease: timing.slideEase,
       delay: instant ? 0 : delay,
       onUpdate: () => renderPill(pill),
     });
   stretchEdge(leading, 0);
-  stretchEdge(trailing, PILL_TRAILING_DELAY);
+  stretchEdge(trailing, timing.trailingDelay);
 }
 
 interface PrototypeTabsProps extends Omit<
@@ -87,6 +98,15 @@ interface PrototypeTabsProps extends Omit<
   /** false = always one tab selected: no close icon, and clicking the selected
    *  tab does nothing. Default true. */
   deselectable?: boolean;
+  /** Seconds the pill takes to slide between segments. Default 0.45. */
+  slideDuration?: number;
+  /** Seconds the pill's trailing edge lags its leading edge (the stretch).
+   *  Default 0.08. */
+  trailingDelay?: number;
+  /** Seconds the pill and hover label color take to fade. Default 0.3. */
+  fadeDuration?: number;
+  /** GSAP ease for the pill's slide. Default "power3.out". */
+  slideEase?: string;
 }
 
 export default function PrototypeTabs({
@@ -94,10 +114,21 @@ export default function PrototypeTabs({
   value,
   onChange,
   deselectable = true,
+  slideDuration = PILL_STRETCH_DURATION,
+  trailingDelay = PILL_TRAILING_DELAY,
+  fadeDuration = PILL_FADE_DURATION,
+  slideEase = PILL_STRETCH_EASE,
   className,
   ...rest
 }: PrototypeTabsProps) {
   const rowRef = useRef<HTMLDivElement>(null);
+  const timingRef = useRef<PillTiming>({
+    slideDuration,
+    trailingDelay,
+    fadeDuration,
+    slideEase,
+  });
+  timingRef.current = { slideDuration, trailingDelay, fadeDuration, slideEase };
   const segmentRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hoverPill = useRef<PillState>({
     el: null,
@@ -157,8 +188,8 @@ export default function PrototypeTabs({
     }
     if (value === null) {
       const hovered = hoverIndexRef.current;
-      if (hovered !== null) movePill(hover, segmentBounds(hovered));
-      movePill(select, null);
+      if (hovered !== null) movePill(hover, segmentBounds(hovered), timingRef.current);
+      movePill(select, null, timingRef.current);
     } else {
       const bounds = segmentBounds(value);
       if (
@@ -182,13 +213,13 @@ export default function PrototypeTabs({
           { backgroundColor: hoverColor },
           {
             backgroundColor: selectedColor,
-            duration: prefersReducedMotion() ? 0 : PILL_FADE_DURATION,
+            duration: prefersReducedMotion() ? 0 : timingRef.current.fadeDuration,
             ease: PILL_FADE_EASE,
             clearProps: "backgroundColor",
           },
         );
       } else {
-        movePill(select, bounds);
+        movePill(select, bounds, timingRef.current);
       }
     }
     if (!hasMounted.current) {
@@ -204,12 +235,32 @@ export default function PrototypeTabs({
       if (!label) return;
       gsap.to(label, {
         color: i === value ? onPill : resting,
-        duration: prefersReducedMotion() ? 0 : PILL_STRETCH_DURATION,
-        ease: PILL_STRETCH_EASE,
+        duration: prefersReducedMotion() ? 0 : timingRef.current.slideDuration,
+        ease: timingRef.current.slideEase,
         overwrite: "auto",
       });
     });
   }, [value]);
+
+  // Optional hover label color (--tab-hover-text on the row): an unselected
+  // label takes it while its segment is hovered. Set inline by GSAP like the
+  // other label colors, so it can't be done with a CSS :hover rule.
+  const tweenHoverLabel = (i: number, hovered: boolean) => {
+    const row = rowRef.current;
+    const label = segmentRefs.current[i]?.firstElementChild;
+    if (!row || !label || selectedRef.current === i) return;
+    const computed = getComputedStyle(row);
+    const hoverColor = computed.getPropertyValue("--tab-hover-text").trim();
+    if (!hoverColor) return;
+    gsap.to(label, {
+      color: hovered
+        ? hoverColor
+        : computed.getPropertyValue("--text-secondary").trim(),
+      duration: prefersReducedMotion() ? 0 : timingRef.current.fadeDuration,
+      ease: PILL_FADE_EASE,
+      overwrite: "auto",
+    });
+  };
 
   // Keep the selected pill glued to its segment when the row resizes.
   useEffect(() => {
@@ -241,7 +292,7 @@ export default function PrototypeTabs({
       className={`${styles.tabs}${className ? ` ${className}` : ""}`}
       onPointerLeave={() => {
         hoverIndexRef.current = null;
-        movePill(hoverPill.current, null);
+        movePill(hoverPill.current, null, timingRef.current);
       }}
     >
       <span
@@ -270,8 +321,10 @@ export default function PrototypeTabs({
           onPointerEnter={(e) => {
             if (e.pointerType !== "mouse") return;
             hoverIndexRef.current = i;
-            movePill(hoverPill.current, segmentBounds(i));
+            movePill(hoverPill.current, segmentBounds(i), timingRef.current);
+            tweenHoverLabel(i, true);
           }}
+          onPointerLeave={() => tweenHoverLabel(i, false)}
           onClick={() => {
             if (value === i) {
               if (deselectable) onChange(null);

@@ -9,6 +9,7 @@ import { getDataset } from "@/design-systems/xops/data/generate";
 import { lifecycleEvents } from "@/design-systems/xops/data/lifecycle";
 import { useScrollHotspotSequence } from "@/hooks/useScrollHotspotSequence";
 import styles from "./LifecycleTimelineHotspots.module.css";
+import { CASE_STUDY_SKU } from "./caseStudyProduct";
 
 // Copy carried over verbatim from the (now removed) before/after CardColumns in
 // section.final-lifecycle-timeline. LifecycleTimeline is a shared, final DS component
@@ -57,7 +58,7 @@ export default function LifecycleTimelineHotspots() {
   const active = activeIndex !== null ? HOTSPOTS[activeIndex] : null;
 
   const ds = useMemo(() => getDataset(), []);
-  const events = useMemo(() => lifecycleEvents(ds, "ZOOM-ONE"), [ds]);
+  const events = useMemo(() => lifecycleEvents(ds, CASE_STUDY_SKU), [ds]);
 
   // No viewportHeight/pan here — unlike Software Profile and All Software, this
   // card hugs the timeline panel's own natural width and height instead of

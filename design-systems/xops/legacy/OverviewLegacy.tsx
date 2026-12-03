@@ -53,6 +53,10 @@ export interface OverviewLegacyProps {
   onStageChange?: (stage: StageValue) => void;
 }
 
+// The "Licenses Expiring (Next 30 Days)" banner under License Overview is
+// hidden (not deleted); flip to true to restore.
+const SHOW_EXPIRING_BANNER = false;
+
 export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showLogos = true, onNavigate, onStageChange }: OverviewLegacyProps = {}) {
   const baseDs = useMemo(() => getDataset(), []);
   const [scope, setScope] = useState<Scope>(NO_SCOPE);
@@ -245,8 +249,8 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                   </div>
                   <BarChart
                     segments={[
-                      { value: licenseOverview.commercialTitles, color: "var(--xops-brand-primary)" },
-                      { value: licenseOverview.openSourceTitles, color: "#b7b9ff" },
+                      { value: licenseOverview.commercialTitles, color: "var(--xops-chart-1)" },
+                      { value: licenseOverview.openSourceTitles, color: "var(--xops-chart-4)" },
                     ]}
                   />
                   <Legend
@@ -255,13 +259,13 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                         label: "Commercial Software Titles",
                         value: formatCount(licenseOverview.commercialTitles),
                         meta: formatPercent(licenseOverview.commercialTitles, licenseOverview.totalTitles),
-                        color: "var(--xops-brand-primary)",
+                        color: "var(--xops-chart-1)",
                       },
                       {
                         label: "Open Source Software Titles",
                         value: formatCount(licenseOverview.openSourceTitles),
                         meta: formatPercent(licenseOverview.openSourceTitles, licenseOverview.totalTitles),
-                        color: "#b7b9ff",
+                        color: "var(--xops-chart-4)",
                       },
                     ]}
                   />
@@ -274,9 +278,9 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                   </div>
                   <BarChart
                     segments={[
-                      { value: licenseOverview.commercialLicenses, color: "var(--xops-brand-primary)" },
-                      { value: licenseOverview.openSourceLicenses, color: "#b7b9ff" },
-                      { value: licenseOverview.activeTrialLicenses, color: "var(--xops-status-success-solid)" },
+                      { value: licenseOverview.commercialLicenses, color: "var(--xops-chart-1)" },
+                      { value: licenseOverview.openSourceLicenses, color: "var(--xops-chart-4)" },
+                      { value: licenseOverview.activeTrialLicenses, color: "var(--xops-chart-5)" },
                     ]}
                   />
                   <Legend
@@ -284,27 +288,29 @@ export default function OverviewLegacy({ forceAlertsOpen, alertsBoundsRef, showL
                       {
                         label: "Commercial",
                         value: formatCount(licenseOverview.commercialLicenses, { compact: true }),
-                        color: "var(--xops-brand-primary)",
+                        color: "var(--xops-chart-1)",
                       },
                       {
                         label: "Open Source",
                         value: formatCount(licenseOverview.openSourceLicenses, { compact: true }),
-                        color: "#b7b9ff",
+                        color: "var(--xops-chart-4)",
                       },
                       {
                         label: "Active Trial",
                         value: formatCount(licenseOverview.activeTrialLicenses, { compact: true }),
-                        color: "var(--xops-status-success-solid)",
+                        color: "var(--xops-chart-5)",
                       },
                     ]}
                   />
-                  <div className={styles.expiringBanner} data-hotspot="expiring-licenses">
-                    <span>Licenses Expiring (Next 30 Days)</span>
-                    <span>
-                      {formatCount(licenseOverview.expiringSoon, { compact: true })}{" "}
-                      {formatPercent(licenseOverview.expiringSoon, licenseOverview.totalOwned)}
-                    </span>
-                  </div>
+                  {SHOW_EXPIRING_BANNER && (
+                    <div className={styles.expiringBanner} data-hotspot="expiring-licenses">
+                      <span>Licenses Expiring (Next 30 Days)</span>
+                      <span>
+                        {formatCount(licenseOverview.expiringSoon, { compact: true })}{" "}
+                        {formatPercent(licenseOverview.expiringSoon, licenseOverview.totalOwned)}
+                      </span>
+                    </div>
+                  )}
                 </div>
                 </div>
               </div>
