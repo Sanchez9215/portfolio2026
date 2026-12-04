@@ -2,7 +2,8 @@
   display: flex;
   flex-direction: column;
   width: 210px;
-  padding-inline: var(--xops-spacing-8);
+  background-color: var(--xops-surface-page);
+  border-right: var(--xops-border-width-1) solid var(--xops-border-divider);
 }
 
 .logo {
@@ -25,7 +26,6 @@
   padding: var(--xops-spacing-16);
   background: none;
   border: none;
-  border-radius: var(--xops-radius-6);
   cursor: pointer;
   text-align: left;
   text-decoration: none;
@@ -54,7 +54,6 @@
   color: var(--xops-text-secondary);
 }
 
-.itemActive .itemLeft,
 .itemActive .label {
   color: var(--xops-text-selected);
 }
@@ -63,7 +62,7 @@
   font-weight: var(--xops-font-weight-medium);
   font-size: var(--xops-typography-body-14-font-size);
   line-height: var(--xops-typography-body-14-line-height);
-  color: var(--xops-text-secondary);
+  color: var(--xops-text-primary);
   white-space: nowrap;
 }
 
@@ -91,12 +90,11 @@
   font-weight: var(--xops-font-weight-regular);
   font-size: var(--xops-typography-body-14-font-size);
   line-height: var(--xops-typography-body-14-line-height);
-  color: var(--xops-text-secondary);
+  color: var(--xops-text-primary);
   text-decoration: none;
   /* button-variant reset (onNavigate embed mode renders this as a <button>) */
   background: none;
   border: none;
-  border-radius: var(--xops-radius-6);
   cursor: pointer;
   text-align: left;
 }
