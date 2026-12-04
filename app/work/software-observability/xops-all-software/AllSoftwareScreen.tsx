@@ -41,11 +41,10 @@ import {
   terminatedByCostCenter,
   inactiveEmployees,
   terminatedEmployees,
-  totalOverAssignedLicenses,
-  overAssignedProductCount,
 } from "../../../../design-systems/xops/data/metrics";
 import { Banner, BannerEmphasis } from "../../../../design-systems/xops/components/Banner";
 import { Indicator } from "../../../../design-systems/xops/components/Indicator";
+import { MiniTooltip } from "../../../../design-systems/xops/components/MiniTooltip";
 
 // Active Licenses ÷ Assigned Licenses, per the audited Utilization tooltip (Figma 352:28400):
 // Critical ≤74%, Underutilized 75–84%, Healthy ≥85%.
@@ -69,15 +68,30 @@ export const utilizationTooltip: Omit<TooltipProps, "children" | "className"> = 
   calculation: "Active Licenses/Assigned Licenses",
   legend: [
     { status: "danger", label: "Critical", range: "≤74%" },
-    { status: "warning", label: "Underutilized", range: "76-84%" },
+    { status: "warning", label: "Underutilized", range: "75-84%" },
     { status: "success", label: "Healthy", range: "≥85%" },
   ],
 };
 
+export const inactiveCostTooltip: Omit<TooltipProps, "children" | "className"> = {
+  title: "Inactive Cost",
+  description:
+    "The dollar value of assigned licenses with no activity in the last 90 days.",
+  calculation: "Inactive Licenses × Cost per License",
+};
+
+export const unassignedCostTooltip: Omit<TooltipProps, "children" | "className"> = {
+  title: "Unassigned Cost",
+  description:
+    "The dollar value of purchased licenses not assigned to anyone.",
+  calculation: "Unassigned Licenses × Cost per License",
+};
+
 export const opportunityTooltip: Omit<TooltipProps, "children" | "className"> = {
-  title: "Opportunity",
+  title: "Total Unused Cost",
   description:
     "The dollar value of inactive and unassigned licenses, reflecting potential savings through reclamation and inventory optimization.",
+  calculation: "(Inactive + Unassigned Licenses) × Cost per License",
 };
 
 export const assignedTooltip: Omit<TooltipProps, "children" | "className"> = {
@@ -167,7 +181,18 @@ export function formatDate(iso: string) {
   });
 }
 
-export const softwareColumns: Column<ProductSummary>[] = [
+// Every column definition; `softwareColumns` below picks which show, in order.
+const columnDefinitions: Column<ProductSummary>[] = [
+  {
+    key: "inactive",
+    label: "Inactive",
+    width: "auto",
+    align: "right",
+    sortable: true,
+    tooltip: inactiveTooltip,
+    render: (row) =>
+      row.seatBased ? formatCountWithPercent(row.inactive, row.assigned) : EM_DASH,
+  },
   {
     key: "name",
     label: "Software",
@@ -201,12 +226,30 @@ export const softwareColumns: Column<ProductSummary>[] = [
   { key: "category", label: "Category", width: "auto", sortable: true },
   {
     key: "opportunity",
-    label: "Opportunity",
+    label: "Total Unused Cost",
     width: "auto",
     align: "right",
     sortable: true,
     tooltip: opportunityTooltip,
     render: (row) => (row.seatBased ? formatCurrency(row.opportunity) : EM_DASH),
+  },
+  {
+    key: "inactiveWaste",
+    label: "Inactive Cost",
+    width: "auto",
+    align: "right",
+    sortable: true,
+    tooltip: inactiveCostTooltip,
+    render: (row) => (row.seatBased ? formatCurrency(row.inactiveWaste) : EM_DASH),
+  },
+  {
+    key: "unassignedWaste",
+    label: "Unassigned Cost",
+    width: "auto",
+    align: "right",
+    sortable: true,
+    tooltip: unassignedCostTooltip,
+    render: (row) => (row.seatBased ? formatCurrency(row.unassignedWaste) : EM_DASH),
   },
   {
     key: "assigned",
@@ -254,19 +297,11 @@ export const softwareColumns: Column<ProductSummary>[] = [
     label: "Renewal",
     width: "auto",
     sortable: true,
+    // The date shows on hover, keeping the column to the countdown tag.
     render: (row) => (
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--xops-spacing-8)" }}>
-        <span
-          style={{
-            width: "12ch",
-            textAlign: "right",
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
-          {formatDate(row.renewalDate)}
-        </span>
+      <MiniTooltip label={formatDate(row.renewalDate)} placement="top">
         <Tag status={renewalStatus(row.renewalDays)}>{formatRenewalDuration(row.renewalDays)}</Tag>
-      </div>
+      </MiniTooltip>
     ),
   },
   {
@@ -279,13 +314,34 @@ export const softwareColumns: Column<ProductSummary>[] = [
   },
   {
     key: "purchased",
-    label: "Licenses Purchased",
+    label: "Purchased",
     width: "auto",
     align: "right",
     sortable: true,
     render: (row) => (row.seatBased ? formatCount(row.purchased) : EM_DASH),
   },
 ];
+
+// Reads as: who charges you → by when → owned, handed out, unused, the resulting
+// rate → what's reclaimable, what else is wasted, against what's paid.
+// Category is hidden (definition kept).
+const COLUMN_ORDER = [
+  "name",
+  "reseller",
+  "renewalDate",
+  "purchased",
+  "assigned",
+  "inactive",
+  "utilization",
+  "inactiveWaste",
+  "unassignedWaste",
+  "opportunity",
+  "totalSpend",
+];
+
+export const softwareColumns: Column<ProductSummary>[] = COLUMN_ORDER.map(
+  (key) => columnDefinitions.find((column) => column.key === key)!,
+);
 
 const regionOptions: FilterTabOption[] = [
   { value: "global", label: "Global" },
@@ -317,22 +373,23 @@ export function AllSoftwareScreen({
   embedded?: boolean;
 }) {
   const ds = useMemo(() => getDataset(), []);
-  // Default view: ranked by Opportunity (dollars recoverable), descending — the
-  // standard SAM triage order. Non-seat-based rows (opportunity is not meaningful,
+  // Default view: ranked by Inactive Cost (dollars reclaimable), descending — the
+  // standard SAM triage order. Non-seat-based rows (cost is not meaningful,
   // rendered "—") sort after all seat-based rows rather than by their raw number.
   const summaries = useMemo(() => {
-    return [...productSummaries(ds)].sort((a, b) => {
+    // SaaS focus: perpetual titles are left out of this view.
+    return productSummaries(ds).filter((row) => row.licenseModel !== "perpetual").sort((a, b) => {
       if (a.seatBased !== b.seatBased) return a.seatBased ? -1 : 1;
       if (!a.seatBased) return 0;
-      return b.opportunity - a.opportunity;
+      return b.inactiveWaste - a.inactiveWaste;
     });
   }, [ds]);
 
-  const overAssignedTotal = useMemo(() => totalOverAssignedLicenses(ds), [ds]);
-  const overAssignedProducts = useMemo(() => overAssignedProductCount(ds), [ds]);
+  const overAssignedTotal = summaries.reduce((sum, row) => sum + row.excessAssigned, 0);
+  const overAssignedProducts = summaries.filter((row) => row.excessAssigned > 0).length;
 
   const [region, setRegion] = useState("global");
-  const [sortKey, setSortKey] = useState<string | undefined>("opportunity");
+  const [sortKey, setSortKey] = useState<string | undefined>("inactiveWaste");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const [selectedRowId, setSelectedRowId] = useState<string | undefined>(undefined);
   const [profileOpen, setProfileOpen] = useState(false);

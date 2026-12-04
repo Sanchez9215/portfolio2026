@@ -123,7 +123,7 @@ const utilizationTooltip: Omit<TooltipProps, "children" | "className"> = {
   calculation: "Active Licenses/Assigned Licenses",
   legend: [
     { status: "danger", label: "Critical", range: "≤74%" },
-    { status: "warning", label: "Underutilized", range: "76-84%" },
+    { status: "warning", label: "Underutilized", range: "75-84%" },
     { status: "success", label: "Healthy", range: "≥85%" },
   ],
 };
@@ -152,10 +152,28 @@ const inactiveTooltip: Omit<TooltipProps, "children" | "className"> = {
     "Assigned licenses that have recorded zero user activity within the last 90 days, making them primary targets for cost-saving reclamation.",
 };
 
+const inactiveCostTooltip: Omit<TooltipProps, "children" | "className"> = {
+  title: "Inactive Cost",
+  description:
+    "The dollar value of assigned licenses with no activity in the last 90 days.",
+  calculation: "Inactive Licenses × Cost per License",
+};
+
+const unassignedCostTooltip: Omit<TooltipProps, "children" | "className"> = {
+  title: "Unassigned Cost",
+  description:
+    "The dollar value of purchased licenses not assigned to anyone.",
+  calculation: "Unassigned Licenses × Cost per License",
+};
+
+// All three hide together when `showOpportunity` is off.
+const COST_COLUMN_KEYS = ["opportunity", "inactiveWaste", "unassignedWaste"];
+
 const opportunityTooltip: Omit<TooltipProps, "children" | "className"> = {
-  title: "Opportunity",
+  title: "Total Unused Cost",
   description:
     "The dollar value of inactive and unassigned licenses, reflecting potential savings through reclamation and inventory optimization.",
+  calculation: "(Inactive + Unassigned Licenses) × Cost per License",
 };
 
 const inEvaluationTooltip: Omit<TooltipProps, "children" | "className"> = {
@@ -290,15 +308,33 @@ const makeEnterpriseColumns = (
     },
     {
       key: "opportunity",
-      label: "Opportunity",
+      label: "Total Unused Cost",
       width: "auto",
       align: "right",
       sortable: true,
       tooltip: opportunityTooltip,
       render: (row) => formatCurrency(row.opportunity),
     },
+    {
+      key: "inactiveWaste",
+      label: "Inactive Cost",
+      width: "auto",
+      align: "right",
+      sortable: true,
+      tooltip: inactiveCostTooltip,
+      render: (row) => formatCurrency(row.inactiveWaste),
+    },
+    {
+      key: "unassignedWaste",
+      label: "Unassigned Cost",
+      width: "auto",
+      align: "right",
+      sortable: true,
+      tooltip: unassignedCostTooltip,
+      render: (row) => formatCurrency(row.unassignedWaste),
+    },
   ];
-  return columns.filter((column) => showOpportunity || column.key !== "opportunity");
+  return columns.filter((column) => showOpportunity || !COST_COLUMN_KEYS.includes(column.key));
 };
 
 // ---------------------------------------------------------------------------
@@ -652,12 +688,30 @@ const makeOperationalColumns = (
     },
     {
       key: "opportunity",
-      label: "Opportunity",
+      label: "Total Unused Cost",
       width: "auto",
       align: "right",
       sortable: true,
       tooltip: opportunityTooltip,
       render: (row) => `${formatCurrency(row.opportunity)}/Year`,
+    },
+    {
+      key: "inactiveWaste",
+      label: "Inactive Cost",
+      width: "auto",
+      align: "right",
+      sortable: true,
+      tooltip: inactiveCostTooltip,
+      render: (row) => `${formatCurrency(row.inactiveWaste)}/Year`,
+    },
+    {
+      key: "unassignedWaste",
+      label: "Unassigned Cost",
+      width: "auto",
+      align: "right",
+      sortable: true,
+      tooltip: unassignedCostTooltip,
+      render: (row) => `${formatCurrency(row.unassignedWaste)}/Year`,
     },
     {
       key: "contractExpirationDate",
@@ -668,7 +722,7 @@ const makeOperationalColumns = (
       render: (row) => formatDate(row.contractExpirationDate),
     },
   ];
-  return columns.filter((column) => showOpportunity || column.key !== "opportunity");
+  return columns.filter((column) => showOpportunity || !COST_COLUMN_KEYS.includes(column.key));
 };
 
 const makeRenewalColumns = (
@@ -748,12 +802,30 @@ const makeRenewalColumns = (
     },
     {
       key: "opportunity",
-      label: "Opportunity",
+      label: "Total Unused Cost",
       width: "auto",
       align: "right",
       sortable: true,
       tooltip: opportunityTooltip,
       render: (row) => `${formatCurrency(row.opportunity)}/Year`,
+    },
+    {
+      key: "inactiveWaste",
+      label: "Inactive Cost",
+      width: "auto",
+      align: "right",
+      sortable: true,
+      tooltip: inactiveCostTooltip,
+      render: (row) => `${formatCurrency(row.inactiveWaste)}/Year`,
+    },
+    {
+      key: "unassignedWaste",
+      label: "Unassigned Cost",
+      width: "auto",
+      align: "right",
+      sortable: true,
+      tooltip: unassignedCostTooltip,
+      render: (row) => `${formatCurrency(row.unassignedWaste)}/Year`,
     },
     {
       key: "noticePeriodDeadline",
@@ -779,7 +851,7 @@ const makeRenewalColumns = (
       render: (row) => formatCurrency(row.estimatedRenewalValue),
     },
   ];
-  return columns.filter((column) => showOpportunity || column.key !== "opportunity");
+  return columns.filter((column) => showOpportunity || !COST_COLUMN_KEYS.includes(column.key));
 };
 
 // Named screen component. `onNavigate` is only supplied when rendered inside the
@@ -811,7 +883,7 @@ export function OverviewScreen({
   /** Table overflow scroll-fade gradient. Off in the Prototype 02 embed to match the
    *  legacy Overview — a bordered container with columns hard cut-off, no overlay. */
   showScrollFade?: boolean;
-  /** Include the Opportunity column on the Enterprise, Operational, and Renewal tables. */
+  /** Include the Unused, Inactive and Unassigned Cost columns on the Enterprise, Operational, and Renewal tables. */
   showOpportunity?: boolean;
   /** When defined, the License Utilization legend gains an Inactive info tooltip;
    *  `true` forces it open (the inactivity-threshold hotspot). Undefined on the

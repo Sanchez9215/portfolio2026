@@ -151,10 +151,10 @@ const OverviewSpendLifecycleEmbed = dynamic(
 //   () =>
 //     import("@/components/case-studies/software-observability/RowAnatomyHotspots"),
 // ); — replaced by RowAnatomyMap (the table close-up in section.all-software-view)
-const RowAnatomyMap = dynamic(
-  () =>
-    import("@/components/case-studies/software-observability/RowAnatomyMap"),
-);
+// const RowAnatomyMap = dynamic(
+//   () =>
+//     import("@/components/case-studies/software-observability/RowAnatomyMap"),
+// ); — table close-up frame hidden for now
 // const QuestionsRolesPrism = dynamic(
 //   () =>
 //     import("@/components/case-studies/software-observability/QuestionsRolesPrism"),
@@ -204,10 +204,10 @@ const CORE_VALUE_STEPS: {
   },
   {
     label: "Surface Financial Impact",
-    body: "Identify the software with the highest financial reclamation opportunity before renewal.",
+    body: "Identify the software with the highest total unused cost before renewal.",
     card: {
-      title: "Inactive Licenses X Seat Price",
-      columns: ["Opportunity", "Inactive Licenses"],
+      title: "Unused Licenses X Seat Price",
+      columns: ["Total Unused Cost", "Inactive Licenses"],
       rows: [
         { cells: ["$278,104", "1,700"] },
         { cells: ["$214,338", "298"] },
@@ -1139,7 +1139,7 @@ export default function SoftwareObservabilityPage() {
               actionable.
             </Block>
             <Block size="lg" className={styles.contextBody}>
-              The final design sorted software by savings opportunity, and
+              The final design sorted software by inactive cost, and
               flagged renewal along with usage statuses, so priorities are clear
               at a glance.
             </Block>
@@ -1164,11 +1164,13 @@ export default function SoftwareObservabilityPage() {
               </p>
             </div>
           </div>
+          {/* Table close-up frame, hidden for now, not deleted:
           <AnatomyFrame data-table-anatomy-frame>
             <LazyMount>
               <RowAnatomyMap />
             </LazyMount>
           </AnatomyFrame>
+          */}
           <AnatomyTooltipsRow data-table-anatomy-notes />
           {/* <PageCenterLine endAbove="[data-prototype-tabs]" /> — the line above the tab row, hidden for now, not deleted */}
           {/* <PageCenterLine startBelow="[data-all-software-embed]" /> — the line below the embed, hidden for now, not deleted */}
@@ -1694,7 +1696,7 @@ export default function SoftwareObservabilityPage() {
               <LabelBlock
                 size="display"
                 label="Software Profiles: Final Design"
-                body="The final design led with financial opportunity, guiding users through license ownership and utilization. Clear hierarchy and data grouping reduced cognitive load, for faster, more confident decision-making."
+                body="The final design led with total unused cost, guiding users through license ownership and utilization. Clear hierarchy and data grouping reduced cognitive load, for faster, more confident decision-making."
               />
             </Section>
           </>
@@ -1962,7 +1964,7 @@ export default function SoftwareObservabilityPage() {
                   <Block size="md" color="tertiary">
                     Delivered. Inactive license distribution and reclamation
                     workflows translated utilization data into
-                    dollar-denominated opportunities, giving enterprise
+                    dollar figures, giving enterprise
                     customers like Broadcom the intelligence to act on unused
                     licenses at scale.
                   </Block>

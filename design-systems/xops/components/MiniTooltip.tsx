@@ -6,13 +6,15 @@ export type MiniTooltipProps = {
   label: string;
   children: ReactNode;
   className?: string;
+  /** "bottom" (default): below, left-aligned. "top": above, centred on the trigger. */
+  placement?: "top" | "bottom";
 };
 
 // Single-line hover hint — lighter than Tooltip (no icon/footer/rich content).
 // Reusable anywhere a short "what does this control do" hint is needed.
 const GAP = 4;
 
-export function MiniTooltip({ label, children, className }: MiniTooltipProps) {
+export function MiniTooltip({ label, children, className, placement = "bottom" }: MiniTooltipProps) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
@@ -20,8 +22,12 @@ export function MiniTooltip({ label, children, className }: MiniTooltipProps) {
   useEffect(() => {
     if (!open || !triggerRef.current) return;
     const rect = triggerRef.current.getBoundingClientRect();
-    setPosition({ top: rect.bottom + GAP, left: rect.left });
-  }, [open]);
+    setPosition(
+      placement === "top"
+        ? { top: rect.top - GAP, left: rect.left + rect.width / 2 }
+        : { top: rect.bottom + GAP, left: rect.left },
+    );
+  }, [open, placement]);
 
   return (
     <span
@@ -38,7 +44,7 @@ export function MiniTooltip({ label, children, className }: MiniTooltipProps) {
         createPortal(
           <span
             role="tooltip"
-            className={styles.bubble}
+            className={[styles.bubble, placement === "top" && styles.top].filter(Boolean).join(" ")}
             style={{ top: position.top, left: position.left }}
           >
             {label}

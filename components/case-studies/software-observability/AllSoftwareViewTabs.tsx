@@ -145,9 +145,8 @@ const RIGHT_TOOLTIPS: ColumnTooltip[][] = [
 
 // The Final Design tab's tooltips, from the Table Anatomy copy. Targets are
 // scoped to the final frame; column numbers are softwareColumns' (1 Software,
-// 2 Vendor, 3 Category, 4 Opportunity, 5 Assigned, 6 Utilization, 7 Renewal,
-// 8 Total Spend, 9 Licenses Purchased). Placement is a first pass — tune
-// in-browser.
+// 2 Vendor, 3 Renewal, 7 Utilization, 10 Total Unused Cost).
+// Placement is a first pass — tune in-browser.
 const FINAL = "[data-final-frame]";
 
 // Marker centred on a header cell's top border, at the middle of its label.
@@ -182,44 +181,35 @@ const FINAL_LEFT_TOOLTIPS: ColumnTooltip[][] = [
       target: `${FINAL} tbody tr:first-child td:nth-child(1) > div > :first-child`,
       anchor: "left",
     },
-    {
-      id: "final-category",
-      title: "Category",
-      question:
-        "Category gives clarity as to what the tool does, reducing interpretation effort and helping identify redundant software.",
-      // The left side of the Category header label.
-      target: `${FINAL} th:nth-child(3) [class*="headerLabelGroup"]`,
-      anchor: "left",
-    },
   ],
 ];
 
 const FINAL_RIGHT_TOOLTIPS: ColumnTooltip[][] = [
   [
     {
-      id: "final-opportunity",
-      title: "Opportunity",
-      question:
-        'Introducing a monetary "opportunity" value turned low usage into clear business impact, helping teams quickly understand where savings exist.',
-      target: `${FINAL} th:nth-child(4)`,
-      anchor: "center",
-      resolveTarget: headerTopEdge(4),
-    },
-    {
       id: "final-utilization-tag",
       title: "Utilization Tag",
       question:
         "Color-coded tags made usage status instantly scannable, without requiring interpretation of raw numbers.",
-      target: `${FINAL} th:nth-child(6)`,
+      target: `${FINAL} th:nth-child(7)`,
       anchor: "center",
-      resolveTarget: headerTopEdge(6),
+      resolveTarget: headerTopEdge(7),
+    },
+    {
+      id: "final-opportunity",
+      title: "Total Unused Cost",
+      question:
+        'Putting a dollar value on unused licenses turned low usage into clear business impact, helping teams quickly understand where savings exist.',
+      target: `${FINAL} th:nth-child(10)`,
+      anchor: "center",
+      resolveTarget: headerTopEdge(10),
     },
     {
       id: "final-renewal",
-      title: "Renewal Date + Countdown",
+      title: "Renewal Countdown",
       question:
-        "Pairing renewal dates with a countdown provided urgency at a glance, reducing the cognitive load of mentally calculating proximity.",
-      target: `${FINAL} th:nth-child(7)`,
+        "A countdown shows urgency at a glance, with the full date on hover.",
+      target: `${FINAL} th:nth-child(3)`,
       anchor: "center",
     },
   ],

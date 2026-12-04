@@ -84,7 +84,7 @@ A second, separate use of `AnnotationConnectorHotspot`: not the scroll-driven As
 - **Counts gained a % of Licenses Purchased** (Assigned/Inactive/Active etc.) — the baseline, so each number has scale.
 - **Opportunity = seat price × inactive licenses** (reclaimable). Chosen because, once integration work started, we didn't know how much financial data we'd get or how complete it was.
 - **MVP scope cut to SaaS only** (where most spend is). Open Source + Perpetual tabs stay visible for marketing only, disabled at launch.
-- **Timeline note: the SaaS-only scope and the Opportunity calculation came AFTER Profile Prototype 1 was finished** — don't present them as part of the original Overview P2 thinking.
+- **Timeline note (SaaS-only timing superseded — see "Wrap-up: storyline review" → Answered A): the SaaS-only scope and the Opportunity calculation came AFTER Profile Prototype 1 was finished** — don't present them as part of the original Overview P2 thinking.
 - **Compliance scope cut: only over-assignment** — other non-compliance types' data would be hard to get; over-assignment is the one we'd have visibility into. Like SaaS-only and Opportunity, this happened LATER in the project, once integration work started — it is NOT Overview P2 thinking, so don't apply it to the Overview P1/P2 embeds or their compliance copy; it belongs to the later part of the story.
 - Org context + Total Spend were dropped from P2 stage tables then restored (expert lens: Opportunity/Estimated Renewal Value need spend as denominator; B.U Owner routes who acts). Category kept.
 
@@ -143,6 +143,80 @@ Story facts from the user's own brain dumps — source material for copy, not co
 **Why reclaim lives on the profile tabs:** it's the most natural starting point — no moving to other pages or away from the insight that prompts action; as few steps between seeing waste and acting as possible. **Financial parked, reworded:** data scattered across unstructured sources (emails, purchase orders), so any financial view would be incomplete and an incomplete picture can mislead. **Approval workflow:** a natural step between reclaim and full automation, cut for timeline; ship fast to fix fast and deliver more value on the next run. **Copy split (confirmed):** the "system of record across every domain" purpose belongs in the Software Profile intro; Unifying Systems introduces only the relationship layer (the other half of profiles) and why a complete set of relationships matters to SAM teams. Don't mention "carving out" in section copy — tie to focusing efforts instead. Don't name Slack. Intro timeline "Q2 2025" confirmed accurate.
 
 **Beat 20 (Unifying Systems) rewrite — confirmed: TWO sections** (Unifying Systems, Setting a Blueprint). A tie into the new Inactive License Distribution intro is needed — the department payoff lives there, not here. Open: exact tie wording.
+
+**Wrap-up story points (user brain dump, confirmed facts — placement still open):** the online version stays concise (no Parallel Prototyping deep-dive; AI-assisted workflow at most a very short mention).
+1. **Financial descoped → Opportunity.** Contracts, history, policies, terms and exact spend/prices couldn't be fully obtained. Removing financial data entirely would have stripped the monetary dimension, so I met the Director of Product: price per seat × inactive licenses (90+ days no activity). Everything is based on this.
+2. **Data coverage cut to Microsoft + ServiceNow.** Near the end of Profile designs: Flexera and Zscaler data would be missing (add both logos near Data Limitations; ServiceNow logo also missing). Data must move bronze → silver → gold (user's understanding: clean + accurate; not a Data Ops expert). Only Microsoft and ServiceNow covered: customers used them, value held, a large share of spend sits there (esp. Microsoft). Blocked the wider portfolio view; designs were made for all software types, so other sources = plug-and-go with some adjustments. This is what shipped.
+3. **Overview revisit.** After All Software's final design introduced tags/status/decision-making, the Overview got the same; late in final reviews, items were removed from Overview to make room for the Insights view. User wants one sentence; wants suggestions.
+4. **Publisher logos (maybe).** Engineers pushed back (worried about the source). No library found; scoped ~30 logos (covers ~80–90% of F500 publishers) + an empty-state design; plan to add logos by popularity of logo-less products with an engineer's help. Eased engineering's concern, made software easier to find. User unsure whether to include.
+
+### Wrap-up: storyline review (current state — start from progress.md's "PICK UP HERE" entry)
+
+**Session goal (user's words):** wrap up the whole case study. (1) Introduce the missing important points and tie sections together so they bridge smoothly and rationally, reviewed through a product design recruiter / hiring manager lens; the storyline must be sane and impactful. (2) Then add the final slides (repeat impact points, reflection, next steps). (3) Then an overall case study sanity / storyline check. Once points are identified, refine copy to be concise. Delete unused things once we finish.
+
+**User clarifications on the brain dump above**
+- Bronze/silver/gold and "in my head" were context for the agent, never page copy.
+- Point 3 is two separate moments: tags carried back to the Overview (after All Software's final design; one sentence at the end of All Software View) and the Insights cut (final reviews; stays in Overview Revisit at the end).
+- Publisher logos: user said "ok" to the assessment (good engineering-partnership story, first thing to cut): one sentence in All Software View if length allows.
+- **Focusing the MVP should be only requirements ("what we need" for this version).** Then design work; "how far can we go" belongs in Scoping the Flow; the Core Value Workflow is the concept that comes out of it. The financial opportunity calculation still needs a home (user asked for help).
+
+**Root cause found:** the page runs in time order until Overview Prototype 2, then switches to screen by screen (each screen's final design included), so later pivots appear before the reader learns they happened.
+
+**Timeline problems**
+
+| # | Where | What doesn't fit | Proposed fix |
+|---|---|---|---|
+| 1 | Focusing the MVP (`priorityItems.ts`) | Solutions listed as requirements: seat price formula, status tags, department breakdown, renewal countdown, offboarding reclaim | State needs only |
+| 2 | Focusing the MVP | Later limitations: contract terms, compliance narrowed to over-assignment | Move to the pivot beat |
+| 3 | Focusing the MVP + Overview P2 intro | "SaaS only" appears, but this file says that scope came after Profile Prototype 1 | Question A |
+| 4 | Core Value Workflow | Shows the formula and departments before either is discovered | Move after Scoping the Flow |
+| 5 | All Software View | "Savings opportunity" appears unexplained | Pivot beat just before it |
+| 6 | Lifecycle Timeline Prototype 1 | "Focus on our core value flow" would point ahead once the flow moves | Reword to "reclamation" |
+| 7 | Overview Revisit | Says "Early Software Insights discussions"; the cut came at final reviews | Fix wording |
+| 8 | Core Value Workflow + Inactive License Distribution | Once adjacent, both say waste concentrates in departments | Trim one |
+| 9 | Overview P2 | Compliance "root cause" later narrowed to over-assignment, unexplained | Explain in pivot beat or "what shipped" |
+
+**New section: scope + dollar value (proposed, between Overview Prototype 2 and All Software View).** Draft copy, not approved: "Partway through profile design, we learned we couldn't get reliable contract or full financial data. Dropping financials would have stripped out the value, so our Director of Product and I settled on total waste: price per seat × inactive and unassigned licenses." The SaaS-only cut is now proposed for this same section (timing words in the draft still need to cover both).
+
+**Proposed order from the MVP on (walked through step by step; not yet explicitly approved)**
+1. Focusing the MVP (needs only): turns research into what this version must do, so each solution can appear later as worked out.
+2. Overview Prototype 2: answers those needs, license model breakdown as focal point; sets up the next beat.
+3. NEW scope + dollar value: what changed, before the reader sees designs built on it.
+4. All Software View: first use of the dollar value to rank software; ends with the tags-carried-back sentence.
+5. Software Profile, Lifecycle Timeline, Unifying Systems: which software → why → history → relationships.
+6. Scoping the Flow: how far the product can act on its own; why end-to-end reclaim was left out.
+7. Core Value Workflow: what remains after the cut (find waste, value it, narrow to who holds it).
+8. Inactive License Distribution: delivers the narrowing step.
+9. NEW what shipped (Microsoft + ServiceNow): the outcome after the full design.
+10. Overview Revisit, Final Experience, closing: back to the start to show the change, then try it.
+
+Data Limitations: add Zscaler + ServiceNow logos as expected sources, which "what shipped" pays off.
+
+**Answered**
+- **A.** SaaS-only came after Overview Prototype 2 (assumed "Overview"): license-model tabs designed, reviewed, scoped out.
+- **B.** Money terms and table decisions: see `DECISIONS.md` (supersedes "price × inactive" in the brain dump above).
+- **C.** Mountain keeps the faded "later" items, worded as needs.
+
+**All Software table + Table Close-Up (confirmed; build state in progress.md's "PICK UP HERE", rationale in `DECISIONS.md`)**
+- Columns: Software, Vendor, Renewal, Purchased, Assigned, Inactive (count + % of Assigned), Utilization, Inactive Cost, Unassigned Cost, Total Unused Cost, Total Spend. Sorted by Inactive Cost. Category hidden; perpetual titles left out.
+- Renewal: countdown tag, full date on hover. Presented as what shipped.
+- "Total Unused Cost" is the term on every screen; the old prototype keeps "Underutilized License Cost".
+- Table Close-Up: headline + tooltip cards only (table frame hidden), cards in column order.
+- To do: change the tooltip content to only reflect tooltips (user's note; scope to confirm).
+
+**Still open from the first review** (not re-answered)
+- Two Track Validation / cross-functional collaboration is hidden; only trace is one line in Blindspots.
+- AI-assisted flow: already in Working Backwards + Data Limitations copy; proposed one Reflection card, nothing more mid-page (Parallel Prototyping stays out).
+- Software Profile lacks the "system of record" intro idea; jump from All Software is abrupt.
+- Design System Refinements hidden: no design-system/scale story.
+- Final Experience needs one framing sentence.
+- Unifying Systems' Financial "Descoped" card: keep as is, or point to the new beat?
+- Compliance copy vs screen mismatch (see Notes the user flagged, above).
+- Closing: proposed Impact (outcomes first) → Reflection → Next Steps; confirm whether a separate "repeat impact" recap is wanted. Existing versions are hidden behind `SHOW_CUT_SECTIONS`; the page currently ends on the Final Experience embed.
+- Goal cards depend on hidden Insights & Goals / Defining Success: recommended rewriting Impact so it doesn't need them.
+- User to supply: velocity, Broadcom number, the metric cut between Prototype 1 and 2, $45M sourcing (this file says Zylo $19.8M).
+
+**Not checked:** rendered screens and text inside images (review covered live page copy and most tooltip/diagram text). Component registry, tokens and `section-builder` skill not read yet — read before building.
 
 ## Layer Inspect (hero embed mechanic, beat 1)
 

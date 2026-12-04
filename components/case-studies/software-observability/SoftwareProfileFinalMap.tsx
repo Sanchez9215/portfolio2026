@@ -68,15 +68,15 @@ export const FINAL_PROFILE_HOTSPOTS: AnnotationHotspotData[] = [
     ...NO_INSIGHT,
     targetId: "opportunity-summary",
     flip: true,
-    title: "Opportunity-First Framing",
-    body: "Leading with the opportunity banner allows teams to immediately understand savings potential before analyzing usage details.",
+    title: "Cost-First Framing",
+    body: "Leading with the total unused cost banner allows teams to immediately understand savings potential before analyzing usage details.",
   },
   {
     ...NO_INSIGHT,
     targetId: "opportunity-breakdown",
     flipVertical: true,
-    title: "Opportunity Breakdown",
-    body: "Splits opportunity into inactive and unassigned licenses, clarifying which savings come from reclamation and which point to over-purchasing or operational inefficiencies.",
+    title: "Cost Breakdown",
+    body: "Splits total unused cost into inactive and unassigned licenses, clarifying which savings come from reclamation and which point to over-purchasing or operational inefficiencies.",
   },
   {
     ...NO_INSIGHT,
@@ -104,8 +104,8 @@ export const FINAL_PROFILE_HOTSPOTS: AnnotationHotspotData[] = [
     targetId: "reclaimable-total",
     flip: true,
     flipVertical: true,
-    title: "Explicit Reclaimable Total",
-    body: "Explicitly labeling unused licenses (inactive + unassigned) removes mental math and gives teams a clear, defensible target for reclamation or contract renegotiation.",
+    title: "Explicit Unused Licenses",
+    body: "Labeling unused licenses (inactive + unassigned) removes mental math and gives teams a clear target: reclaim the inactive, reassign or stop buying the unassigned.",
   },
 ];
 

@@ -145,9 +145,21 @@ export function EmployeeBreakdownView({
 
       <div className={styles.summaryTiles}>
         <Stat
-          label="Opportunity"
+          label={mode === "inactive" ? "Inactive Cost" : "Terminated Cost"}
           value={opportunityValue}
-          tooltip={opportunityTooltip}
+          tooltip={
+            mode === "inactive"
+              ? {
+                  title: "Inactive Cost",
+                  description: "The dollar value of assigned licenses with no activity in the last 90 days.",
+                  calculation: "Inactive Licenses × Cost per License",
+                }
+              : {
+                  title: "Terminated Cost",
+                  description: "The dollar value of licenses still assigned to terminated employees.",
+                  calculation: "Terminated Employees' Licenses × Cost per License",
+                }
+          }
           surface="magic"
           magicScale={0.5}
         />

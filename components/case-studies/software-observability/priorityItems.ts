@@ -6,7 +6,7 @@ export type PriorityItem = { title: string; body: string; level: number; opacity
 
 export const PRIORITY_ITEMS: PriorityItem[] = [
   { title: "SaaS only", level: 0.88, opacity: 1, body: "Cloud subscriptions hold most of the spend, so Phase 1 starts there." },
-  { title: "Underused license cost", level: 0.8, opacity: 1, body: "Seat price × inactive licenses puts a dollar figure on what can be reclaimed." },
+  { title: "Total unused cost", level: 0.8, opacity: 1, body: "Seat price × inactive and unassigned licenses puts a dollar figure on total waste." },
   { title: "Utilization status", level: 0.72, opacity: 1, body: "Inactive, unassigned and active licenses become clear status tags." },
   { title: "Inactive distribution", level: 0.64, opacity: 1, body: "Waste by department and cost center, down to the people holding the licenses." },
   { title: "Offboarding reclaim", level: 0.57, opacity: 1, body: "Licenses still assigned to former employees are the quickest wins." },

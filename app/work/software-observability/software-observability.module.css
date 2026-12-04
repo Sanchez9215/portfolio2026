@@ -1816,11 +1816,6 @@ section.allSoftwarePrototype {
   margin-bottom: 0;
 }
 
-/* The framed tooltips sit 32px below the table close-up frame, in one row. */
-.allSoftwarePrototype > [data-table-anatomy-notes] {
-  margin-top: var(--spacing-xl);
-}
-
 /* Each Prototype 01 tooltip column has a single group, which the shared tooltip
    styles centre vertically; here it sits at the top of the column instead. */
 .allSoftwarePrototype [data-tooltip-col] > [class*="tooltipGroup"]:only-child {

@@ -18,3 +18,8 @@
   border-radius: var(--xops-radius-6);
   pointer-events: none;
 }
+
+/* Positioned at the trigger's top centre; pull the bubble up and across onto it. */
+.top {
+  transform: translate(-50%, -100%);
+}

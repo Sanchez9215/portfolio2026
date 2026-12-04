@@ -28,12 +28,12 @@ const BASE_NATIVE_WIDTH = 1440;
 
 // Five rows that show the range of states: one over-assigned, one with a
 // critical renewal (≤30 days), one healthy (≥85% utilization, comfortable
-// renewal), one underutilized (76-84%, renewal 31-180 days) and one critical
+// renewal), one underutilized (75-84%, renewal 31-180 days) and one critical
 // utilization (≤74%). Each is a different title; if the data has no match for a slot, the
 // next unused seat-based row fills it. The rows are then ranked by Opportunity,
 // highest first, with that column showing the sort — All Software's default order.
 function pickRows(all: ProductSummary[]): ProductSummary[] {
-  const seat = all.filter((r) => r.seatBased);
+  const seat = all.filter((r) => r.seatBased && r.licenseModel !== "perpetual");
   const picked: ProductSummary[] = [];
   const take = (match: (r: ProductSummary) => boolean) => {
     const row =
@@ -55,8 +55,8 @@ function pickRows(all: ProductSummary[]): ProductSummary[] {
       r.excessAssigned === 0,
   );
   take((r) => r.utilization <= 74 && r.excessAssigned === 0);
-  // Ranked the way All Software's default view is: Opportunity, highest first.
-  return picked.sort((a, b) => b.opportunity - a.opportunity);
+  // Ranked the way All Software's default view is: Inactive Cost, highest first.
+  return picked.sort((a, b) => b.inactiveWaste - a.inactiveWaste);
 }
 
 const SPOTLIGHT: AnnotationHotspotData = {
@@ -106,7 +106,7 @@ export default function RowAnatomyMap() {
               columns={softwareColumns}
               data={rows}
               rowKey={(row) => row.sku}
-              sortKey="opportunity"
+              sortKey="inactiveWaste"
               sortDirection="desc"
               scrollFade={false}
               disableVerticalScroll

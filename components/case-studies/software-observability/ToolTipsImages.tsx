@@ -21,7 +21,7 @@ const IMAGES = [
   },
   {
     src: "/images/software-observability/opportunity-tooltip.jpg",
-    caption: "Opportunity Tool Tip",
+    caption: "Total Unused Cost Tool Tip",
   },
   {
     src: "/images/software-observability/renewal-tooltip.jpg",

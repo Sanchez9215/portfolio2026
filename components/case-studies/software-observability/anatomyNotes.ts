@@ -15,16 +15,12 @@ export const ANATOMY_NOTES: AnatomyNote[] = [
     body: "Vendor provides instant procurement context, helping teams link spend, renewals, and contracts without digging through external systems.",
   },
   {
-    title: "Category",
-    body: "Category gives clarity as to what the tool does, reducing interpretation effort and helping identify redundant software.",
-  },
-  {
     title: "Utilization Tag",
     body: "Color-coded tags made usage status instantly scannable, without requiring interpretation of raw numbers.",
   },
   {
-    title: "Opportunity",
-    body: 'Introducing a monetary "opportunity" value turned low usage into clear business impact, helping teams quickly understand where savings exist.',
+    title: "Total Unused Cost",
+    body: 'Putting a dollar value on unused licenses turned low usage into clear business impact, helping teams quickly understand where savings exist.',
   },
   {
     title: "Renewal Date + Countdown",

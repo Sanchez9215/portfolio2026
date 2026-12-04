@@ -9,7 +9,7 @@ import {
 import styles from "./AnatomyTooltipsRow.module.css";
 
 // The table's own header tooltips, in column order, each framed.
-const TOOLTIPS = [opportunityTooltip, utilizationTooltip, renewalTooltip];
+const TOOLTIPS = [renewalTooltip, utilizationTooltip, opportunityTooltip];
 
 export default function AnatomyTooltipsRow(
   props: React.HTMLAttributes<HTMLDivElement>,

@@ -24,7 +24,7 @@ const viewByOptions: DropdownOption[] = [
 
 const metricOptions: ToggleOption<"count" | "opportunity">[] = [
   { value: "count", label: "Count" },
-  { value: "opportunity", label: "Opportunity" },
+  { value: "opportunity", label: "Cost" },
 ];
 
 // Cycled by index — matches RankedBarChart's chart-library color convention (established
@@ -341,7 +341,7 @@ export function SoftwareProfile({
             <div className={styles.summaryCardContent}>
               <div className={styles.summaryCardHeader}>
                 <div className={styles.summaryCardTitleRow}>
-                  <p className={styles.summaryCardTitle}>Opportunity</p>
+                  <p className={styles.summaryCardTitle}>Total Unused Cost</p>
                   <Tooltip {...opportunityTooltip}>
                     <Icon name="InfoCircle" color="var(--xops-text-secondary)" className={styles.summaryCardIcon} />
                   </Tooltip>
@@ -350,13 +350,13 @@ export function SoftwareProfile({
               </div>
               <div className={styles.summaryCardTiles} data-hotspot="opportunity-breakdown">
                 <Stat
-                  label="Inactive Waste"
+                  label="Inactive Cost"
                   value={inactiveWasteAmount}
                   meta={inactiveWastePercent}
                   surface="white"
                 />
                 <Stat
-                  label="Unassigned Waste"
+                  label="Unassigned Cost"
                   value={unassignedWasteAmount}
                   meta={unassignedWastePercent}
                   surface="white"
@@ -448,7 +448,7 @@ export function SoftwareProfile({
                         value: formatSharePercent(department.count, departmentBreakdown),
                       },
                     ],
-                    opportunity: { label: "Opportunity", value: formatCurrency(department.cost, { compact: true }) },
+                    opportunity: { label: "Inactive Cost", value: formatCurrency(department.cost, { compact: true }) },
                     action: {
                       label: "View Inactive Employees",
                       icon: <Icon name="person" color="var(--xops-text-secondary)" />,
@@ -489,7 +489,7 @@ export function SoftwareProfile({
                         value: formatSharePercent(department.count, terminatedEmployeesBreakdown),
                       },
                     ],
-                    opportunity: { label: "Opportunity", value: formatCurrency(department.cost, { compact: true }) },
+                    opportunity: { label: "Terminated Cost", value: formatCurrency(department.cost, { compact: true }) },
                     action: {
                       label: "View Terminated Employees",
                       icon: <Icon name="person" color="var(--xops-text-secondary)" />,

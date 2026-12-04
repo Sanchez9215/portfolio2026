@@ -1,4 +1,4 @@
-/* The real table tooltips (Utilization, Opportunity, Renewal) as static cards,
+/* The real table tooltips (Renewal, Utilization, Total Unused Cost) as static cards,
    each in a dark frame like the prototypes', side by side in one row. */
 .row {
   display: grid;

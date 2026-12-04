@@ -67,7 +67,7 @@ const GOALS = [
   },
   {
     title: "Target unused licenses for recoverable spend.",
-    body: "Translate low utilization into a dollar opportunity, and help teams focus reclamation on the departments and employees with the greatest impact.",
+    body: "Translate low utilization into a dollar cost, and help teams focus reclamation on the departments and employees with the greatest impact.",
   },
 ];
 

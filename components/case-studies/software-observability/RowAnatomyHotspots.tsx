@@ -50,8 +50,8 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: "opportunity",
-    title: "Opportunity",
-    body: 'Introducing a monetary "opportunity" value turned low usage into clear business impact, helping teams quickly understand where savings exist.',
+    title: "Total Unused Cost",
+    body: 'Putting a dollar value on unused licenses turned low usage into clear business impact, helping teams quickly understand where savings exist.',
     targetSelectors: ["th:nth-child(5), td:nth-child(5)"],
     placement: "left-top",
   },

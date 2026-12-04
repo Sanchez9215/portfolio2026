@@ -126,6 +126,26 @@ Format: plain numbered list, `` `section.name` `` only — no inline structure/a
 
 Active mid-build or about-to-build state, keyed by keyword. Multiple sessions may run in parallel — keep one entry per active thread. Remove an entry once its section is complete and folded into `## Built sections`.
 
+### `software-observability` — WRAP-UP: All Software table, then storyline (PICK UP HERE, branch `software-1.3`, uncommitted)
+
+**On pickup:** ask question 1 below, then continue down the list. Ask before changing code.
+
+**Applied last session** (type-checks; the final versions are not all confirmed on screen): `AllSoftwareScreen.tsx` Inactive count + % of Assigned, "Purchased", Renewal third as countdown tag with date on hover (`MiniTooltip` gained `placement="top"`); "Total Unused Cost" everywhere (old prototype excluded); Table Close-Up frame commented out in `page.tsx`, cards reordered, 64px under headline; final-design Renewal callout copy. Seen and OK'd: Renewal position, callout lines.
+
+**Open, in order**
+1. Core Value Workflow → "Surface Financial Impact" card (`CORE_VALUE_STEPS`, `page.tsx`): stays Total Unused Cost, or switch to Inactive Cost (recommended, matches All Software's sort)? A switch changes sentence, column name, formula and sample figures.
+2. Tooltip content — user's note, verbatim: "change the tooltip content to only reflect tooltips." Confirm what it covers before editing.
+3. Check on screen: date tooltip position, 64px gap, longer cost header on Overview tables.
+4. All Software width: columns have never all fit. User said the Software name takes too much space (fixed 240px; 200px proposed, not confirmed). Unassigned Cost drop was recommended, not agreed.
+5. 7 usage-based titles show dashes: keep (recommended) or hide? Unanswered.
+6. Overview table column order (same logic; Renewal stage likely needs the notice deadline before cost).
+7. Visual pass on the earlier session: cost columns + calculation tooltips (All Software, Overview incl. Overview Prototype 2 embed), Profile tiles, drill-down tooltips, Overview Prototype 2 callout alignment.
+8. Storyline: approve order (PLAN.md "Wrap-up: storyline review") → copy, incl. MVP needs-only and the new section → closing slides → full storyline check → delete unused.
+
+**Loose ends:** MVP card body now reads inactive + unassigned (agent wording); "Cost-First Framing" / "Cost Breakdown" titles are agent wording; `work/nexus` copies untouched; registry not updated until reviewed.
+**Delete at wrap-up:** `utilizationOnly` prop (+ its `built-components.md` mention), `ToolTipsImages.tsx`, `RowAnatomyHotspots.tsx`, unused `opportunityTooltip` prop on `EmployeeBreakdownView`. `RowAnatomyMap.tsx` is hidden, not marked for deletion.
+**Earlier:** Inactive License Distribution visual checks 1–4 good. Hero walkthrough need not open the shared product.
+
 ### `software-observability` — Software Profile → Inactive License Distribution pass (branch `software-1.3`, UNREVIEWED, blind — nothing visually confirmed)
 **Tooltips:** per-tab column layout + connector targets in `SoftwareProfilePrototype1Map` (4 question tabs) and `SoftwareProfileDesignMap` (Issues / Final tabs); `ProfileDrawerFrame` + `TooltipColumn` `centerMiddleGroup` (true | "bottom"); `ConnectorLayer` gained `anchor: "boxRight"` and `spanLine` axes `top`/`left`/`right`/`alignTo`. Label targets use structural selectors (renewal icon / Utilization Rate tag via `[class*="labelRow"]`/`valueRow` — fragile).
 **Inactive License Distribution:** intro + the 3 frames are one section (frames in the shared dark `.frame`, labels removed); By Department / By Cost Center show a faded bottom 75% of the Utilization Status card above the distribution (`SoftwareProfile utilizationPeek`, 40% opacity, fade on last 25%); `utilizationOnly` prop is unused.
