@@ -1,0 +1,33 @@
+# Software case study — story facts
+
+Source material for copy, in the user's words. Never cut. Read when writing copy.
+
+Story facts from the user's own brain dumps — source material for copy, not copy itself. Add new dumps here as they come.
+
+**Example product + data rules (confirmed):** every case-study embed shows one product, Microsoft 365 E3 (`CASE_STUDY_SKU`) — not over-assigned, with unassigned seats and a spread of inactive employees. Inactive = 90+ days; seats assigned <90 days ago can't be inactive; inactive days run 91–365, skewed toward 90; never-signed-in seats show days since assigned. "Terminated" stays (matches HR status/field names). The dataset must keep an example of every state (over-assigned, underutilized, critical, healthy, unassigned, terminated holding licenses).
+
+**Profile views (Employee / Device / Financial) — two purposes**
+1. **System of record.** Profiles are asset records (one per domain). To be a true source of truth they hold the asset's identity, ownership and lifecycle state, plus its **relationships to other assets**. Employee and Device views were the entry points to those connections. (Relationships = asset relationships; governance is the separate layer of rules/approvals/audit around them.)
+2. **Reclamation.** Sort by last active + a quick reclaim button. The first take on Inactive License Distribution, and the most concentrated version of the core workflow.
+
+**How the user works:** grab the two ends, place them together, then carve out complexity and limitations, which keeps the work as close to the initial path as possible.
+
+**Reclaim criteria:** 90 days no activity = safe to take; terminated employees = the other immediately safe set.
+
+**Scope adaptation (another one, like SaaS-only / Opportunity / over-assignment-only):** approval workflow was out of scope. Reclamation itself wasn't reachable in this first take, so the reclaim button tested direction only. The goal of this release: get teams to the list of critical employees. Reclamation or full automation came after (or faster). Device relationships were next up because of the timeline.
+
+**Path to final design:** the safe-to-reclaim list (inactive + terminated) is huge, so teams needed to focus it. Department / business unit / cost center narrow it into something actionable, which is how the final design is reached.
+
+**Per-tab roles:** Employee = SAM + IT Ops (licenses still assigned to offboarded staff). Device = IT Ops + SAM (installs with no entitlement, a compliance exposure). Financial = Finance (cost center, contract context).
+
+**What shipped vs. parked:** the profile screens (Lifecycle / Employees / Financial / Devices tabs) are the system of record from the start, never a later pivot: header = identity (name, publisher, category, description), owner cards = ownership, Lifecycle tab = lifecycle state, other tabs = relationships. Reclaim button is on **Employees and Devices** (not Financial). **Financial parked:** the data lives scattered across emails, purchase orders, Slack — needs its own solution (upload documents to assemble the financial picture), a later initiative. **Devices parked:** scanning for devices with the software is its own complex initiative. **Employees focused in** — the first take's table already carries a Department column, which the Inactive License Distribution intro turns into the narrowing step (department / business unit / cost center).
+
+**Why reclaim lives on the profile tabs:** it's the most natural starting point — no moving to other pages or away from the insight that prompts action; as few steps between seeing waste and acting as possible. **Financial parked, reworded:** data scattered across unstructured sources (emails, purchase orders), so any financial view would be incomplete and an incomplete picture can mislead. **Approval workflow:** a natural step between reclaim and full automation, cut for timeline; ship fast to fix fast and deliver more value on the next run. **Copy split (confirmed):** the "system of record across every domain" purpose belongs in the Software Profile intro; Unifying Systems introduces only the relationship layer (the other half of profiles) and why a complete set of relationships matters to SAM teams. Don't mention "carving out" in section copy — tie to focusing efforts instead. Don't name Slack. Intro timeline "Q2 2025" confirmed accurate.
+
+**Beat 20 (Unifying Systems) rewrite — confirmed: TWO sections** (Unifying Systems, Setting a Blueprint). A tie into the new Inactive License Distribution intro is needed — the department payoff lives there, not here. Open: exact tie wording.
+
+**Wrap-up story points (user brain dump, confirmed facts — placement still open):** the online version stays concise (no Parallel Prototyping deep-dive; AI-assisted workflow at most a very short mention).
+1. **Financial descoped → Opportunity.** Contracts, history, policies, terms and exact spend/prices couldn't be fully obtained. Removing financial data entirely would have stripped the monetary dimension, so I met the Director of Product: price per seat × inactive licenses (90+ days no activity). Everything is based on this.
+2. **Data coverage cut to Microsoft + ServiceNow.** Near the end of Profile designs: Flexera and Zscaler data would be missing (add both logos near Data Limitations; ServiceNow logo also missing). Data must move bronze → silver → gold (user's understanding: clean + accurate; not a Data Ops expert). Only Microsoft and ServiceNow covered: customers used them, value held, a large share of spend sits there (esp. Microsoft). Blocked the wider portfolio view; designs were made for all software types, so other sources = plug-and-go with some adjustments. This is what shipped.
+3. **Overview revisit.** After All Software's final design introduced tags/status/decision-making, the Overview got the same; late in final reviews, items were removed from Overview to make room for the Insights view. User wants one sentence; wants suggestions.
+4. **Publisher logos (maybe).** Engineers pushed back (worried about the source). No library found; scoped ~30 logos (covers ~80–90% of F500 publishers) + an empty-state design; plan to add logos by popularity of logo-less products with an engineer's help. Eased engineering's concern, made software easier to find. User unsure whether to include.

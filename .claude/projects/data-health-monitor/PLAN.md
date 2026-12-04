@@ -12,7 +12,7 @@ Real-world basis (from the source case study, `/Users/edgarsanchez/Downloads/New
 
 ## Design system
 
-No separate design system — reuses `design-systems/xops/` (tokens, components) as-is. No fork of `component-builder`.
+No separate design system — reuses `design-systems/xops/` (tokens, components) as-is.
 
 ## Phases
 

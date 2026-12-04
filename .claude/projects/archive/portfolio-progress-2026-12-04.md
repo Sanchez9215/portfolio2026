@@ -134,7 +134,7 @@ Active mid-build or about-to-build state, keyed by keyword. Multiple sessions ma
 
 **Open, in order**
 1. Core Value Workflow → "Surface Financial Impact" card (`CORE_VALUE_STEPS`, `page.tsx`): stays Total Unused Cost, or switch to Inactive Cost (recommended, matches All Software's sort)? A switch changes sentence, column name, formula and sample figures.
-2. Tooltip content — user's note, verbatim: "change the tooltip content to only reflect tooltips." Confirm what it covers before editing.
+2. Tooltip content — user's note, verbatim: "change the tooltip content to only reflect tooltips." Confirm what it covers before editing. Found: Table Close-Up shows a Renewal card, but All Software's Renewal column has no header tooltip (recommended, not agreed: drop that card).
 3. Check on screen: date tooltip position, 64px gap, longer cost header on Overview tables.
 4. All Software width: columns have never all fit. User said the Software name takes too much space (fixed 240px; 200px proposed, not confirmed). Unassigned Cost drop was recommended, not agreed.
 5. 7 usage-based titles show dashes: keep (recommended) or hide? Unanswered.

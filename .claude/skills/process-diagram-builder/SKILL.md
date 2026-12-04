@@ -100,7 +100,7 @@ CSS Grid gives each step its own `grid-row`, but a lone step in its own row leav
 
 ## Steps to build a diagram
 
-1. Read `PLAN.md`'s "Process Diagram / Connector System" section and `DataCertificationTriggers.tsx`/`.module.css` first.
+1. Read `.claude/projects/portfolio/data-health-monitor/PLAN.md`'s "Process Diagram / Connector System" section and `DataCertificationTriggers.tsx`/`.module.css` first.
 2. Identify which anchors are real DOM elements (cards, labels) vs. synthetic (shoulder points, bend points) — only synthetic points are "derived," never a real anchor's position.
 3. Pick the diagram's fixed diagonal angle and confirm it with the user before writing code (this is a concrete design value, not an "obvious default").
 4. Pick the shared gap/length constants' values (`CARD_GAP`, `CONNECTOR_LENGTH`, `BRANCH_HEIGHT`) and confirm each with the user.
