@@ -1,6 +1,7 @@
 import React, { ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./MiniTooltip.module.css";
+import { renderedScale } from "./renderedScale";
 
 export type MiniTooltipProps = {
   label: string;
@@ -16,16 +17,17 @@ const GAP = 4;
 
 export function MiniTooltip({ label, children, className, placement = "bottom" }: MiniTooltipProps) {
   const [open, setOpen] = useState(false);
-  const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
+  const [position, setPosition] = useState<{ top: number; left: number; scale: number } | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!open || !triggerRef.current) return;
     const rect = triggerRef.current.getBoundingClientRect();
+    const scale = renderedScale(triggerRef.current);
     setPosition(
       placement === "top"
-        ? { top: rect.top - GAP, left: rect.left + rect.width / 2 }
-        : { top: rect.bottom + GAP, left: rect.left },
+        ? { top: rect.top - GAP * scale, left: rect.left + rect.width / 2, scale }
+        : { top: rect.bottom + GAP * scale, left: rect.left, scale },
     );
   }, [open, placement]);
 
@@ -45,7 +47,13 @@ export function MiniTooltip({ label, children, className, placement = "bottom" }
           <span
             role="tooltip"
             className={[styles.bubble, placement === "top" && styles.top].filter(Boolean).join(" ")}
-            style={{ top: position.top, left: position.left }}
+            style={
+              {
+                top: position.top,
+                left: position.left,
+                "--mini-tooltip-scale": position.scale,
+              } as React.CSSProperties
+            }
           >
             {label}
           </span>,

@@ -177,6 +177,7 @@ export default function OverviewPrototype2DecisionsMap() {
               showLogos={false}
               showUtilizationTags={false}
               showScrollFade={false}
+              showOpportunity={false}
               lockTableScroll
               initialLifecycleStage="renewal"
             />

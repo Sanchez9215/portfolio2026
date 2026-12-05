@@ -1,0 +1,56 @@
+/* Two equations on shared columns, so their cards line up: equal-width cards
+   with the operators between them. Card surface and typography match
+   FeasibilityDiagram.module.css. */
+.formula {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr) auto);
+  gap: var(--spacing-md);
+}
+
+/* Starts the second equation on a new row. */
+.rowStart {
+  grid-column-start: 1;
+  display: grid;
+}
+
+.card {
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  border: var(--border-card) var(--border-style-default)
+    var(--surface-card-border);
+  background: var(--surface-card);
+}
+
+.card .tag {
+  font-family: var(--font-family-display);
+  font-size: var(--text-label-xs-size);
+  line-height: 20px;
+  letter-spacing: -0.32px;
+  text-transform: uppercase;
+  color: var(--color-grey-700);
+}
+
+.text,
+.symbol {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-xs-size);
+  line-height: var(--text-body-xs-lh);
+  letter-spacing: -0.16px;
+  color: var(--color-grey-50);
+}
+
+/* Operators at 2x the card text. */
+.symbol {
+  align-self: center;
+  font-weight: var(--font-weight-regular);
+  font-size: calc(var(--text-body-xs-size) * 2);
+  line-height: 1;
+  color: var(--text-accent);
+}

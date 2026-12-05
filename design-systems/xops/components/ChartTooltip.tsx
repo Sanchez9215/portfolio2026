@@ -19,6 +19,8 @@ type ChartTooltipBaseProps = {
   // Viewport point the tooltip appears near — e.g. cursor position at hover-enter.
   anchorX: number;
   anchorY: number;
+  /** The chart's rendered scale; the default panel is drawn to match it. */
+  scale?: number;
   className?: string;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
@@ -60,7 +62,7 @@ const GAP = 4;
 type Position = { top: number; left?: number; right?: number };
 
 export function ChartTooltip(props: ChartTooltipProps) {
-  const { color, anchorX, anchorY, className, onMouseEnter, onMouseLeave } = props;
+  const { color, anchorX, anchorY, scale = 1, className, onMouseEnter, onMouseLeave } = props;
   const [position, setPosition] = useState<Position | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   // Event variant only: the panel glides between anchors, but its first placement must not fly in from off-screen.
@@ -89,11 +91,12 @@ export function ChartTooltip(props: ChartTooltipProps) {
       return;
     }
 
-    const fitsAbove = anchorY - GAP - panelHeight >= 0;
-    const overflowsRight = anchorX + PANEL_WIDTH > window.innerWidth - GAP;
+    const gap = GAP * scale;
+    const fitsAbove = anchorY - gap - panelHeight >= 0;
+    const overflowsRight = anchorX + PANEL_WIDTH * scale > window.innerWidth - gap;
 
     setPosition({
-      top: fitsAbove ? anchorY - GAP - panelHeight : anchorY + GAP,
+      top: fitsAbove ? anchorY - gap - panelHeight : anchorY + gap,
       ...(overflowsRight
         ? { right: window.innerWidth - anchorX }
         : { left: anchorX }),
@@ -117,9 +120,14 @@ export function ChartTooltip(props: ChartTooltipProps) {
         // Position glides only after the first placement; opacity always eases.
         transitionProperty: placedBefore.current ? "top, left, opacity" : "opacity",
       }
-    : position
-      ? { top: position.top, left: position.left, right: position.right }
-      : { top: -9999, left: -9999, visibility: "hidden" };
+    : {
+        // Scaled from the corner it is anchored by.
+        transform: `scale(${scale})`,
+        transformOrigin: position?.right !== undefined ? "top right" : "top left",
+        ...(position
+          ? { top: position.top, left: position.left, right: position.right }
+          : { top: -9999, left: -9999, visibility: "hidden" }),
+      };
 
   if (props.variant === "event") {
     return createPortal(

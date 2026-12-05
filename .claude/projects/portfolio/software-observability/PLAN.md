@@ -4,13 +4,11 @@ Facts for copy: `story-facts.md`. Older plans: `earlier-plans.md`. Below, "this 
 
 ## Finish list
 Remove an item once the user approves it.
-1. All Software table and tooltips (`progress.md`, PICK UP HERE)
-2. Approve the story order (below)
-3. Focusing the MVP: needs only
-4. New sections: scope + dollar value; what shipped
-5. Closing: impact, reflection, next steps
-6. Full storyline check
-7. Delete unused pieces
+1. Review of Calculating Cost, All Software closing sentence, Core value Workflow move + older unchecked visuals (`progress.md`)
+2. New section: what shipped
+3. Closing: impact, reflection, next steps
+4. Full storyline check
+5. Delete unused pieces
 
 ## Wrap-up: storyline review (current state — start from progress.md's "PICK UP HERE" entry)
 
@@ -24,7 +22,7 @@ Remove an item once the user approves it.
 
 **Root cause found:** the page runs in time order until Overview Prototype 2, then switches to screen by screen (each screen's final design included), so later pivots appear before the reader learns they happened.
 
-**Timeline problems**
+**Timeline problems** (rows 1–6 applied; 7–9 open, for the full storyline check)
 
 | # | Where | What doesn't fit | Proposed fix |
 |---|---|---|---|
@@ -38,14 +36,14 @@ Remove an item once the user approves it.
 | 8 | Core Value Workflow + Inactive License Distribution | Once adjacent, both say waste concentrates in departments | Trim one |
 | 9 | Overview P2 | Compliance "root cause" later narrowed to over-assignment, unexplained | Explain in pivot beat or "what shipped" |
 
-**New section: scope + dollar value (proposed, between Overview Prototype 2 and All Software View).** Draft copy, not approved: "Partway through profile design, we learned we couldn't get reliable contract or full financial data. Dropping financials would have stripped out the value, so our Director of Product and I settled on total waste: price per seat × inactive and unassigned licenses." The SaaS-only cut is now proposed for this same section (timing words in the draft still need to cover both).
+**Applied 2026-12-04, awaiting the user's review (agent-written copy listed in progress.md):** no Phase 1 Focus / Scope section; SaaS stays in Overview Prototype 2; new Calculating Cost section after Unifying Systems (cost basis not announced before it); Core value Workflow moved after Scoping the Flow. What Shipped covers the cut to Microsoft and ServiceNow data.
 
-**Proposed order from the MVP on (walked through step by step; not yet explicitly approved)**
+**Story order from the MVP on (approved by the user)**
 1. Focusing the MVP (needs only): turns research into what this version must do, so each solution can appear later as worked out.
 2. Overview Prototype 2: answers those needs, license model breakdown as focal point; sets up the next beat.
-3. NEW scope + dollar value: what changed, before the reader sees designs built on it.
+3. (No separate section here.)
 4. All Software View: first use of the dollar value to rank software; ends with the tags-carried-back sentence.
-5. Software Profile, Lifecycle Timeline, Unifying Systems: which software → why → history → relationships.
+5. Software Profile, Lifecycle Timeline, Unifying Systems: which software → why → history → relationships. Then NEW Calculating Cost: how cost survived the missing financial data.
 6. Scoping the Flow: how far the product can act on its own; why end-to-end reclaim was left out.
 7. Core Value Workflow: what remains after the cut (find waste, value it, narrow to who holds it).
 8. Inactive License Distribution: delivers the narrowing step.
@@ -64,8 +62,9 @@ Data Limitations: add Zscaler + ServiceNow logos as expected sources, which "wha
 - Renewal: countdown tag, full date on hover. Presented as what shipped.
 - "Total Unused Cost" is the term on every screen; the old prototype keeps "Underutilized License Cost".
 - Table Close-Up: headline + tooltip cards only (table frame hidden), cards in column order.
-- Core Value Workflow "Surface Financial Impact" card uses **Inactive Cost**, not Total Unused Cost (matches All Software's sort). Card not yet changed.
-- To do: change the tooltip content to only reflect tooltips (user's note; scope to confirm).
+- What was built for All Software's final design (cost columns, column order, tags, logos) goes to the **final** Overview only, told as improvements carried back from All Software. Overview Prototype 2 keeps its own tables.
+- Core Value Workflow "Surface Financial Impact" card uses **Inactive Cost**, not Total Unused Cost (matches All Software's sort).
+- Table Close-Up content is only about tooltips that exist in the table; the Renewal column has a header tooltip, so its card stays.
 
 **Still open from the first review** (not re-answered)
 - Two Track Validation / cross-functional collaboration is hidden; only trace is one line in Blindspots.
@@ -73,7 +72,7 @@ Data Limitations: add Zscaler + ServiceNow logos as expected sources, which "wha
 - Software Profile lacks the "system of record" intro idea; jump from All Software is abrupt.
 - Design System Refinements hidden: no design-system/scale story.
 - Final Experience needs one framing sentence.
-- Unifying Systems' Financial "Descoped" card: keep as is, or point to the new beat?
+- Storyline check: Unifying Systems' Financial Data card (user: keep as is) and Calculating Cost give different reasons (needs its own initiative / data didn't arrive in time); confirm they read together. Overview Prototype 2's notes mention contract details that the page never revisits.
 - Compliance copy vs screen mismatch (see Notes the user flagged, above).
 - Closing: proposed Impact (outcomes first) → Reflection → Next Steps; confirm whether a separate "repeat impact" recap is wanted. Existing versions are hidden behind `SHOW_CUT_SECTIONS`; the page currently ends on the Final Experience embed.
 - Goal cards depend on hidden Insights & Goals / Defining Success: recommended rewriting Impact so it doesn't need them.

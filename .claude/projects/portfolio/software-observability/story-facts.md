@@ -31,3 +31,19 @@ Story facts from the user's own brain dumps — source material for copy, not co
 2. **Data coverage cut to Microsoft + ServiceNow.** Near the end of Profile designs: Flexera and Zscaler data would be missing (add both logos near Data Limitations; ServiceNow logo also missing). Data must move bronze → silver → gold (user's understanding: clean + accurate; not a Data Ops expert). Only Microsoft and ServiceNow covered: customers used them, value held, a large share of spend sits there (esp. Microsoft). Blocked the wider portfolio view; designs were made for all software types, so other sources = plug-and-go with some adjustments. This is what shipped.
 3. **Overview revisit.** After All Software's final design introduced tags/status/decision-making, the Overview got the same; late in final reviews, items were removed from Overview to make room for the Insights view. User wants one sentence; wants suggestions.
 4. **Publisher logos (maybe).** Engineers pushed back (worried about the source). No library found; scoped ~30 logos (covers ~80–90% of F500 publishers) + an empty-state design; plan to add logos by popularity of logo-less products with an engineer's help. Eased engineering's concern, made software easier to find. User unsure whether to include.
+
+**Compliance scope (user):** the agreed focus was over-assignment, the easiest to scan for and identify, but the team stayed open to including whatever integration work would later make available: software in use with no contract or proper assignment, double purchases, etc. Don't add that much detail to page copy.
+
+**Compliance timing (user):** the openness was about what the team would discover while the integration work was happening, not about integrations growing.
+
+**Contract terms (user):** not only commitments and exit terms, but also contract history, forecast, discounts, credits, etc.
+
+**After Overview Prototype 2 review (user, 2026-12-04; corrects "SaaS-only, other models scoped out"):** still in discovery while integration work was getting started. Enterprise SaaS would be the main focus, mainly because most of the money is concentrated there; anything else we got visibility into would go in too. So designs continued with the other license models in mind (also needed later). **Financial data was descoped later, after Unifying Systems**, not right after Prototype 2.
+
+**Unused cost vs. financial descoping (user, 2026-12-04; two separate things):** unused / inactive cost must be introduced **before All Software**, so readers reach the final designs already knowing it. The financial descoping (after Unifying Systems) is strictly contract details, history etc. (what the profile's Financial tab prototype shows), not the unused cost figures. Open: whether renewal date and total spend were actually available (conflicts with item 1 above, "exact spend/prices couldn't be fully obtained").
+
+**Seat price source (user, 2026-12-04):** the user was told it could be figured out; not clear how it was ultimately obtained (online, from customers, or through the first Microsoft integrations). Don't claim a specific source in copy.
+
+**Financial data, current account (user, 2026-12-04; replaces 'defined a cost layer so we wouldn't be blocked'):** early designs assumed financial data would arrive with integrations. It didn't, so leadership and the user calculated cost rather than cut it. Renewal dates did come through (a Data Ops priority; user: 'i think somehow'). Total Spend ended up calculated from seat price. The Unifying Systems 'Financial Data / Descoped' card stays as is.
+
+**Cost formulas (user confirmed, 2026-12-04):** Total Spend = seat price x purchased. Unused cost (from an early design) = (unassigned waste per month x 12) + (inactive waste per month x 12); that design's 'Assigned & Unused' was later renamed 'Inactive'. Earlier designs' cost figures assumed integration data; don't announce the seat-price basis before the financial descoping.

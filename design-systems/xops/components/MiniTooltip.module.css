@@ -17,9 +17,13 @@
   padding: var(--xops-spacing-4) var(--xops-spacing-8);
   border-radius: var(--xops-radius-6);
   pointer-events: none;
+  /* Matches the trigger's rendered scale (set by the component). */
+  transform: scale(var(--mini-tooltip-scale));
+  transform-origin: top left;
 }
 
 /* Positioned at the trigger's top centre; pull the bubble up and across onto it. */
 .top {
-  transform: translate(-50%, -100%);
+  transform: translate(-50%, -100%) scale(var(--mini-tooltip-scale));
+  transform-origin: bottom center;
 }

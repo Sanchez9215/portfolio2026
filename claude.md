@@ -9,6 +9,7 @@
 - **Ask first.** Never change code until asked to, and never build on a guess. If intent, scope, source or outcome is unclear, ask before working.
 - Answer either/or questions directly. If a request conflicts with an existing convention or an earlier decision, say so before acting.
 - Check questions and claims against what was already settled in the conversation.
+- Name things by what the user sees (section heading, what's on screen), not by what the code does. Before asking them to check or decide on something, confirm it's actually visible on the live page.
 
 ## Project
 

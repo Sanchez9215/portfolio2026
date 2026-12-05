@@ -4,6 +4,7 @@ import styles from "./Tooltip.module.css";
 import Icon from "./Icon";
 import { Tag, TagStatus } from "./Tag";
 import Button from "./Button";
+import { renderedScale } from "./renderedScale";
 
 export type TooltipLegendItem = {
   status: TagStatus;
@@ -57,7 +58,7 @@ const GAP = 4;
 // number here since setTimeout needs milliseconds, not a CSS value.
 const CLOSE_DELAY_MS = 250;
 
-type Position = { top: number; left: number };
+type Position = { top: number; left: number; scale: number };
 
 const oppositePlacement: Record<TooltipPlacement, TooltipPlacement> = {
   "top-start": "bottom-start",
@@ -79,22 +80,25 @@ function placementRect(
   placement: TooltipPlacement,
   triggerRect: DOMRect,
   panelHeight: number,
+  scale: number,
 ): { top: number; left: number } {
   const side = placement.split("-")[0] as "top" | "bottom" | "left" | "right";
   const align = placement.includes("-start") ? "start" : placement.includes("-end") ? "end" : "center";
+  const width = PANEL_WIDTH * scale;
+  const gap = GAP * scale;
 
   if (side === "top" || side === "bottom") {
-    const top = side === "top" ? triggerRect.top - GAP - panelHeight : triggerRect.bottom + GAP;
+    const top = side === "top" ? triggerRect.top - gap - panelHeight : triggerRect.bottom + gap;
     const left =
       align === "start"
         ? triggerRect.left
         : align === "end"
-          ? triggerRect.right - PANEL_WIDTH
-          : triggerRect.left + triggerRect.width / 2 - PANEL_WIDTH / 2;
+          ? triggerRect.right - width
+          : triggerRect.left + triggerRect.width / 2 - width / 2;
     return { top, left };
   }
 
-  const left = side === "left" ? triggerRect.left - GAP - PANEL_WIDTH : triggerRect.right + GAP;
+  const left = side === "left" ? triggerRect.left - gap - width : triggerRect.right + gap;
   const top =
     align === "start"
       ? triggerRect.top
@@ -104,12 +108,16 @@ function placementRect(
   return { top, left };
 }
 
-function fitsInViewport(rect: { top: number; left: number }, panelHeight: number): boolean {
+function fitsInViewport(
+  rect: { top: number; left: number },
+  panelHeight: number,
+  scale: number,
+): boolean {
   return (
     rect.top >= 0 &&
     rect.top + panelHeight <= window.innerHeight &&
     rect.left >= 0 &&
-    rect.left + PANEL_WIDTH <= window.innerWidth
+    rect.left + PANEL_WIDTH * scale <= window.innerWidth
   );
 }
 
@@ -219,18 +227,20 @@ export function Tooltip({
     const reposition = () => {
       if (!triggerRef.current || !panelRef.current) return;
       const triggerRect = triggerRef.current.getBoundingClientRect();
-      const panelHeight = panelRef.current.getBoundingClientRect().height;
+      const scale = renderedScale(triggerRef.current);
+      // offsetHeight ignores the panel's own transform, so scale it here.
+      const panelHeight = panelRef.current.offsetHeight * scale;
 
-      const preferred = placementRect(placement, triggerRect, panelHeight);
+      const preferred = placementRect(placement, triggerRect, panelHeight, scale);
       // Single flip to the opposite side if the preferred placement doesn't fit — not full
       // collision detection, just enough to keep the panel on-screen near a viewport edge.
-      const rect = fitsInViewport(preferred, panelHeight)
+      const rect = fitsInViewport(preferred, panelHeight, scale)
         ? preferred
-        : placementRect(oppositePlacement[placement], triggerRect, panelHeight);
+        : placementRect(oppositePlacement[placement], triggerRect, panelHeight, scale);
 
       // Clamp horizontally so the panel never runs off either edge, regardless of placement.
-      const left = Math.min(Math.max(rect.left, GAP), window.innerWidth - PANEL_WIDTH - GAP);
-      setPosition({ top: rect.top, left });
+      const left = Math.min(Math.max(rect.left, GAP), window.innerWidth - PANEL_WIDTH * scale - GAP);
+      setPosition({ top: rect.top, left, scale });
     };
 
     reposition();
@@ -281,7 +291,12 @@ export function Tooltip({
             data-hotspot={hotspotId}
             style={
               position
-                ? { top: position.top, left: position.left }
+                ? {
+                    top: position.top,
+                    left: position.left,
+                    transform: `scale(${position.scale})`,
+                    transformOrigin: "top left",
+                  }
                 : { top: -9999, left: -9999, visibility: "hidden" }
             }
             onMouseEnter={show}

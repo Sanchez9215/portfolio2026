@@ -4,22 +4,29 @@ Current work only. Anything older or section-specific: `backlog.md`.
 
 ## Resume Context
 
-### `software-observability` — WRAP-UP: All Software table, then storyline (PICK UP HERE, branch `software-1.3`)
+### `software-observability` — storyline copy (PICK UP HERE, branch `software-1.3`, nothing committed)
 
-**On pickup:** confirm item 1's wording, then continue down the list. Ask before changing code.
+**On pickup:** the user is about to review the copy applied 2026-12-04. Show the list below with the exact text from the page, take edits, then move to What Shipped.
 
-**Applied last session** (type-checks; the final versions are not all confirmed on screen): `AllSoftwareScreen.tsx` Inactive count + % of Assigned, "Purchased", Renewal third as countdown tag with date on hover (`MiniTooltip` gained `placement="top"`); "Total Unused Cost" everywhere (old prototype excluded); Table Close-Up frame commented out in `page.tsx`, cards reordered, 64px under headline; final-design Renewal callout copy. Seen and OK'd: Renewal position, callout lines.
+**Agent-drafted copy, unreviewed**
+- Calculating Cost (new section, after Unifying Systems): label, heading, paragraph (from the user's rough wording), card tags and lines.
+- All Software View, last line under the tooltip cards: "carried back to the final Overview" sentence.
+- Lifecycle Timeline Prototype 1: "focus on reclamation".
 
-**Open, in order**
-1. Core Value Workflow → "Surface Financial Impact" card (`CORE_VALUE_STEPS`, `page.tsx`): DECIDED — Inactive Cost. Not built. Proposed, unconfirmed: sentence "…highest inactive cost before renewal.", formula "Inactive Licenses X Seat Price", column "Inactive Cost", sample figures from All Software's real values, highest first.
-2. Tooltip content — user's note, verbatim: "change the tooltip content to only reflect tooltips." Confirm what it covers before editing. Found: Table Close-Up shows a Renewal card, but All Software's Renewal column has no header tooltip (recommended, not agreed: drop that card).
-3. Check on screen: date tooltip position, 64px gap, longer cost header on Overview tables.
-4. All Software width: columns have never all fit. User said the Software name takes too much space (fixed 240px; 200px proposed, not confirmed). Unassigned Cost drop was recommended, not agreed.
-5. 7 usage-based titles show dashes: keep (recommended) or hide? Unanswered.
-6. Overview table column order (same logic; Renewal stage likely needs the notice deadline before cost).
-7. Visual pass on the earlier session: cost columns + calculation tooltips (All Software, Overview incl. Overview Prototype 2 embed), Profile tiles, drill-down tooltips, Overview Prototype 2 callout alignment.
-8. Storyline: approve order (PLAN.md "Wrap-up: storyline review") → copy, incl. MVP needs-only and the new section → closing slides → full storyline check → delete unused.
+**Unreviewed on screen**
+- Calculating Cost cards: two equations on shared columns; blue symbols at 2x card text; no highlighted card.
+- All Software closing sentence placement; Core value Workflow's new spot (after Scoping the Flow).
 
-**Loose ends:** MVP card body now reads inactive + unassigned (agent wording); "Cost-First Framing" / "Cost Breakdown" titles are agent wording; `work/nexus` copies untouched; registry not updated until reviewed.
+**Needs the user**
+- `../DECISIONS.md` still says other license models were "scoped out". The user's account now: SaaS was the main focus and designs continued for the others (`story-facts.md`). Asked to correct it; not answered.
+- Offered, not answered: color only the "Inactive" card label blue, to link it to the paragraph's last line.
+
+**Then:** NEW What Shipped (Microsoft + ServiceNow) → closing → full storyline check → delete unused.
+
+**Built, not checked on screen** (user didn't say; ask once, don't block on it)
+- Older: cost columns + calculation tooltips (All Software, Overview), Profile tiles, drill-down tooltips, Overview Prototype 2 callout alignment, final-design copy and "Total Unused Cost" renames.
+
+**Trap:** flanking callout text stays 12px; the user tried 14px and had it undone.
+**Loose ends:** "Cost-First Framing" / "Cost Breakdown" titles are agent wording; `work/nexus` copies untouched; registry not updated until reviewed.
 **Delete at wrap-up:** `utilizationOnly` prop (+ its `built-components.md` mention), `ToolTipsImages.tsx`, `RowAnatomyHotspots.tsx`, unused `opportunityTooltip` prop on `EmployeeBreakdownView`. `RowAnatomyMap.tsx` is hidden, not marked for deletion.
 **Earlier:** Inactive License Distribution visual checks 1–4 good. Hero walkthrough need not open the shared product.

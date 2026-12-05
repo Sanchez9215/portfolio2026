@@ -297,6 +297,7 @@ const columnDefinitions: Column<ProductSummary>[] = [
     label: "Renewal",
     width: "auto",
     sortable: true,
+    tooltip: renewalTooltip,
     // The date shows on hover, keeping the column to the countdown tag.
     render: (row) => (
       <MiniTooltip label={formatDate(row.renewalDate)} placement="top">

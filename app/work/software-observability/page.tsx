@@ -52,6 +52,7 @@ import CoreValueCard, {
   type CoreValueCardRow,
 } from "@/components/case-studies/software-observability/CoreValueCard";
 import FeasibilityDiagram from "@/components/case-studies/software-observability/FeasibilityDiagram";
+import UnusedCostFormula from "@/components/case-studies/software-observability/UnusedCostFormula";
 import styles from "./software-observability.module.css";
 
 // Dynamically imported: these pull in the full XOPS design system + generated
@@ -190,7 +191,7 @@ const CORE_VALUE_STEPS: {
     label: "Identify Underused Software",
     body: "Find all software with low utilization across the organization.",
     card: {
-      title: "Active Licenses/Assigned Licenses",
+      title: "Utilization Rate = Active Licenses / Assigned Licenses",
       columns: ["Software", "Utilization"],
       rows: [
         { cells: ["Azure DevOps", "60%"], status: "danger" },
@@ -204,17 +205,17 @@ const CORE_VALUE_STEPS: {
   },
   {
     label: "Surface Financial Impact",
-    body: "Identify the software with the highest total unused cost before renewal.",
+    body: "Identify the software with the highest inactive cost before renewal.",
     card: {
-      title: "Unused Licenses X Seat Price",
-      columns: ["Total Unused Cost", "Inactive Licenses"],
+      title: "Inactive Cost = Inactive Licenses × Seat Price",
+      columns: ["Inactive Cost", "Inactive Licenses"],
       rows: [
-        { cells: ["$278,104", "1,700"] },
-        { cells: ["$214,338", "298"] },
-        { cells: ["$98,422", "547"] },
-        { cells: ["$139,687", "146"] },
-        { cells: ["$176,915", "203"] },
-        { cells: ["$61,240", "157"] },
+        { cells: ["$282,210", "690"] },
+        { cells: ["$217,375", "125"] },
+        { cells: ["$214,302", "187"] },
+        { cells: ["$191,036", "652"] },
+        { cells: ["$180,172", "62"] },
+        { cells: ["$176,382", "717"] },
       ],
     },
   },
@@ -222,15 +223,15 @@ const CORE_VALUE_STEPS: {
     label: "Prioritize Reclamation",
     body: "Direct efforts toward departments where inactive licenses are concentrated.",
     card: {
-      title: "Active Licenses/Assigned Licenses",
+      title: "Inactive Licenses by Department",
       columns: ["Department", "Inactive Licenses"],
       rows: [
-        { cells: ["Engineering", "732"] },
-        { cells: ["Sales", "271"] },
-        { cells: ["Customer Support", "239"] },
-        { cells: ["IT", "175"] },
-        { cells: ["Finance", "154"] },
-        { cells: ["Legal", "129"] },
+        { cells: ["Engineering", "150"] },
+        { cells: ["Sales", "107"] },
+        { cells: ["Customer Support", "59"] },
+        { cells: ["Marketing", "52"] },
+        { cells: ["Customer Success", "43"] },
+        { cells: ["IT", "43"] },
       ],
     },
   },
@@ -1026,32 +1027,6 @@ export default function SoftwareObservabilityPage() {
           {/* <PageCenterLine endAbove="[data-priority-summit]" /> — the line down to the summit, hidden for now, not deleted */}
         </Section>
 
-        {/* ── section.core-value-workflow ── Figma 38:179 */}
-        <Section className={styles.coreValueWorkflow}>
-          <div className={styles.contextHead}>
-            <Label size="sm">Core value Workflow</Label>
-            <p className={styles.contextHeading}>
-              Unlocking immediate ROI through targeted license reclamation.
-            </p>
-          </div>
-          {/* Figma 40:262 */}
-          <div className={styles.coreValueSteps}>
-            {CORE_VALUE_STEPS.map((step, index) => (
-              <div key={step.label} className={styles.coreValueStep}>
-                <CoreValueCard {...step.card} />
-                <div className={styles.coreValueStepContent}>
-                  <div className={styles.coreValueStepHead}>
-                    <Label size="sm">{`0${index + 1}`}</Label>
-                    <Label size="sm">{step.label}</Label>
-                  </div>
-                  <p className={styles.coreValueStepBody}>{step.body}</p>
-                </div>
-              </div>
-            ))}
-            <CoreValueConnectors />
-          </div>
-        </Section>
-
         {/* ── section.overview-prototype-1-priority-rings — hidden: the contour
             rings were dropped for the ridgeline mountain above
             (SHOW_PRIORITY_RINGS) ── */}
@@ -1172,6 +1147,12 @@ export default function SoftwareObservabilityPage() {
           </AnatomyFrame>
           */}
           <AnatomyTooltipsRow data-table-anatomy-notes />
+          <div className={styles.overviewPrototype1Intro}>
+            <Block size="lg" className={styles.contextBody}>
+              I carried the same cost columns and status tags back to the final
+              Overview, so both pages read the same way.
+            </Block>
+          </div>
           {/* <PageCenterLine endAbove="[data-prototype-tabs]" /> — the line above the tab row, hidden for now, not deleted */}
           {/* <PageCenterLine startBelow="[data-all-software-embed]" /> — the line below the embed, hidden for now, not deleted */}
         </Section>
@@ -1355,9 +1336,9 @@ export default function SoftwareObservabilityPage() {
               </p>
             </div>
             <Block size="lg" className={styles.contextBody}>
-              We later deprioritized the timeline to focus on our core value
-              flow, but the work still paid off by surfacing the requirement
-              early, so the team was ready when we picked it up.
+              We later deprioritized the timeline to focus on reclamation, but
+              the work still paid off by surfacing the requirement early, so the
+              team was ready when we picked it up.
             </Block>
           </div>
           {/* Display block replaced by the embed's own caption (same label size
@@ -1493,6 +1474,26 @@ export default function SoftwareObservabilityPage() {
               </div>
             </Section>
 
+            {/* ── section.calculating-cost ── */}
+            <Section className={styles.calculatingCost}>
+              <div className={styles.overviewPrototype1Intro}>
+                <div className={styles.contextHead}>
+                  <Label size="sm">Calculating Cost</Label>
+                  <p className={styles.contextHeading}>
+                    Keeping a dollar figure without the financial data.
+                  </p>
+                </div>
+                <Block size="lg" className={styles.contextBody}>
+                  Most of the financial data we expected didn&apos;t arrive in
+                  time. Rather than drop cost and lose that value for customers,
+                  I worked closely with our Director of Product, and we
+                  calculated total spend and unused cost from seat price.
+                  Inactive cost is the part teams can reclaim.
+                </Block>
+              </div>
+              <UnusedCostFormula className={styles.calculatingCostFormula} />
+            </Section>
+
             {/* ── section.scoping-the-flow ── */}
             <Section className={styles.scopingTheFlow}>
               <div className={styles.overviewPrototype1Intro}>
@@ -1512,6 +1513,32 @@ export default function SoftwareObservabilityPage() {
                 </Block>
               </div>
               <FeasibilityDiagram className={styles.feasibilityDiagram} />
+            </Section>
+
+            {/* ── section.core-value-workflow ── Figma 38:179 */}
+            <Section className={styles.coreValueWorkflow}>
+              <div className={styles.contextHead}>
+                <Label size="sm">Core value Workflow</Label>
+                <p className={styles.contextHeading}>
+                  Unlocking immediate ROI through targeted license reclamation.
+                </p>
+              </div>
+              {/* Figma 40:262 */}
+              <div className={styles.coreValueSteps}>
+                {CORE_VALUE_STEPS.map((step, index) => (
+                  <div key={step.label} className={styles.coreValueStep}>
+                    <CoreValueCard {...step.card} />
+                    <div className={styles.coreValueStepContent}>
+                      <div className={styles.coreValueStepHead}>
+                        <Label size="sm">{`0${index + 1}`}</Label>
+                        <Label size="sm">{step.label}</Label>
+                      </div>
+                      <p className={styles.coreValueStepBody}>{step.body}</p>
+                    </div>
+                  </div>
+                ))}
+                <CoreValueConnectors />
+              </div>
             </Section>
 
             {SHOW_TESTING_THE_EXPERIENCE && (

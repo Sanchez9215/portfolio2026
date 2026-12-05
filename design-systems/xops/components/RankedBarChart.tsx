@@ -100,7 +100,7 @@ export function RankedBarChart({
               .join(" ")}
             onMouseEnter={(e) => {
               if (!row.tooltip) return;
-              showTooltip(row.label, e.clientX, e.clientY);
+              showTooltip(row.label, e.clientX, e.clientY, e.currentTarget);
             }}
             onMouseLeave={hideTooltip}
           >
@@ -131,6 +131,7 @@ export function RankedBarChart({
           action={hoveredRow.tooltip.action}
           anchorX={anchor.x}
           anchorY={anchor.y}
+          scale={anchor.scale}
           onMouseEnter={cancelHide}
           onMouseLeave={hideTooltip}
         />

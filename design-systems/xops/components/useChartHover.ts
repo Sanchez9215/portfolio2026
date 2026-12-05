@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
+import { renderedScale } from "./renderedScale";
 
-export type ChartHoverAnchor = { x: number; y: number };
+export type ChartHoverAnchor = { x: number; y: number; scale: number };
 
 const DEFAULT_DELAY = 200;
 
@@ -14,10 +15,10 @@ export function useChartHover<T>(delay: number = DEFAULT_DELAY) {
   const [anchor, setAnchor] = useState<ChartHoverAnchor | null>(null);
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
-  const show = (value: T, x: number, y: number) => {
+  const show = (value: T, x: number, y: number, mark: Element) => {
     clearTimeout(hideTimeoutRef.current);
     setHovered(value);
-    setAnchor({ x, y });
+    setAnchor({ x, y, scale: renderedScale(mark) });
   };
 
   const cancelHide = () => clearTimeout(hideTimeoutRef.current);

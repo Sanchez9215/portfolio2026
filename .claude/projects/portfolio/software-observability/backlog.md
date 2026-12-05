@@ -4,6 +4,9 @@ Read only the entry for the section being worked on. Delete an entry when the us
 
 ## Deferred (Roadmap)
 
+- **Final Overview tables: clean up columns** (user, revisit later) — way too many columns, Renewal stage especially; the Operational order could be closer to All Software's. The current order (`FINAL_COLUMN_ORDER` in `xops-overview/OverviewScreen.tsx`) is not approved.
+- **Focusing the MVP: no orphans** (user, eventually) — fix the mountain labels' body text so no line ends on a single word. The section is otherwise approved.
+- **After production launch: tooltips** (user) — fix the swatch and the content of the tooltips, content specifically on the Overview; add tooltips anywhere else they are missing. Swatch: possibly go back to a square swatch everywhere. Overview: maybe add a breakdown of the top 5 titles that make up the data point.
 - **Data Limitations logos** — add Zscaler and ServiceNow to the logo row (`dataLimitationsIntegrations` in `page.tsx`); it currently shows Ariba, Flexera, Okta, Microsoft. Final list still to confirm (the project later narrowed to Microsoft and ServiceNow).
 - **Rename `"intent"` internal key** — Timeline milestone label changed to "Early Assumptions" (was "Design Intent"), but the underlying `TimelineMilestone`/`phase` key stays `"intent"` throughout `Timeline.tsx`/`OverviewPrototypeHotspots.tsx`. Rename the key to match down the line, not done now.
 - **Prototype card pattern — 1 of 3 resolved** — `section.unifying-systems-prototype` swapped this session to `ImgCard`'s bare `images` row (no longer sticky/scrolling — cards now stack under the label/text block). `section.unifying-systems` and `section.parallel-prototyping` still inline their own copy of the sticky-label/image card CSS — same fold-into-`ImgCard`-or-`PrototypeCard` fix applies whenever those two stop needing the sticky-scroll behavior.

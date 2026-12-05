@@ -169,6 +169,29 @@ const unassignedCostTooltip: Omit<TooltipProps, "children" | "className"> = {
 // All three hide together when `showOpportunity` is off.
 const COST_COLUMN_KEYS = ["opportunity", "inactiveWaste", "unassignedWaste"];
 
+// Final-design column order, following All Software. Prototypes keep the order
+// the columns are defined in.
+const FINAL_COLUMN_ORDER = {
+  enterprise: [
+    "name", "totalSpend", "purchased", "active", "inactive", "unassigned", "utilization",
+    "inactiveWaste", "unassignedWaste", "opportunity",
+  ],
+  operational: [
+    "name", "reseller", "contractExpirationDate", "purchased", "assigned", "active", "inactive",
+    "unassigned", "utilization", "inactiveWaste", "unassignedWaste", "opportunity", "totalSpend",
+    "publisher", "edition", "category", "owner",
+  ],
+  renewal: [
+    "name", "reseller", "renewalDays", "contractExpirationDate", "noticePeriodDeadline",
+    "autoRenew", "purchased", "utilization", "efficiencyRate", "inactiveWaste", "unassignedWaste",
+    "opportunity", "totalSpend", "estimatedRenewalValue", "publisher", "edition", "category", "owner",
+  ],
+};
+
+function orderColumns<T>(columns: Column<T>[], order: string[]): Column<T>[] {
+  return [...columns].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+}
+
 const opportunityTooltip: Omit<TooltipProps, "children" | "className"> = {
   title: "Total Unused Cost",
   description:
@@ -904,10 +927,12 @@ export function OverviewScreen({
 }) {
   const ds = useMemo(() => getDataset(), []);
 
-  const enterpriseColumns = useMemo(
-    () => makeEnterpriseColumns(showLogos, showUtilizationTags, showOpportunity),
-    [showLogos, showUtilizationTags, showOpportunity],
-  );
+  // Logos are only on in the final design, so they also select the final order.
+  const finalDesign = showLogos;
+  const enterpriseColumns = useMemo(() => {
+    const columns = makeEnterpriseColumns(showLogos, showUtilizationTags, showOpportunity);
+    return finalDesign ? orderColumns(columns, FINAL_COLUMN_ORDER.enterprise) : columns;
+  }, [finalDesign, showLogos, showUtilizationTags, showOpportunity]);
   const perpetualColumns = useMemo(
     () => makePerpetualColumns(showLogos, showUtilizationTags),
     [showLogos, showUtilizationTags],
@@ -921,14 +946,14 @@ export function OverviewScreen({
     () => makeRolloutColumns(showLogos, showUtilizationTags, skuOwner),
     [showLogos, showUtilizationTags, skuOwner],
   );
-  const operationalColumns = useMemo(
-    () => makeOperationalColumns(showLogos, showUtilizationTags, showOpportunity, skuOwner),
-    [showLogos, showUtilizationTags, showOpportunity, skuOwner],
-  );
-  const renewalColumns = useMemo(
-    () => makeRenewalColumns(showLogos, showUtilizationTags, showOpportunity, skuOwner),
-    [showLogos, showUtilizationTags, showOpportunity, skuOwner],
-  );
+  const operationalColumns = useMemo(() => {
+    const columns = makeOperationalColumns(showLogos, showUtilizationTags, showOpportunity, skuOwner);
+    return finalDesign ? orderColumns(columns, FINAL_COLUMN_ORDER.operational) : columns;
+  }, [finalDesign, showLogos, showUtilizationTags, showOpportunity, skuOwner]);
+  const renewalColumns = useMemo(() => {
+    const columns = makeRenewalColumns(showLogos, showUtilizationTags, showOpportunity, skuOwner);
+    return finalDesign ? orderColumns(columns, FINAL_COLUMN_ORDER.renewal) : columns;
+  }, [finalDesign, showLogos, showUtilizationTags, showOpportunity, skuOwner]);
   const nonCompliantColumns = useMemo(
     () => makeNonCompliantColumns(showLogos),
     [showLogos],

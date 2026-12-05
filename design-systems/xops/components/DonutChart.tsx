@@ -104,7 +104,7 @@ export function DonutChart({
                 strokeWidth={strokeWidth}
                 strokeDasharray={dashArray}
                 strokeDashoffset={offset}
-                onMouseEnter={(e) => showTooltip(index, e.clientX, e.clientY)}
+                onMouseEnter={(e) => showTooltip(index, e.clientX, e.clientY, e.currentTarget)}
                 onMouseLeave={hideTooltip}
               />
             </React.Fragment>
@@ -119,6 +119,7 @@ export function DonutChart({
           rows={hoveredSegment.tooltip.rows}
           anchorX={anchor.x}
           anchorY={anchor.y}
+          scale={anchor.scale}
           onMouseEnter={cancelHide}
           onMouseLeave={hideTooltip}
         />

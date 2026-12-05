@@ -1360,6 +1360,7 @@ section.overviewPrototype1 {
 .finalLifecycleTimeline > .overviewPrototype1Intro,
 .unifyingSystems > .overviewPrototype1Intro,
 .scopingTheFlow > .overviewPrototype1Intro,
+.calculatingCost > .overviewPrototype1Intro,
 .inactiveLicenseDistribution > .overviewPrototype1Intro,
 .overviewPrototype1Limitations > .overviewPrototype1Intro,
 .overviewPrototype1Scope > .overviewPrototype1Intro {
@@ -2674,6 +2675,13 @@ section.unifyingSystems {
    semibold by default). */
 .unifyingSystemsStepHead > :first-child {
   font-weight: var(--font-weight-regular);
+}
+
+/* ── section.calculating-cost ───────────────────────────────── */
+
+/* Same columns as the intro above it. */
+.calculatingCost > .calculatingCostFormula {
+  grid-column: 3 / 11;
 }
 
 /* ── section.scoping-the-flow ───────────────────────────────── */
