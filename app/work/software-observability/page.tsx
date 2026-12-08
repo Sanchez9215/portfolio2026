@@ -142,14 +142,14 @@ const FinalExperienceEmbed = dynamic(
   () =>
     import("@/components/case-studies/software-observability/FinalExperienceEmbed"),
 );
+const OverviewRevisitEmbed = dynamic(
+  () =>
+    import("@/components/case-studies/software-observability/OverviewRevisitEmbed"),
+);
 const FinalAllSoftwareEmbed = dynamic(
   () =>
     import("@/components/case-studies/software-observability/FinalAllSoftwareEmbed"),
 );
-// const RowAnatomyHotspots = dynamic(
-//   () =>
-//     import("@/components/case-studies/software-observability/RowAnatomyHotspots"),
-// ); — replaced by RowAnatomyMap (the table close-up in section.all-software-view)
 // const RowAnatomyMap = dynamic(
 //   () =>
 //     import("@/components/case-studies/software-observability/RowAnatomyMap"),
@@ -295,18 +295,30 @@ export default function SoftwareObservabilityPage() {
               <div className={styles.contextMetrics}>
                 <MetricCard
                   variant="compact"
-                  value="$45M"
-                  label="Avg. wasted spend per company."
+                  value="$19.8M"
+                  label="Avg. yearly waste per company on unused SaaS licenses."
+                  source={{
+                    label: "Zylo",
+                    href: "https://zylo.com/blog/how-much-wasted-on-saas-spend",
+                  }}
                 />
                 <MetricCard
                   variant="compact"
                   value="27%"
                   label="Of organizations spend >$500K annually on non-compliance."
+                  source={{
+                    label: "Azul & ITAM Forum",
+                    href: "https://www.businesswire.com/news/home/20250715719318/en/New-Azul-and-ITAM-Forum-Survey-Reveals-1-in-4-Organizations-Spend-More-Than-%24500000-Annually-Resolving-Software-License-Non-Compliance",
+                  }}
                 />
                 <MetricCard
                   variant="compact"
                   value="50%"
-                  label="Of all licenses go unused or underutilized."
+                  label="Of software licenses go unused."
+                  source={{
+                    label: "Nexthink",
+                    href: "https://nexthink.com/press/half-of-software-licenses-goes-unused-by-employees-wasting-businesses-billions",
+                  }}
                 />
               </div>
             </div>
@@ -334,8 +346,8 @@ export default function SoftwareObservabilityPage() {
               </div>
               <Block size="lg" className={styles.contextBody}>
                 The urgency was real, but this initiative lived through
-                word-of-mouth, with no roadmap placement or momentum risking a
-                rushed, half-baked, execution.
+                word-of-mouth, with no roadmap placement or momentum, risking a
+                rushed, half-baked execution.
               </Block>
               <Block size="lg" className={styles.contextBody}>
                 I took the initiative to drive it forward between projects.
@@ -411,8 +423,12 @@ export default function SoftwareObservabilityPage() {
             <MicrosoftLogo
               className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoMicrosoft}`}
             />
-            <ServiceNowLogo className={styles.dataLimitationsLogo} />
-            <ZscalerLogo className={styles.dataLimitationsLogo} />
+            <ServiceNowLogo
+              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoServiceNow}`}
+            />
+            <ZscalerLogo
+              className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoZscaler}`}
+            />
           </div>
           {/* section.data-dictionary now lives in this row: the table + intent
               card sit to the right of the intro. */}
@@ -1142,8 +1158,8 @@ export default function SoftwareObservabilityPage() {
               actionable.
             </Block>
             <Block size="lg" className={styles.contextBody}>
-              The final design sorted software by inactive cost, and
-              flagged renewal along with usage statuses, so priorities are clear
+              The final design sorted software by inactive cost, the spend on
+              assigned licenses nobody was using, and flagged renewal along with usage statuses, so priorities were clear
               at a glance. I carried the same approach back to the final
               Overview.
             </Block>
@@ -1163,8 +1179,8 @@ export default function SoftwareObservabilityPage() {
             <div className={styles.contextHead}>
               <Label size="sm">Trust Through Transparency</Label>
               <p className={styles.contextHeading}>
-                Every definition and calculation is a hover away, so teams can
-                act on the numbers.
+                Every definition and calculation was a hover away, so teams
+                could act on the numbers.
               </p>
             </div>
           </div>
@@ -1186,8 +1202,8 @@ export default function SoftwareObservabilityPage() {
             <div className={styles.contextHead}>
               <Label size="sm">Software Profile</Label>
               <p className={styles.contextHeading}>
-                The official record for a unique asset, unifying identity data
-                with operational status and history.
+                Each title opened into a profile, the official record of its
+                identity, status and history.
               </p>
             </div>
           </div>
@@ -1360,9 +1376,8 @@ export default function SoftwareObservabilityPage() {
             </div>
             <Block size="lg" className={styles.contextBody}>
               We later deprioritized the timeline to focus on helping teams
-              reclaim licenses not being used, but the work still paid off by
-              surfacing the requirement early, so the team was ready when we
-              picked it up.
+              reclaim licenses. By surfacing the requirement early, the team was
+              ready for when we picked it up.
             </Block>
           </div>
           {/* Display block replaced by the embed's own caption (same label size
@@ -1387,7 +1402,7 @@ export default function SoftwareObservabilityPage() {
                 <div className={styles.contextHead}>
                   <Label size="sm">Unifying Systems</Label>
                   <p className={styles.contextHeading}>
-                    XOPS unifies systems, so every asset profile is designed to
+                    XOPS unifies systems, so every asset profile was designed to
                     show its relationships to employees, devices and financials.
                   </p>
                 </div>
@@ -1395,8 +1410,8 @@ export default function SoftwareObservabilityPage() {
                   For software, that meant who held licenses, how active they
                   were, where they were installed, and the contract behind them.
                   That was everything teams needed to know what to reclaim and
-                  when, which made the profile the ideal place to start this
-                  flow.
+                  when, which made the profile the ideal place to start
+                  reclaiming.
                 </Block>
                 <Block size="lg" className={styles.contextBody}>
                   I prototyped these views to show how those relationships could
@@ -1510,8 +1525,8 @@ export default function SoftwareObservabilityPage() {
                   Most of the financial data we expected from integrations
                   didn&apos;t arrive in time. Rather than take cost away from
                   customers, our Director of Product and I calculated total
-                  spend and unused cost from cost per license. Inactive cost is the
-                  part teams can reclaim.
+                  spend and unused cost from cost per license. Inactive cost was the
+                  part teams could reclaim.
                 </Block>
               </div>
               <UnusedCostFormula className={styles.calculatingCostFormula} />
@@ -1531,7 +1546,7 @@ export default function SoftwareObservabilityPage() {
                 </div>
                 <Block size="lg" className={styles.contextBody}>
                   That was too much for the timeline and deserved its own
-                  project. I scoped this release to identifying who to reclaim
+                  project. I scoped the MVP to identifying who to reclaim
                   from, so teams only needed to take the final step themselves.
                 </Block>
               </div>
@@ -1543,7 +1558,8 @@ export default function SoftwareObservabilityPage() {
               <div className={styles.contextHead}>
                 <Label size="sm">Core value Workflow</Label>
                 <p className={styles.contextHeading}>
-                  Unlocking immediate ROI through targeted license reclamation.
+                  We landed on a three-step path that took teams from software
+                  to the people holding unused licenses.
                 </p>
               </div>
               {/* Figma 40:262 */}
@@ -1848,8 +1864,8 @@ export default function SoftwareObservabilityPage() {
             </div>
             <Block size="lg" className={styles.contextBody}>
               Inactive licenses tend to concentrate in a few departments and
-              cost centers, so each breakdown shows only the top ten. That
-              points teams to where reclaiming pays off most, and keeps the view
+              cost centers, so each breakdown showed only the top ten. That
+              pointed teams to where reclaiming paid off most, and kept the view
               easy to scan.
             </Block>
           </div>
@@ -1861,40 +1877,47 @@ export default function SoftwareObservabilityPage() {
           <InactiveLicenseDistributionMap />
         </Section>
 
+        {/* ── section.overview-revisit ── */}
+        <Section className={styles.overviewRevisit}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Overview Revisit</Label>
+              <p className={styles.contextHeading}>
+                Early Insights discussions revealed an overlap with our latest
+                Overview design.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              The next step, Insights, would show the aggregate picture our data
+              uncovered across utilization, compliance and financials. I removed
+              the cards to avoid repetition.
+            </Block>
+          </div>
+          <div className={styles.overviewRevisitEmbed}>
+            <LazyMount>
+              <OverviewRevisitEmbed />
+            </LazyMount>
+          </div>
+        </Section>
+
         {/* ── section.what-shipped ── */}
         <Section className={styles.whatShipped}>
           <div className={styles.overviewPrototype1Intro}>
             <div className={styles.contextHead}>
               <Label size="sm">What Shipped</Label>
               <p className={styles.contextHeading}>
-                We shipped with Microsoft and ServiceNow data.
+                Microsoft and ServiceNow alone still covered a large share of
+                software spend.
               </p>
             </div>
             <Block size="lg" className={styles.contextBody}>
-              Near the end of the profile designs, it became clear that Flexera
-              and Zscaler data would be missing. Microsoft and ServiceNow still
-              held the value: customers used both, and a large share of software
-              spend sits there, especially with Microsoft. Because I designed for
-              all software types, other sources can plug in later with some
-              adjustments. The screens that follow show the full design.
-            </Block>
-          </div>
-        </Section>
-
-        {/* ── section.overview-revisit ── */}
-        <Section className={styles.overviewRevisit}>
-          <div className={styles.overviewPrototype1Intro}>
-            <div className={styles.contextHead}>
-              <Label size="sm">Software Overview Revisit</Label>
-              <p className={styles.contextHeading}>
-                Trimming the Overview to make room for Insights.
-              </p>
-            </div>
-            <Block size="lg" className={styles.contextBody}>
-              We knew the next step was an Insights view covering utilization,
-              compliance and financials at an aggregate level. I removed the
-              overlapping cards and kept the Overview focused on annual spend,
-              licensing models and lifecycle stages.
+              Near the end of the profile designs, it became clear that only
+              the Microsoft and ServiceNow integrations would be complete for
+              the MVP.The rest were still in progress, since connecting and
+              cleaning each source is complex work. Customers already used both,
+              and because I designed for all software types, other sources could
+              plug in later with some adjustments. The screens that follow show
+              what shipped.
             </Block>
           </div>
         </Section>

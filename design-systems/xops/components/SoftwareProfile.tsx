@@ -113,9 +113,6 @@ export type SoftwareProfileProps = {
   /** Case study only: drops the Inactive License Distribution section (both
    *  ranked-bar cards and its View By / Metric controls). */
   hideDistribution?: boolean;
-  /** Case study only: renders just the Utilization Status card (no header, no
-   *  opportunity/licenses cards, no distribution). */
-  utilizationOnly?: boolean;
   /** Case study only, with `distributionOnly`: shows the bottom third of the
    *  Utilization Status card above the distribution — faded, non-interactive —
    *  as context for where the inactive count comes from. */
@@ -213,7 +210,6 @@ export function SoftwareProfile({
   onViewTerminatedEmployees,
   distributionOnly,
   hideDistribution,
-  utilizationOnly,
   utilizationPeek,
 }: SoftwareProfileProps) {
   const [metric, setMetric] = useState<"count" | "opportunity">("count");
@@ -281,7 +277,7 @@ export function SoftwareProfile({
 
   return (
     <SectionStack className={styles.profile}>
-      {!distributionOnly && !utilizationOnly && (
+      {!distributionOnly && (
       <Section className={styles.headerSection}>
         <div className={styles.appHeader}>
           <div className={styles.identity}>
@@ -333,8 +329,6 @@ export function SoftwareProfile({
       )}
       <SectionStack className={styles.content}>
         {!distributionOnly && (
-        <>
-        {!utilizationOnly && (
         <>
         <Section hotspotId="opportunity-summary">
           <MagicSurface className={styles.summaryCard}>
@@ -393,15 +387,13 @@ export function SoftwareProfile({
             />
           </div>
         </Section>
-        </>
-        )}
         {utilizationSection}
         </>
         )}
         {distributionOnly && utilizationPeek && (
           <UtilizationPeek>{utilizationSection}</UtilizationPeek>
         )}
-        {!hideDistribution && !utilizationOnly && (
+        {!hideDistribution && (
         <Section className={styles.detailContainer}>
           <div className={styles.detailHeader}>
             <div className={styles.summaryCardTitleRow}>

@@ -36,7 +36,15 @@ Story facts from the user's own brain dumps — source material for copy, not co
 
 **Compliance timing (user):** the openness was about what the team would discover while the integration work was happening, not about integrations growing.
 
-**Contract terms (user):** not only commitments and exit terms, but also contract history, forecast, discounts, credits, etc.
+**Contract terms (user):** not only commitments and exit terms, but also contract history, forecast, discounts, credits, etc. Designs assumed this data would arrive; the team then saw it needed its own initiative (2026-12-08).
+
+**"The Problem" sources (user-supplied, 2026-12-08):** $19.8M https://zylo.com/blog/how-much-wasted-on-saas-spend ; 50% https://nexthink.com/press/half-of-software-licenses-goes-unused-by-employees-wasting-businesses-billions ; 27% https://www.businesswire.com/news/home/20250715719318/en/New-Azul-and-ITAM-Forum-Survey-Reveals-1-in-4-Organizations-Spend-More-Than-%24500000-Annually-Resolving-Software-License-Non-Compliance . Use only these links.
+
+**Tense (user, 2026-12-08):** the work happened in the past; write case study copy in past tense. Present only for what's still true today. Descriptions short; the headline carries at least a bit of the why, without being too literal.
+
+**Product after the MVP (user, 2026-12-08):** the lifecycle and asset connections claimed in Impact's "A New Revenue Line" came later; this work was the foundation and first iteration.
+
+**Overview Revisit correction (user, 2026-12-08; replaces "make room for the Insights view" in item 3 above):** nothing was trimmed to make room. Insights is in a completely different area of the product. It always reflected the aggregate insights discovered after bringing the data in and providing observability; that was the next step, so the same data in Overview cards would be repeated.
 
 **After Overview Prototype 2 review (user, 2026-12-04; corrects "SaaS-only, other models scoped out"):** still in discovery while integration work was getting started. Enterprise SaaS would be the main focus, mainly because most of the money is concentrated there; anything else we got visibility into would go in too. So designs continued with the other license models in mind (also needed later). **Financial data was descoped later, after Unifying Systems**, not right after Prototype 2.
 

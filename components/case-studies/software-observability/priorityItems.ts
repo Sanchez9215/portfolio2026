@@ -12,7 +12,7 @@ export const PRIORITY_ITEMS: PriorityItem[] = [
   { title: "Renewal timing", level: 0.64, opacity: 1, body: "Know when a decision is due before a contract renews." },
   { title: "Waste ownership", level: 0.57, opacity: 1, body: "Know which teams and people hold unused licenses." },
   { title: "Departed employees", level: 0.5, opacity: 1, body: "Catch licenses still held by people who have left." },
-  { title: "Contract terms", level: 0.43, opacity: 0.7, body: "Track terms, history, forecasts, discounts and credits for each contract." },
+  { title: "Contract history", level: 0.43, opacity: 0.7, body: "Piece together past terms, spend and discounts for each contract." },
   { title: "Regional view", level: 0.37, opacity: 0.5, body: "See licenses and spend by region." },
   { title: "Installed footprint", level: 0.31, opacity: 0.35, body: "See what's installed on servers and devices." },
 ];

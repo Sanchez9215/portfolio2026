@@ -6,7 +6,7 @@ Loaded automatically by CLAUDE.md. Operating rules only: communication is in CLA
 
 The user opens with something like "sw case study, continue X section".
 1. Find the project in CLAUDE.md's table. Read its `progress.md`, then only what mentions X: grep `PLAN.md`, `backlog.md` and `DECISIONS.md`, then read X's code. Before saying what's next, also read `PLAN.md`'s finish list and story order. Search only that project's folders: Nexus has copies with the same file names.
-2. Reply with only the lines that apply: **Now** (where it stands), **Next**, **Needs you** (open decisions, with a recommendation; never one the docs already answer), **Watch out**.
+2. Reply with only the lines that apply: **Now** (where it stands), **Next**, **Needs you** (open decisions, with a recommendation; never one the docs already answer), **Watch out**. Recheck every saved question against what's visible before asking it, however it's worded.
 3. Naming the task is the go-ahead for it. Start unless something needs the user. No task named → give the summary and ask.
 
 Don't read whole plans, registries, `DECISIONS.md` or `archive/` by default.

@@ -16,7 +16,6 @@ import {
 import { formatCount, formatCurrency, formatPercent } from "@/design-systems/xops/lib/format";
 import {
   formatDate,
-  opportunityTooltip,
   inactiveLicensesMetricTooltip,
 } from "@/app/work/software-observability/xops-all-software/AllSoftwareScreen";
 import { CASE_STUDY_SKU } from "./caseStudyProduct";
@@ -108,7 +107,6 @@ export default function EmployeeDrillDownEmbed({
             metricPercent={data.metricPercent}
             metricTooltip={inactiveLicensesMetricTooltip}
             opportunityValue={data.opportunityValue}
-            opportunityTooltip={opportunityTooltip}
             inactiveRows={data.rows}
             onBack={noop}
             onExportCsv={noop}

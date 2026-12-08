@@ -122,8 +122,6 @@ export type SoftwareProfileFinalMapProps = {
   distributionOnly?: boolean;
   /** Drops the Inactive License Distribution section. */
   hideDistribution?: boolean;
-  /** Shows only the Utilization Status card. */
-  utilizationOnly?: boolean;
   /** With `distributionOnly`: a faded slice of the Utilization Status card
    *  above the distribution. */
   utilizationPeek?: boolean;
@@ -146,7 +144,6 @@ export default function SoftwareProfileFinalMap({
   initialViewBy = "top-departments",
   distributionOnly,
   hideDistribution,
-  utilizationOnly,
   utilizationPeek,
   notesSide,
   totalHeight,
@@ -306,7 +303,6 @@ export default function SoftwareProfileFinalMap({
                 onViewByChange={setViewBy}
                 distributionOnly={distributionOnly}
                 hideDistribution={hideDistribution}
-                utilizationOnly={utilizationOnly}
                 utilizationPeek={utilizationPeek}
               />
             </div>

@@ -29,7 +29,6 @@ export type EmployeeBreakdownViewProps = {
   metricPercent: string;
   metricTooltip: Omit<TooltipProps, "children" | "className">;
   opportunityValue: string;
-  opportunityTooltip: Omit<TooltipProps, "children" | "className">;
   inactiveRows?: InactiveEmployeeRow[];
   terminatedRows?: TerminatedEmployeeRow[];
   onBack: () => void;
@@ -51,7 +50,6 @@ export function EmployeeBreakdownView({
   metricPercent,
   metricTooltip,
   opportunityValue,
-  opportunityTooltip,
   inactiveRows = [],
   terminatedRows = [],
   onBack,

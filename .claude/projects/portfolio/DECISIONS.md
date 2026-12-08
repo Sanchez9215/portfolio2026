@@ -11,7 +11,7 @@ Decisions from the wrap-up session (2026-12-03): what was decided, why, and what
 | Decision | Why | Use in the longer case study |
 |---|---|---|
 | Focusing the MVP states needs only | Solutions listed as requirements appear before they are discovered | Shows problem framing kept separate from solutioning |
-| SaaS-only was decided after Overview Prototype 2: license-model tabs had been designed, with license model breakdown as the focal point, then reviewed and scoped out | That is the real order of events | A focal point cut after designing it: evidence of scope judgment |
+| SaaS became the main focus after Overview Prototype 2. The other license models didn't evolve in much depth, but I kept them and fleshed them out as far as I understood them at the time | That is the real order of events | Focus set by where the money is, without dropping the rest |
 | The dollar value survived losing reliable contract and financial data, as price per seat × (inactive + unassigned), meaning total waste; agreed with the Director of Product | Dropping financials would have removed the value of the product | A constraint turned into a usable measure, with a cross-functional partner |
 | Priority mountain keeps the faded "later" items, worded as needs | Only the top items needed to change | Shows what was deliberately deferred |
 

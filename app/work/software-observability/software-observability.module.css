@@ -325,6 +325,13 @@ section.systemMap {
 .dataLimitationsLogoMicrosoft {
 }
 
+.dataLimitationsLogoServiceNow {
+  height: 20px;
+}
+
+.dataLimitationsLogoZscaler {
+}
+
 /* The intro ends 64px to the left of the snake: --snake-x is the
    line's x from the section's left edge (set by ThresholdDropLine), minus the
    grid's inline padding and the gap. Height just follows the wrapped text. */
@@ -540,10 +547,11 @@ p.contextBody {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-xl);
-  align-items: start;
+  /* Stretched so every card's source sits on the same line. */
+  align-items: stretch;
 }
 
-/* ── section.bridge ─────────────────────────────────────────── */
+/* ── section.bridge─────────────────────────────────────────── */
 /* Intro → Overview Prototype 1. Text recipe matches .roleLens: display block +
    32px detail block (8 columns); the middle slot spans full width for the
    questions × roles interaction. */
@@ -1372,7 +1380,6 @@ section.overviewPrototype1 {
 .calculatingCost > .overviewPrototype1Intro,
 .inactiveLicenseDistribution > .overviewPrototype1Intro,
 .whatShipped > .overviewPrototype1Intro,
-.overviewRevisit > .overviewPrototype1Intro,
 .overviewPrototype1Limitations > .overviewPrototype1Intro,
 .overviewPrototype1Scope > .overviewPrototype1Intro {
   /* Starts at the question row's left edge (column 3), 8 columns wide. */
@@ -1396,6 +1403,41 @@ section.overviewPrototype1 {
    with the heading. */
 .overviewPrototype2Decisions > .overviewPrototype1Intro > p.contextBody {
   grid-column: 1 / 5.5;
+}
+
+/* ── section.overview-revisit ────────────────────────────────
+   Same layout as Data Limitations: intro in the left 6 columns, the Overview
+   in the right 6, both vertically centered. */
+section.overviewRevisit {
+  min-height: 100vh;
+  align-content: center;
+  align-items: center;
+  padding-inline: var(--spacing-4xl);
+  /* The Overview runs off the right edge; no sideways scroll. */
+  overflow-x: clip;
+}
+
+.overviewRevisit > .overviewPrototype1Intro {
+  grid-column: 1 / 7;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: var(--spacing-3xl);
+  row-gap: var(--spacing-md);
+}
+
+.overviewRevisit > .overviewPrototype1Intro > p.contextBody {
+  grid-column: 1 / -1;
+}
+
+.overviewRevisit > .overviewRevisitEmbed {
+  grid-column: 7 / -1;
+  min-width: 0;
+}
+
+/* Sized from the screen's height (as the data dictionary is), at 16:10, so it
+   grows past the right edge instead of shrinking to the columns. */
+.overviewRevisitEmbed > * {
+  width: calc((100vh - 2 * var(--spacing-5xl)) * 1.6);
 }
 
 /* ── section.overview-prototype-1-questions ──────────────────

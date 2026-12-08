@@ -24,6 +24,7 @@ import {
   FilterTabOption,
 } from "../../../../design-systems/xops/components/FilterTabs";
 import { getDataset } from "../../../../design-systems/xops/data/generate";
+import type { Dataset } from "../../../../design-systems/xops/data/types";
 import { formatCount, formatCurrency, formatPercent, formatCountWithPercent } from "../../../../design-systems/xops/lib/format";
 import {
   ProductSummary,
@@ -891,6 +892,7 @@ export function OverviewScreen({
   lockTableScroll = false,
   showSecondaryCards = true,
   initialLifecycleStage = "in-evaluation",
+  dataset,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   embedded = false,
 }: {
@@ -924,8 +926,10 @@ export function OverviewScreen({
   /** Lifecycle stage tab selected on first render (case study's Prototype 2
    *  decisions embed opens on "renewal"). Defaults to "in-evaluation". */
   initialLifecycleStage?: string;
+  /** Case study only: every figure and table reads this in place of the full dataset. */
+  dataset?: Dataset;
 }) {
-  const ds = useMemo(() => getDataset(), []);
+  const ds = useMemo(() => dataset ?? getDataset(), [dataset]);
 
   // Logos are only on in the final design, so they also select the final order.
   const finalDesign = showLogos;

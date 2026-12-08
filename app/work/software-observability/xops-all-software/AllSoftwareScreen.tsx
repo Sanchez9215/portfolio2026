@@ -25,6 +25,7 @@ import {
 } from "../../../../design-systems/xops/components/EmployeeBreakdownView";
 import { TooltipProps } from "../../../../design-systems/xops/components/Tooltip";
 import { getDataset } from "../../../../design-systems/xops/data/generate";
+import type { Dataset } from "../../../../design-systems/xops/data/types";
 import {
   formatCount,
   formatCurrency,
@@ -360,7 +361,10 @@ export function AllSoftwareScreen({
   onNavigate,
   embedded = false,
   hideRegionFilter = false,
+  dataset,
 }: {
+  /** Case study only: every figure and table reads this in place of the full dataset. */
+  dataset?: Dataset;
   onNavigate?: (screen: SoftwareSubKey) => void;
   /** Case study only: hides the region FilterTabs (Global/NA/EMEA/…), leaving the
    *  Add Filter button. */
@@ -373,7 +377,7 @@ export function AllSoftwareScreen({
    *  caused the embed's height/radius jump when this screen mounted. */
   embedded?: boolean;
 }) {
-  const ds = useMemo(() => getDataset(), []);
+  const ds = useMemo(() => dataset ?? getDataset(), [dataset]);
   // Default view: ranked by Inactive Cost (dollars reclaimable), descending — the
   // standard SAM triage order. Non-seat-based rows (cost is not meaningful,
   // rendered "—") sort after all seat-based rows rather than by their raw number.
@@ -605,7 +609,6 @@ export function AllSoftwareScreen({
             metricPercent={employeeBreakdownContext.metricPercent}
             metricTooltip={inactiveLicensesMetricTooltip}
             opportunityValue={employeeBreakdownContext.opportunityValue}
-            opportunityTooltip={opportunityTooltip}
             inactiveRows={inactiveDrillRows}
             onBack={() => setPanelView("profile")}
             onExportCsv={() => console.log("Export CSV:", employeeBreakdownContext.unitValue)}
@@ -622,7 +625,6 @@ export function AllSoftwareScreen({
             metricPercent={employeeBreakdownContext.metricPercent}
             metricTooltip={terminatedEmployeesMetricTooltip}
             opportunityValue={employeeBreakdownContext.opportunityValue}
-            opportunityTooltip={opportunityTooltip}
             terminatedRows={terminatedDrillRows}
             onBack={() => setPanelView("profile")}
             onExportCsv={() => console.log("Export CSV:", employeeBreakdownContext.unitValue)}

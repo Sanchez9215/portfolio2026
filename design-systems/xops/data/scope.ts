@@ -16,6 +16,20 @@ import { createRng, hashString } from "./generate";
 
 export const ALL = "all";
 
+// Keeps only the named publishers' products (purchased, in evaluation, open source).
+// No list returns the original dataset untouched.
+export function publisherDataset(ds: Dataset, publishers?: readonly string[]): Dataset {
+  if (!publishers) return ds;
+  const keep = (row: { publisher: string }) => publishers.includes(row.publisher);
+  const skus = new Set(ds.catalog.filter(keep).map((p) => p.sku));
+  return {
+    ...ds,
+    procurement: ds.procurement.filter((p) => skus.has(p.productSku)),
+    evaluation: ds.evaluation.filter(keep),
+    openSource: ds.openSource.filter(keep),
+  };
+}
+
 export type Scope = {
   region: string; // region code
   businessUnit: string; // parentOrg name

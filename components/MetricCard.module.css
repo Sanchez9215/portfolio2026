@@ -80,3 +80,13 @@
   color: var(--text-primary-strong);
   text-align: left;
 }
+
+/* Subtle citation under the compact label; keeps .source's tertiary color. */
+.compact .source {
+  /* Sits at the card's bottom, so sources line up across a stretched row. */
+  margin-top: auto;
+  font-size: var(--text-body-xs-size);
+  line-height: var(--text-body-xs-lh);
+  letter-spacing: var(--text-body-xs-ls);
+  text-align: left;
+}

@@ -41,36 +41,6 @@ const metricsSpanTop: ColumnTooltip["resolveTarget"] = (_start, o) => {
   };
 };
 
-// System Wide Scaling's connector runs level from its dot and ends on the
-// vertical span (8px right of the Renewal column's outside edge). If the
-// dot is above or below the span, it ends on the nearest end instead.
-const renewalColumnSide: ColumnTooltip["resolveTarget"] = (dot, o) => {
-  const first = document.querySelector(
-    `${LEGACY} tbody tr:first-child td:nth-child(9)`,
-  );
-  const last = symantecRenewalCell(document.body);
-  if (!first || !last) return null;
-  const rf = first.getBoundingClientRect();
-  const rl = last.getBoundingClientRect();
-  const top = rf.top - o.top;
-  const bottom = rl.bottom - o.top;
-  return {
-    x: rf.right + MARKER_GAP * 2 - o.left,
-    y: Math.min(bottom, Math.max(top, dot.y)),
-  };
-};
-
-// The Renewal cell of the row named "Symantec Endpoint Security".
-const symantecRenewalCell = (root: HTMLElement) => {
-  const rows = Array.from(
-    root.querySelectorAll<HTMLElement>(`${LEGACY} tbody tr`),
-  );
-  const row = rows.find((r) =>
-    r.querySelector("td")?.textContent?.includes("Symantec Endpoint Security"),
-  );
-  return row?.querySelector<HTMLElement>("td:nth-child(9)") ?? null;
-};
-
 // Renewal's marker sits MARKER_GAP right of the header's sort button, centred
 // on it.
 const renewalSortRight: ColumnTooltip["resolveTarget"] = (_start, o) => {
@@ -123,22 +93,6 @@ const RIGHT_TOOLTIPS: ColumnTooltip[][] = [
         "A date alone doesn't reveal whether something is approaching, at risk, or past due, forcing users to interpret urgency mentally.",
       target: `${LEGACY} th:nth-child(9)`,
       resolveTarget: renewalSortRight,
-    },
-    {
-      id: "all-software-system-wide-scaling",
-      title: "System Wide Scaling",
-      question:
-        "As software data evolved to support additional personas, tables would eventually overflow pushing key information into horizontal scroll. This was already visible in other lifecycle views and needed a scalable fix.",
-      target: `${LEGACY} th:nth-child(8) [class*="headerLabelGroup"]`,
-      anchor: "center",
-      resolveTarget: renewalColumnSide,
-      // Down the outside (right) edge of the Renewal column, first row to the
-      // Symantec Endpoint Security row.
-      spanLine: {
-        from: `${LEGACY} tbody tr:first-child td:nth-child(9)`,
-        to: symantecRenewalCell,
-        axis: "vertical",
-      },
     },
   ],
 ];

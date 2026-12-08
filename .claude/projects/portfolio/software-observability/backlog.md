@@ -4,6 +4,9 @@ Read only the entry for the section being worked on. Delete an entry when the us
 
 ## Deferred (Roadmap)
 
+- **Full presentation version of the case study** (user): add the working sessions with customer success, engineers and advisors. Left off the web version.
+- **Table UX fixes** (custom columns, drag to reorder): not needed in this web version.
+
 - **Final Overview tables: clean up columns** (user, revisit later) — way too many columns, Renewal stage especially; the Operational order could be closer to All Software's. The current order (`FINAL_COLUMN_ORDER` in `xops-overview/OverviewScreen.tsx`) is not approved.
 - **Focusing the MVP: no orphans** (user, eventually) — fix the mountain labels' body text so no line ends on a single word. The section is otherwise approved.
 - **After production launch: tooltips** (user) — fix the swatch and the content of the tooltips, content specifically on the Overview; add tooltips anywhere else they are missing. Swatch: possibly go back to a square swatch everywhere. Overview: maybe add a breakdown of the top 5 titles that make up the data point.

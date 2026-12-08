@@ -98,7 +98,7 @@ const ROWS: DictionaryRow[] = [
     definition:
       "Licenses assigned to a user with no activity within a defined period (30/60/90 days).",
     criticality:
-      "Critical: establishes the reclaim opportunity baseline — this case study's core thesis.",
+      "Critical: establishes the reclaim opportunity baseline.",
     calculation: "Users with no activity > 30 / 60 / 90 days",
     painPointsSolved:
       "Enables reclaiming unused licenses and improves spend efficiency.",
