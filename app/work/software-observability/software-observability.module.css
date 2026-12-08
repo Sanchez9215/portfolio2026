@@ -2957,16 +2957,16 @@ section.inactiveLicenseDistribution > :is(.inactiveLicenseDistributionLeft, .ina
   margin-bottom: 0;
 }
 
-/* ── section.overview-final ── */
+/* ── section.what-shipped ── */
 
 /* Center 8 columns, like the prototype frames above. */
-.overviewFinal > * {
+.whatShipped > * {
   grid-column: 3 / 11;
 }
 
 /* One screen tall; the prototype scrolls inside it. */
-.overviewFinalViewport,
-.overviewFinalViewport > div {
+.whatShippedViewport,
+.whatShippedViewport > div {
   height: 100vh;
 }
 
