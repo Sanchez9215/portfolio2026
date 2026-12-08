@@ -22,6 +22,11 @@
   --block-2xl-ls: var(--text-body-lg-ls);
   --detail-line-height: var(--text-body-lg-lh);
   --intro-padding-bottom: var(--spacing-3xl);
+  --label-weight: var(--font-weight-regular);
+  --intro-title-weight: var(--font-weight-semibold);
+  --intro-title-size: var(--text-heading-2xl-size);
+  --intro-title-lh: var(--text-heading-2xl-lh);
+  --intro-title-ls: var(--text-heading-2xl-ls);
 }
 
 /* ── section.brief ──────────────────────────────────────────── */

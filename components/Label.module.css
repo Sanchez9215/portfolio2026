@@ -1,6 +1,7 @@
 .label {
   font-family:    var(--font-family-display);
-  font-weight:    var(--font-weight-regular);
+  /* --label-weight: opt-in hook so one page can change every Label's weight */
+  font-weight:    var(--label-weight, var(--font-weight-semibold));
   text-transform: uppercase;
   word-spacing:   var(--word-spacing-display);
 }

@@ -48,13 +48,15 @@
   gap: var(--spacing-md);
 }
 
-/* h1 — heading-2xl, Cabinet Grotesk semibold, sentence case (Figma node 641:7270) */
+/* h1 — display-md, Cabinet Grotesk bold, sentence case (Figma node 641:7270).
+   --intro-title-*: opt-in hooks so one page can restyle its title without
+   touching the other case studies. */
 .title {
   font-family: var(--font-family-body);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--text-heading-2xl-size);
-  line-height: var(--text-heading-2xl-lh);
-  letter-spacing: var(--text-heading-2xl-ls);
+  font-weight: var(--intro-title-weight, var(--font-weight-bold));
+  font-size: var(--intro-title-size, var(--text-display-md-size));
+  line-height: var(--intro-title-lh, var(--text-display-md-lh));
+  letter-spacing: var(--intro-title-ls, var(--text-display-md-ls));
   color: var(--text-primary);
 }
 
