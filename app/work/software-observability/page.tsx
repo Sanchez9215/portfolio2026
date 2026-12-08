@@ -13,6 +13,8 @@ import SapAribaLogo from "@/components/case-studies/software-observability/SapAr
 import FlexeraLogo from "@/components/case-studies/software-observability/FlexeraLogo";
 import MicrosoftLogo from "@/components/case-studies/software-observability/MicrosoftLogo";
 import OktaLogo from "@/components/case-studies/software-observability/OktaLogo";
+import ServiceNowLogo from "@/components/case-studies/software-observability/ServiceNowLogo";
+import ZscalerLogo from "@/components/case-studies/software-observability/ZscalerLogo";
 import Tag from "@/components/Tag";
 import LabelBlock from "@/components/LabelBlock";
 import Block from "@/components/Block";
@@ -144,10 +146,6 @@ const FinalAllSoftwareEmbed = dynamic(
   () =>
     import("@/components/case-studies/software-observability/FinalAllSoftwareEmbed"),
 );
-const OverviewSpendLifecycleEmbed = dynamic(
-  () =>
-    import("@/components/case-studies/software-observability/OverviewSpendLifecycleEmbed"),
-);
 // const RowAnatomyHotspots = dynamic(
 //   () =>
 //     import("@/components/case-studies/software-observability/RowAnatomyHotspots"),
@@ -207,7 +205,7 @@ const CORE_VALUE_STEPS: {
     label: "Surface Financial Impact",
     body: "Identify the software with the highest inactive cost before renewal.",
     card: {
-      title: "Inactive Cost = Inactive Licenses × Seat Price",
+      title: "Inactive Cost = Inactive Licenses × Cost per License",
       columns: ["Inactive Cost", "Inactive Licenses"],
       rows: [
         { cells: ["$282,210", "690"] },
@@ -234,6 +232,35 @@ const CORE_VALUE_STEPS: {
         { cells: ["IT", "43"] },
       ],
     },
+  },
+];
+
+const IMPACT_STEPS = [
+  {
+    label: "From Zero to AI Agent",
+    body: "Software didn't exist in XOPS. This work laid the groundwork for its Software Asset Manager, an AI agent that handles license optimization on its own.",
+  },
+  {
+    label: "Millions Reclaimed",
+    body: (
+      <>
+        That foundation later helped Broadcom cut unused software licenses,
+        saving millions of dollars each year, as reported in{" "}
+        <a
+          href="https://www.wsj.com/articles/it-departments-are-overloaded-with-busy-work-can-ai-change-that-19a9f667"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.inlineLink}
+        >
+          The Wall Street Journal
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    label: "A New Revenue Line",
+    body: "XOPS gained a new source of revenue, a product showing customers what software they own, what it costs, who has it and how it connects to their other assets across its lifecycle.",
   },
 ];
 
@@ -331,8 +358,8 @@ export default function SoftwareObservabilityPage() {
               </p>
             </div>
             <Block size="lg" className={styles.contextBody}>
-              I’m not a SAM expert. I focused my research around 3 core
-              questions and roles and ramped up using Claude &amp; Chat GPT.
+              I’m not a SAM expert. I focused my research around 4 core
+              questions and 3 roles and ramped up using Claude &amp; Chat GPT.
             </Block>
           </div>
           {/* <BridgeLens /> — the "distinct lens" text block, hidden for now, not deleted */}
@@ -356,7 +383,7 @@ export default function SoftwareObservabilityPage() {
             <div className={styles.contextHead}>
               <Label size="sm">Data Limitations</Label>
               <p className={styles.contextHeading}>
-                With integrations work not started,
+                With integration work not started,
                 <br />I was in the dark in terms of the data we could count on.
               </p>
             </div>
@@ -371,7 +398,6 @@ export default function SoftwareObservabilityPage() {
               realistic data to prototype against.
             </Block>
           </div>
-          {/* TODO: add Zscaler and ServiceNow logos here (final list to confirm); see progress.md Deferred. */}
           <div className={styles.dataLimitationsIntegrations}>
             <SapAribaLogo
               className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoAriba}`}
@@ -385,6 +411,8 @@ export default function SoftwareObservabilityPage() {
             <MicrosoftLogo
               className={`${styles.dataLimitationsLogo} ${styles.dataLimitationsLogoMicrosoft}`}
             />
+            <ServiceNowLogo className={styles.dataLimitationsLogo} />
+            <ZscalerLogo className={styles.dataLimitationsLogo} />
           </div>
           {/* section.data-dictionary now lives in this row: the table + intent
               card sit to the right of the intro. */}
@@ -1067,7 +1095,7 @@ export default function SoftwareObservabilityPage() {
               </p>
             </div>
             <Block size="lg" className={styles.contextBody}>
-              To direct waste recovery efforts, annual spend by billing model
+              To direct waste recovery efforts, annual spend by licensing model
               became the focal point.
               <br />
               Enterprise SaaS was the priority, where we expected most waste to
@@ -1116,7 +1144,8 @@ export default function SoftwareObservabilityPage() {
             <Block size="lg" className={styles.contextBody}>
               The final design sorted software by inactive cost, and
               flagged renewal along with usage statuses, so priorities are clear
-              at a glance.
+              at a glance. I carried the same approach back to the final
+              Overview.
             </Block>
           </div>
           {/* Detail line hidden for now:
@@ -1132,10 +1161,10 @@ export default function SoftwareObservabilityPage() {
             data-table-anatomy-intro
           >
             <div className={styles.contextHead}>
-              <Label size="sm">Table Close-Up</Label>
+              <Label size="sm">Trust Through Transparency</Label>
               <p className={styles.contextHeading}>
-                Tooltips providing label definitions and calculation
-                transparency, so users can interpret data with confidence.
+                Every definition and calculation is a hover away, so teams can
+                act on the numbers.
               </p>
             </div>
           </div>
@@ -1147,12 +1176,6 @@ export default function SoftwareObservabilityPage() {
           </AnatomyFrame>
           */}
           <AnatomyTooltipsRow data-table-anatomy-notes />
-          <div className={styles.overviewPrototype1Intro}>
-            <Block size="lg" className={styles.contextBody}>
-              I carried the same cost columns and status tags back to the final
-              Overview, so both pages read the same way.
-            </Block>
-          </div>
           {/* <PageCenterLine endAbove="[data-prototype-tabs]" /> — the line above the tab row, hidden for now, not deleted */}
           {/* <PageCenterLine startBelow="[data-all-software-embed]" /> — the line below the embed, hidden for now, not deleted */}
         </Section>
@@ -1336,9 +1359,10 @@ export default function SoftwareObservabilityPage() {
               </p>
             </div>
             <Block size="lg" className={styles.contextBody}>
-              We later deprioritized the timeline to focus on reclamation, but
-              the work still paid off by surfacing the requirement early, so the
-              team was ready when we picked it up.
+              We later deprioritized the timeline to focus on helping teams
+              reclaim licenses not being used, but the work still paid off by
+              surfacing the requirement early, so the team was ready when we
+              picked it up.
             </Block>
           </div>
           {/* Display block replaced by the embed's own caption (same label size
@@ -1363,9 +1387,8 @@ export default function SoftwareObservabilityPage() {
                 <div className={styles.contextHead}>
                   <Label size="sm">Unifying Systems</Label>
                   <p className={styles.contextHeading}>
-                    XOPS unifies systems to give teams observability across
-                    asset lifecycles. Every asset profile surfaced its
-                    relationships to employees, devices, and financials.
+                    XOPS unifies systems, so every asset profile is designed to
+                    show its relationships to employees, devices and financials.
                   </p>
                 </div>
                 <Block size="lg" className={styles.contextBody}>
@@ -1480,15 +1503,15 @@ export default function SoftwareObservabilityPage() {
                 <div className={styles.contextHead}>
                   <Label size="sm">Calculating Cost</Label>
                   <p className={styles.contextHeading}>
-                    Keeping a dollar figure without the financial data.
+                    Leveraging cost per license to keep a dollar figure.
                   </p>
                 </div>
                 <Block size="lg" className={styles.contextBody}>
-                  Most of the financial data we expected didn&apos;t arrive in
-                  time. Rather than drop cost and lose that value for customers,
-                  I worked closely with our Director of Product, and we
-                  calculated total spend and unused cost from seat price.
-                  Inactive cost is the part teams can reclaim.
+                  Most of the financial data we expected from integrations
+                  didn&apos;t arrive in time. Rather than take cost away from
+                  customers, our Director of Product and I calculated total
+                  spend and unused cost from cost per license. Inactive cost is the
+                  part teams can reclaim.
                 </Block>
               </div>
               <UnusedCostFormula className={styles.calculatingCostFormula} />
@@ -1838,41 +1861,79 @@ export default function SoftwareObservabilityPage() {
           <InactiveLicenseDistributionMap />
         </Section>
 
+        {/* ── section.what-shipped ── */}
+        <Section className={styles.whatShipped}>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">What Shipped</Label>
+              <p className={styles.contextHeading}>
+                We shipped with Microsoft and ServiceNow data.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              Near the end of the profile designs, it became clear that Flexera
+              and Zscaler data would be missing. Microsoft and ServiceNow still
+              held the value: customers used both, and a large share of software
+              spend sits there, especially with Microsoft. Because I designed for
+              all software types, other sources can plug in later with some
+              adjustments. The screens that follow show the full design.
+            </Block>
+          </div>
+        </Section>
+
         {/* ── section.overview-revisit ── */}
         <Section className={styles.overviewRevisit}>
-          <LabelBlock
-            className={styles.overviewRevisitTextBlock}
-            size="display"
-            label="Software Overview Revisit"
-            body="Early Software Insights discussions revealed utilization and compliance would have dedicated dashboards, making them redundant in the Overview page."
-          />
-          <Block size="lg" className={styles.overviewRevisitDetailBlock}>
-            I removed them, refocusing the page on annual spend, licensing
-            models, and lifecycle stage distribution.
-          </Block>
+          <div className={styles.overviewPrototype1Intro}>
+            <div className={styles.contextHead}>
+              <Label size="sm">Software Overview Revisit</Label>
+              <p className={styles.contextHeading}>
+                Trimming the Overview to make room for Insights.
+              </p>
+            </div>
+            <Block size="lg" className={styles.contextBody}>
+              We knew the next step was an Insights view covering utilization,
+              compliance and financials at an aggregate level. I removed the
+              overlapping cards and kept the Overview focused on annual spend,
+              licensing models and lifecycle stages.
+            </Block>
+          </div>
         </Section>
 
         {/* ── section.overview-final ── */}
+        {/* Doubles as the final experience: opens on the final Overview and
+            clicks through to All Software. */}
         <Section className={styles.overviewFinal}>
-          <ImgCard caption="Final Overview Page">
-            <LazyMount>
-              <OverviewSpendLifecycleEmbed />
-            </LazyMount>
-          </ImgCard>
+          <AnatomyFrame>
+            <div className={styles.overviewFinalViewport}>
+              <LazyMount>
+                <FinalExperienceEmbed />
+              </LazyMount>
+            </div>
+          </AnatomyFrame>
         </Section>
 
-        {/* ── section.final-experience ── */}
-        <Section className={styles.finalExperience}>
-          <ImgCard
-            variant="embed"
-            allowOverflow
-            caption="Final Experience"
-            height="100vh"
-          >
-            <LazyMount>
-              <FinalExperienceEmbed />
-            </LazyMount>
-          </ImgCard>
+        {/* ── section.impact-outcomes ── Core value Workflow's step layout,
+            without the cards. */}
+        <Section className={styles.coreValueWorkflow}>
+          <div className={styles.contextHead}>
+            <Label size="sm">Impact</Label>
+            <p className={styles.contextHeading}>
+              Value for customers, the platform and revenue.
+            </p>
+          </div>
+          <div className={styles.coreValueSteps}>
+            {IMPACT_STEPS.map((step, index) => (
+              <div key={step.label} className={styles.coreValueStep}>
+                <div className={styles.coreValueStepContent}>
+                  <div className={styles.coreValueStepHead}>
+                    <Label size="sm">{`0${index + 1}`}</Label>
+                    <Label size="sm">{step.label}</Label>
+                  </div>
+                  <p className={styles.coreValueStepBody}>{step.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </Section>
 
         {SHOW_CUT_SECTIONS && (

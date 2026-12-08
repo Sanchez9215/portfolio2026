@@ -4,10 +4,10 @@ Facts for copy: `story-facts.md`. Older plans: `earlier-plans.md`. Below, "this 
 
 ## Finish list
 Remove an item once the user approves it.
-1. Review of Calculating Cost, All Software closing sentence, Core value Workflow move + older unchecked visuals (`progress.md`)
-2. New section: what shipped
-3. Closing: impact, reflection, next steps
-4. Full storyline check
+1. Story check: three open questions (`progress.md`)
+2. Visual checks (`progress.md`), including Core value Workflow's new spot
+3. What Shipped heading
+4. Closing: Next Steps with Insights designs (on hold); Impact is done
 5. Delete unused pieces
 
 ## Wrap-up: storyline review (current state — start from progress.md's "PICK UP HERE" entry)
@@ -36,13 +36,15 @@ Remove an item once the user approves it.
 | 8 | Core Value Workflow + Inactive License Distribution | Once adjacent, both say waste concentrates in departments | Trim one |
 | 9 | Overview P2 | Compliance "root cause" later narrowed to over-assignment, unexplained | Explain in pivot beat or "what shipped" |
 
-**Applied 2026-12-04, awaiting the user's review (agent-written copy listed in progress.md):** no Phase 1 Focus / Scope section; SaaS stays in Overview Prototype 2; new Calculating Cost section after Unifying Systems (cost basis not announced before it); Core value Workflow moved after Scoping the Flow. What Shipped covers the cut to Microsoft and ServiceNow data.
+**Names (user decision):** "cost per license" (not "seat price") and "licensing model" (not "billing model") in page copy.
+
+**Applied 2026-12-04, copy since reviewed:** no Phase 1 Focus / Scope section; SaaS stays in Overview Prototype 2; new Calculating Cost section after Unifying Systems (cost basis not announced before it); Core value Workflow moved after Scoping the Flow. What Shipped covers the cut to Microsoft and ServiceNow data.
 
 **Story order from the MVP on (approved by the user)**
 1. Focusing the MVP (needs only): turns research into what this version must do, so each solution can appear later as worked out.
 2. Overview Prototype 2: answers those needs, license model breakdown as focal point; sets up the next beat.
 3. (No separate section here.)
-4. All Software View: first use of the dollar value to rank software; ends with the tags-carried-back sentence.
+4. All Software View: first use of the dollar value to rank software; the tags-carried-back sentence closes the intro description under the heading (user moved it up from the section's end).
 5. Software Profile, Lifecycle Timeline, Unifying Systems: which software → why → history → relationships. Then NEW Calculating Cost: how cost survived the missing financial data.
 6. Scoping the Flow: how far the product can act on its own; why end-to-end reclaim was left out.
 7. Core Value Workflow: what remains after the cut (find waste, value it, narrow to who holds it).
@@ -71,10 +73,10 @@ Data Limitations: add Zscaler + ServiceNow logos as expected sources, which "wha
 - AI-assisted flow: already in Working Backwards + Data Limitations copy; proposed one Reflection card, nothing more mid-page (Parallel Prototyping stays out).
 - Software Profile lacks the "system of record" intro idea; jump from All Software is abrupt.
 - Design System Refinements hidden: no design-system/scale story.
-- Final Experience needs one framing sentence.
+- Final Experience (user decision): no separate section; the framed final Overview after Overview Revisit is the clickable final experience. `OverviewSpendLifecycleEmbed.tsx` is now unused (delete at wrap-up).
 - Storyline check: Unifying Systems' Financial Data card (user: keep as is) and Calculating Cost give different reasons (needs its own initiative / data didn't arrive in time); confirm they read together. Overview Prototype 2's notes mention contract details that the page never revisits.
 - Compliance copy vs screen mismatch (see Notes the user flagged, above).
-- Closing: proposed Impact (outcomes first) → Reflection → Next Steps; confirm whether a separate "repeat impact" recap is wanted. Existing versions are hidden behind `SHOW_CUT_SECTIONS`; the page currently ends on the Final Experience embed.
+- Closing (user decision): Impact → Next Steps, no Reflection. Impact uses the Core value Workflow step format; Next Steps shows the Insights designs (source still needed from the user). Existing versions are hidden behind `SHOW_CUT_SECTIONS`; the page currently ends on the framed final prototype.
 - Goal cards depend on hidden Insights & Goals / Defining Success: recommended rewriting Impact so it doesn't need them.
 - User to supply: velocity, Broadcom number, the metric cut between Prototype 1 and 2, $45M sourcing (this file says Zylo $19.8M).
 

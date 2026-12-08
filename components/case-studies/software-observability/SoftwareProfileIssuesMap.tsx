@@ -80,7 +80,7 @@ export const ISSUES_PROFILE_HOTSPOTS: AnnotationHotspotData[] = [
     flip: true,
     flipVertical: true,
     title: "Low Visibility of Underutilized Cost",
-    body: "Educational tooltips help clarify status definitions and calculation logic in context, improving transparency and decision speed by reducing ambiguity.",
+    body: "The cost of underused licenses sat among other figures, so the savings opportunity was easy to miss.",
   },
 ];
 

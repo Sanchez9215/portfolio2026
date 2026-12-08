@@ -570,7 +570,7 @@ const COLUMN_TOOLTIPS: (ColumnTooltips | null)[] = [
           target:
             '[data-hotspot="total-licenses-owned"] > :nth-child(3) > :first-child > :first-child > :first-child',
           title: "Licensing Models",
-          question: "How\u2019s our software broken down by billing model?",
+          question: "How\u2019s our software broken down by licensing model?",
           role: "SAM",
         },
       ],

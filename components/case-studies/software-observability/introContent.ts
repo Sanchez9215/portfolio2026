@@ -40,17 +40,16 @@ export const softwareObservabilityIntro: CaseStudyIntro = {
 
   impact: [
     {
-      badge: "0 → 1",
-      heading: "Platform Expansion",
-      body: "Software unlocked a new layer of cross-system automation, opening a new revenue stream for XOPS beyond employee and device data.",
+      heading: "From Zero to AI Agent",
+      body: "Software didn't exist in XOPS. This work laid the groundwork for its Software Asset Manager, an AI agent that handles license optimization on its own.",
     },
     {
       heading: "Millions Reclaimed",
-      body: "Autonomous license optimization enabled customers like Broadcom to identify and recover millions of dollars in waste.",
+      body: "That foundation later helped Broadcom cut unused software licenses, saving millions of dollars each year, as reported in The Wall Street Journal.",
     },
     {
-      heading: "Revenue & Sales Driver",
-      body: "The new module became a consistent presence in enterprise sales demos, revealing the depth of XOPS' system of intelligence.",
+      heading: "A New Revenue Line",
+      body: "XOPS gained a new source of revenue, a product showing customers what software they own, what it costs, who has it and how it connects to their other assets across its lifecycle.",
     },
   ],
 };

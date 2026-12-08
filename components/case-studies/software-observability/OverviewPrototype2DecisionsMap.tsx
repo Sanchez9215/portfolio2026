@@ -73,7 +73,7 @@ const DECISION_HOTSPOTS: AnnotationHotspotData[] = [
     targetId: "compliance-granularity",
     flip: true,
     title: "Compliance Granularity",
-    body: "Replaced status-based groupings with non-compliance type, surfacing shadow IT, version and edition mismatch, and duplicate assignments as the primary signals. What data we'd receive was still unknown, so this stayed open until we had more clarity.",
+    body: "Replaced status-based groupings with non-compliance type, surfacing over-assignment, shadow IT, version and edition mismatch, and duplicate assignments as the primary signals. What data we'd receive was still unknown, so this stayed open until we had more clarity.",
   },
   {
     ...NO_INSIGHT,

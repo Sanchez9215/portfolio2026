@@ -12,8 +12,8 @@ function Term({ tag, text }: { tag: string; text: string }) {
   );
 }
 
-// Total Unused Cost = Seat Price × (Inactive + Unassigned), then Total Spend =
-// Seat Price × Purchased, as cards in the FeasibilityDiagram style.
+// Total Unused Cost = Cost per License × (Inactive + Unassigned), then Total
+// Spend = Cost per License × Purchased, as cards in the FeasibilityDiagram style.
 export default function UnusedCostFormula({
   className,
 }: {
@@ -21,20 +21,20 @@ export default function UnusedCostFormula({
 }) {
   return (
     <div className={`${styles.formula}${className ? ` ${className}` : ""}`}>
-      <Term tag="Total Unused Cost" text="What we pay for unused licenses." />
+      <Term tag="Total Unused Cost" text="Spend on unused licenses." />
       <span className={styles.symbol}>=</span>
-      <Term tag="Seat Price" text="What one license costs." />
+      <Term tag="Cost per License" text="What one license costs." />
       <span className={styles.symbol}>× (</span>
       <Term tag="Inactive" text="Assigned, no activity in 90+ days." />
       <span className={styles.symbol}>+</span>
-      <Term tag="Unassigned" text="Bought, never handed out." />
+      <Term tag="Unassigned" text="Bought, never assigned." />
       <span className={styles.symbol}>)</span>
 
       <div className={styles.rowStart}>
-        <Term tag="Total Spend" text="What we pay for all licenses." />
+        <Term tag="Total Spend" text="Spend on all licenses." />
       </div>
       <span className={styles.symbol}>=</span>
-      <Term tag="Seat Price" text="What one license costs." />
+      <Term tag="Cost per License" text="What one license costs." />
       <span className={styles.symbol}>×</span>
       <Term tag="Purchased" text="Every license bought." />
     </div>

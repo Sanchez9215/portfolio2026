@@ -7,7 +7,7 @@ export type PriorityItem = { title: string; body: string; level: number; opacity
 
 export const PRIORITY_ITEMS: PriorityItem[] = [
   { title: "Usage visibility", level: 0.88, opacity: 1, body: "See which licenses are in use and which aren't." },
-  { title: "Compliance risk", level: 0.8, opacity: 1, body: "Start with over-assignment, the easiest to spot, but stay open to other risks integration work could uncover." },
+  { title: "Compliance risk", level: 0.8, opacity: 1, body: "Surface risks like over-assignment, and stay open to others integration work could uncover." },
   { title: "Cost of waste", level: 0.72, opacity: 1, body: "Put a dollar figure on unused licenses." },
   { title: "Renewal timing", level: 0.64, opacity: 1, body: "Know when a decision is due before a contract renews." },
   { title: "Waste ownership", level: 0.57, opacity: 1, body: "Know which teams and people hold unused licenses." },

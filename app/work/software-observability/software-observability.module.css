@@ -295,8 +295,11 @@ section.systemMap {
   align-self: start;
   /* Lines up with the intro text, which is inset by the intro's own padding. */
   padding-inline-start: var(--spacing-3xl);
-  display: flex;
-  flex-wrap: nowrap;
+  /* Four logos, then the rest below on the same columns. */
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  justify-items: start;
   align-items: center;
   gap: var(--spacing-xl);
 }
@@ -664,6 +667,12 @@ section.bridge {
   line-height: var(--text-body-md-lh);
   letter-spacing: var(--text-body-md-ls);
   color: var(--text-primary-strong);
+}
+
+/* Same recipe as the Session Replay intro's inline link. */
+.inlineLink {
+  color: currentColor;
+  text-decoration: underline;
 }
 
 /* ── section.our-target ─────────────────────────────────────── */
@@ -1362,6 +1371,8 @@ section.overviewPrototype1 {
 .scopingTheFlow > .overviewPrototype1Intro,
 .calculatingCost > .overviewPrototype1Intro,
 .inactiveLicenseDistribution > .overviewPrototype1Intro,
+.whatShipped > .overviewPrototype1Intro,
+.overviewRevisit > .overviewPrototype1Intro,
 .overviewPrototype1Limitations > .overviewPrototype1Intro,
 .overviewPrototype1Scope > .overviewPrototype1Intro {
   /* Starts at the question row's left edge (column 3), 8 columns wide. */
@@ -2904,30 +2915,17 @@ section.inactiveLicenseDistribution > :is(.inactiveLicenseDistributionLeft, .ina
   margin-bottom: 0;
 }
 
-/* ── section.final-experience ── */
-
-.finalExperience > * {
-  grid-column: 1 / -1;
-}
-
-/* ── section.overview-revisit ── */
-
-.overviewRevisit {
-  row-gap: var(--spacing-xl);
-}
-
-.overviewRevisitTextBlock {
-  grid-column: 1 / 9;
-}
-
-.overviewRevisitDetailBlock {
-  grid-column: 1 / 4;
-}
-
 /* ── section.overview-final ── */
 
+/* Center 8 columns, like the prototype frames above. */
 .overviewFinal > * {
-  grid-column: 1 / -1;
+  grid-column: 3 / 11;
+}
+
+/* One screen tall; the prototype scrolls inside it. */
+.overviewFinalViewport,
+.overviewFinalViewport > div {
+  height: 100vh;
 }
 
 /* ── section.completion ── */

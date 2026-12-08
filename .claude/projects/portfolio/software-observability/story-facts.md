@@ -47,3 +47,13 @@ Story facts from the user's own brain dumps — source material for copy, not co
 **Financial data, current account (user, 2026-12-04; replaces 'defined a cost layer so we wouldn't be blocked'):** early designs assumed financial data would arrive with integrations. It didn't, so leadership and the user calculated cost rather than cut it. Renewal dates did come through (a Data Ops priority; user: 'i think somehow'). Total Spend ended up calculated from seat price. The Unifying Systems 'Financial Data / Descoped' card stays as is.
 
 **Cost formulas (user confirmed, 2026-12-04):** Total Spend = seat price x purchased. Unused cost (from an early design) = (unassigned waste per month x 12) + (inactive waste per month x 12); that design's 'Assigned & Unused' was later renamed 'Inactive'. Earlier designs' cost figures assumed integration data; don't announce the seat-price basis before the financial descoping.
+
+**Closing facts (user confirmed all, 2026-12-07):** software views were used in enterprise sales conversations; the work later contributed to millions in unused license savings for customers like Broadcom; it opened a new line of revenue for XOPS; a later phase added portfolio (Insights) dashboards comparing vendors. Next Steps = that Insights phase, shown with the Insights designs.
+
+**Impact, two parts (user, 2026-12-07):** (1) Software became a new line of revenue: a software module sold to current or new customers for observability into their software licenses / portfolios. It was a sales driver, a new tool that made teams excited because the pain point loses a lot of money ("sales conversations" is too weak). (2) Existing automated workflows became more valuable: onboarding can assign the correct licenses for a role along with the device, so employees are ready on day one; offboarding recovers those licenses.
+
+**Broadcom savings source (user-supplied):** WSJ, https://www.wsj.com/articles/it-departments-are-overloaded-with-busy-work-can-ai-change-that-19a9f667 (print Aug 18, 2025). Broadcom's Stanley Toh says eliminating unused software license spend is millions of dollars in savings each year. Software Asset Manager agent: user confirms it grew from this work (every new XOPS domain started with observability).
+
+**Compliance order (user, 2026-12-07):** over-assignment was always part of compliance, including in Overview Prototype 2; the decision to make it the main focus came after Prototype 2.
+
+**Table Close-Up (user, 2026-12-07):** keep it. It exists to show the tooltip content in detail; it needs a new label about transparency / building trust. Lifecycle Timeline's three blocks stay for now.
