@@ -9,10 +9,12 @@
 import type { CaseStudyIntro } from "@/components/case-studies/caseStudyIntro";
 
 export const dataHealthMonitorIntro: CaseStudyIntro = {
-  titleLines: ["Data Health", "Monitor"],
+  label: "Data Health Monitor",
+
+  titleLines: ["Taking a customer's CMDB data to 99%+ accuracy to power autonomous IT operations."],
 
   description:
-    "Continuous monitoring of enterprise configuration data to surface health and certification status, reducing operational risk and powering reliable AI automation for Fortune 500 teams.",
+    "I led the design of a data health system that monitors enterprise IT asset data (CMDB), shows certification status by domain, and tells teams what to fix.",
 
   meta: [
     {
@@ -24,7 +26,7 @@ export const dataHealthMonitorIntro: CaseStudyIntro = {
     },
     {
       label: "Role",
-      body: "Lead Product Designer",
+      body: "Lead Designer",
     },
     {
       label: "Timeline",
@@ -41,13 +43,16 @@ export const dataHealthMonitorIntro: CaseStudyIntro = {
 
   impact: [
     {
-      badge: "0 → 1",
-      heading: "Platform Expansion",
-      body: "DHM introduced the data trust layer autonomous outcomes depended on. This marked XOPS' evolution into enterprise data governance.",
+      heading: "99%+ Data Accuracy",
+      body: "Data Health Monitor audited employee data for a pharmaceutical leader, bringing accuracy to 99%+ across a seasonal workforce of 3,000–5,000.",
     },
     {
-      heading: "99%+ Data Accuracy",
-      body: "DHM continuously audited contractor data for a pharmaceutical leader, driving data accuracy to 99%+ across a seasonal workforce of 5,000.",
+      heading: "0 → 1 New Module",
+      body: "Data Health Monitor didn't exist in XOPS. It gave AI agents reliable data to act on.",
+    },
+    {
+      heading: "Entering Data Governance",
+      body: "This work marked XOPS's move into enterprise data governance.",
     },
   ],
 };

@@ -19,6 +19,7 @@ Don't read whole plans, registries, `DECISIONS.md` or `archive/` by default.
 - Unknown detail → ask; don't dig through Figma or unrelated code to guess it.
 - Before changing any `.tsx`, `.css` or token file, read `.claude/skills/design/SKILL.md`. A hook blocks the edit otherwise. Edit those files with Edit/Write, never through the shell.
 - Building several pieces toward one goal: check them together at the end.
+- Before pushing to production, list every other page that would look different (shared components, styles and XOPS product screens) and ask about all of it at once.
 
 ## What gets saved
 

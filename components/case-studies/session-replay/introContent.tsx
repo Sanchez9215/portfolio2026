@@ -7,27 +7,14 @@
  */
 
 import type { CaseStudyIntro } from "@/components/case-studies/caseStudyIntro";
-import styles from "./introContent.module.css";
 
 export const sessionReplayIntro: CaseStudyIntro = {
-  titleLines: ["Session Replay"],
+  label: "Session Replay",
 
-  description: (
-    <>
-      Transformed{" "}
-      <a
-        href="https://www.heap.io/platform/session-replay"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={styles.inlineLink}
-      >
-        Heap&apos;s player
-      </a>{" "}
-      from a passive experience into a diagnostic hub by introducing searchable
-      event logs, session details, and user history to accelerate issue
-      resolution.
-    </>
-  ),
+  titleLines: ["Turning Heap's session replay from a video into a diagnostic tool for support teams."],
+
+  description:
+    "I led the design of searchable event logs, session details and user history in Heap's session player, so support teams could find the cause of an issue without being forced to watch a session end to end.",
 
   meta: [
     {
@@ -36,7 +23,7 @@ export const sessionReplayIntro: CaseStudyIntro = {
     },
     {
       label: "Role",
-      body: "Lead Product Designer",
+      body: "Lead Designer",
     },
     {
       label: "Timeline",
@@ -54,11 +41,12 @@ export const sessionReplayIntro: CaseStudyIntro = {
 
   impact: [
     {
-      heading: "Competitive Retention & Acquisition",
-      body: "The new player closed new deals and retained customers against competitors, strengthening Heap ahead of its Contentsquare acquisition.",
+      heading: "Set Heap Apart",
+      body: "The new player helped close deals with customers replacing their session replay tool, and set Heap apart in product analytics ahead of its Contentsquare acquisition.",
     },
     {
-      heading: "10% Usage Growth",
+      heading: "More Replay Viewing",
+      body: "Contributed to a 10% increase in session replay viewing within the first months after launch.",
     },
   ],
 };

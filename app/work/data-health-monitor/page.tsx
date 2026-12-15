@@ -13,7 +13,7 @@ export default function DataHealthMonitorPage() {
   return (
     <>
       <Nav />
-      <main style={{ paddingTop: "var(--nav-height)" }}>
+      <main className={styles.page} style={{ paddingTop: "var(--nav-height)" }}>
         <SectionIntroductionEntry />
 
         <Section className={styles.brief}>

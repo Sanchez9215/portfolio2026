@@ -203,6 +203,8 @@ export function OrchestrationGraph({
   const [tooltipAnchor, setTooltipAnchor] = useState<{
     x: number;
     y: number;
+    /** On-screen size ÷ layout size of the plot (below 1 inside a scaled-down embed). */
+    scale: number;
   } | null>(null);
   // Extra width given to the layout so a finished trunk's last point lands exactly on the limit (settled after measuring).
   const [stretch, setStretch] = useState(0);
@@ -889,9 +891,11 @@ export function OrchestrationGraph({
     const plot = plotRef.current;
     if (!plot || rowHeight === 0) return;
     const rect = plot.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    if (x < 0 || x > rect.width) return clearActive();
+    // Points and rows are in layout px; the pointer is in on-screen px. Inside a scaled-down embed they differ, so convert.
+    const scale = plot.offsetWidth ? rect.width / plot.offsetWidth : 1;
+    const x = (event.clientX - rect.left) / scale;
+    const y = (event.clientY - rect.top) / scale;
+    if (x < 0 || x > plot.offsetWidth) return clearActive();
     // Above or below the lanes, the pointer still belongs to the nearest lane (the first or the last).
     const layout =
       layouts[
@@ -917,8 +921,9 @@ export function OrchestrationGraph({
           },
     );
     setTooltipAnchor({
-      x: rect.left + nearest.x,
-      y: rect.top + yOf(layout.index),
+      x: rect.left + nearest.x * scale,
+      y: rect.top + yOf(layout.index) * scale,
+      scale,
     });
   };
 
@@ -1266,7 +1271,7 @@ export function OrchestrationGraph({
           time={tooltipDetail.time}
           anchorX={tooltipAnchor.x}
           anchorY={tooltipAnchor.y}
-          offset={highlightReach}
+          offset={highlightReach * tooltipAnchor.scale}
           hidden={!hovering}
           glideDuration={size.glide}
         />

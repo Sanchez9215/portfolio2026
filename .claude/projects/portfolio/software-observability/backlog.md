@@ -2,6 +2,8 @@
 
 Read only the entry for the section being worked on. Delete an entry when the user approves it or the section is gone.
 
+**Trap:** all hidden sections except Next Steps were deleted 2026-12-08 (commit `7c18f65`, with their files). Older entries below that call a section "hidden, not deleted" are out of date.
+
 ## Deferred (Roadmap)
 
 - **Full presentation version of the case study** (user): add the working sessions with customer success, engineers and advisors. Left off the web version.

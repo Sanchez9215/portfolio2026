@@ -1,308 +1,272 @@
 /**
- * Hero — home page hero section
+ * Hero — home page hero, left column.
  *
- * Built from Figma node 214:7415 ("Section", Portfolio Cleaning file).
- * Tokens: --button-*, --text-label-2xl-*, --text-title-xl-*, --text-body-2xl-*
- * (styles/globals.css); Label/Title/Block reused for all text.
+ * Built from Figma node 724:11 ("Hero", Portfolio Review file), row 758:47:
+ * left column (782:58): label → headline → RESUME / WORK buttons → COPY
+ * EMAIL / LINKEDIN links. Right column (782:55): Rapid AI Prototyping / Zero
+ * to One blocks. The prototype below is built next.
  *
- * Headline line breaks are explicitly authored (Figma's own <br> positions),
- * rendered as one span per line so each can be staggered in on entrance.
+ * No entrance animation for now (user). Letter spacing normal throughout.
  *
- * Entrance reveal (label → headline lines → subline, fade+translateY) is
- * pure CSS (see Hero.module.css's heroReveal keyframes + --group vars), not
- * GSAP/useTextReveal like SectionIntroduction/WorkCaseStudyRow use. The
- * headline is this page's LCP element — a GSAP-driven fade can't paint
- * until React hydrates, which was measured at ~5.7s mobile LCP (89% render
- * delay). CSS starts as soon as the stylesheet parses instead. Respects
- * prefers-reduced-motion (see Hero.module.css).
- *
- * Subline's emphasis clause rotates through ROTATING_PHRASES (fade+translateY
- * crossfade loop, GSAP — this loop is fine to gate on hydration, since it's
- * below the fold of "first thing visible" and never the LCP element). Block
- * has no inline-weight-mixing support yet, so this is a Hero-scoped span
- * override rather than a Block API change. The rotation loop's first cycle
- * only starts once the subline's own CSS entrance animation ends (see the
- * animationend listener below), so nothing crossfades mid fade-in.
- * Respects prefers-reduced-motion (shows the first phrase, static, no loop).
+ * RESUME / WORK are the new square "mono" buttons (--button-mono-* tokens),
+ * hero-only for now — the site's Button component is untouched. RESUME has
+ * no link yet (user: show it, link later).
  */
 
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import Title from "./Title";
-import Block from "./Block";
-import TestButton from "./TestButton";
+import { useEffect, useRef, useState } from "react";
+import Label from "./Label";
+import MonoButton from "./MonoButton";
+import LiveEmbed from "./LiveEmbed";
+import "@/design-systems/nexus/tokens.css";
+import { ConnectedNavProvider } from "@/design-systems/nexus/components/ConnectedNav";
+import { AllRequestsScreen } from "@/app/work/nexus/all-requests/AllRequestsScreen";
 import styles from "./Hero.module.css";
 
-const HEADLINE_LINES: {
-  text: string;
-  prefix?: string;
-  breakBefore?: "optional";
-}[] = [
-  { text: "Building high-stakes" },
-  { text: "data systems that turn", breakBefore: "optional" as const },
-  { text: "operational complexity", breakBefore: "optional" as const },
-  { text: "into clarity.", breakBefore: "optional" as const },
+const EMAIL = "hello@edgarsanchez.design";
+const LINKEDIN_URL = "https://www.linkedin.com/in/edgar-sanchez-a19b53131";
+
+// How long "COPIED" shows after COPY EMAIL is clicked, before it reverts.
+const COPIED_RESET_MS = 2000;
+
+// Figma's own line breaks (desktop).
+const HEADLINE_LINES = [
+  "I design and build software",
+  "at the intersection of complex",
+  "data and high-stakes decisions.",
 ];
 
-// Splits a run of text into individually-animatable word spans (so a line
-// can wrap naturally at any width while still staggering in together — see
-// the data-line/--group mapping in Hero.module.css), joined by literal
-// space text nodes so the browser wraps between them like normal text.
-function renderWords(text: string, keyPrefix: string) {
-  return text
-    .trim()
-    .split(/\s+/)
-    .map((word, i) => (
-      <span key={`${keyPrefix}-${i}`} className={styles.titleWord}>
-        {word}
-      </span>
-    ))
-    .reduce<React.ReactNode[]>((acc, el, i) => {
-      if (i > 0) acc.push(" ");
-      acc.push(el);
-      return acc;
-    }, []);
+// Right column (Figma 782:55) — title / lead / supporting line per block.
+const BLOCKS = [
+  {
+    title: "Rapid AI Prototyping",
+    lead: "I build working prototypes with Figma, Claude Code and VS Code.",
+    support:
+      "A code-first design system, backed by guardrails, skills and decision docs, keeps every build true to the design and its intent.",
+  },
+  {
+    title: "Zero to One",
+    lead: "I thrive in early-stage environments.",
+    support:
+      "I’m in it for the rush of building from scratch and untangling tough problems with people who love the challenge.",
+  },
+];
+
+// The prototype renders at this native size, then LiveEmbed scales it to the
+// container. 1728×1084 is the browser window in the user's reference screenshot
+// (3456×2168 at 2x); the container's height follows the scaled prototype.
+const PROTOTYPE_NATIVE_WIDTH = 1728;
+const PROTOTYPE_NATIVE_HEIGHT = 1084;
+
+// The XOPS mark in the prototype's sidebar (same as the Nexus layout's).
+const xopsLogo = (
+  <>
+    <img src="/nexus/svg/prototype/XOPSLogo.svg" alt="XOPS" width={81} height={24} className="logo-light" />
+    <img src="/nexus/svg/prototype/XOPSLogoDark.svg" alt="XOPS" width={81} height={24} className="logo-dark" />
+  </>
+);
+
+// Prototype tabs (Figma 803:122). One for now; more prototypes become more
+// tabs.
+// `lead` is one string per line (forced breaks, like the headline).
+const PROTOTYPES: { title: string; lead?: string[]; description?: string; href?: string }[] = [
+  {
+    title: "Agent Orchestration",
+    lead: ["A live view of AI agents fulfilling IT requests", "across systems."],
+    description:
+      "It shows progress, what triggered what, and where work is stuck and needs human intervention.",
+    href: "/work/nexus/all-requests",
+  },
+];
+
+// Folder-tab outline: rounded corner where the top edge turns into the 45°
+// diagonal. Mirrors --border-radius-md (16px); SVG path math needs a number.
+const TAB_CORNER_RADIUS = 16;
+// Mirrors --border-card (1px) — the outline's stroke width.
+const TAB_STROKE = 1;
+
+// Left edge → rounded top-left corner → top edge → rounded corner → 45°
+// diagonal down to the container's top border (which the tab's bottom border
+// sits on). Both corners use the same radius. w/h = the tab's outer size.
+function tabOutlinePath(w: number, h: number) {
+  const r = TAB_CORNER_RADIUS;
+  const half = TAB_STROKE / 2;
+  const t = r * Math.tan(Math.PI / 8); // corner → tangent point
+  const d = t / Math.SQRT2; // same distance, along the diagonal
+  return [
+    `M ${half} ${h}`,
+    `V ${half + r}`,
+    `A ${r} ${r} 0 0 1 ${half + r} ${half}`,
+    `H ${w - t}`,
+    `A ${r} ${r} 0 0 1 ${w + d} ${half + d}`,
+    `L ${w + h - TAB_STROKE} ${h - half}`,
+  ].join(" ");
 }
 
-const ROTATING_PHRASES = [
-  "build from zero to one.",
-  "shape their visual identity.",
-  // "finding market fit.", // hidden
-  "productize their technical edge.",
-];
-
-// TIMING documents the entrance reveal's numbers (label/headline/subline) —
-// the reveal itself now runs in Hero.module.css (heroReveal keyframes,
-// --hero-reveal-duration/--hero-title-start/--hero-title-stagger), kept in
-// sync with this object by hand since editing this alone no longer changes
-// anything on screen. Only the phrase-rotation fields below are still live.
-const TIMING = {
-  // Entrance — mirrored in Hero.module.css.
-  labelStart: 0,
-  labelDuration: 0.75,
-  titleStart: 0.25,
-  titleDuration: 0.75,
-  titleStagger: 0.25,
-  sublineStart: 1.25,
-  sublineDuration: 0.75,
-  ease: "power2.out", // CSS equivalent: cubic-bezier(0.25, 0.46, 0.45, 0.94)
-  // Phrase rotation — unchanged, but its first `advance()` call is now
-  // gated on the subline's own CSS entrance animation ending (see the
-  // animationend effect below) instead of firing immediately on mount.
-  hold: 1.85,
-  slideDuration: 0.185,
-  rotateEase: "power2.inOut",
-  // -100 = exactly one line-height (clears the clipped .sublineSlot box
-  // exactly). Overshot to -130 (30% extra) so it fully clears even with
-  // any sub-pixel/line-height mismatch, instead of clipping right at the edge.
-  exitYPercent: -120,
-};
-
 export default function Hero() {
-  const phraseRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const sublineRef = useRef<HTMLParagraphElement>(null);
-  const sublineMediumRef = useRef<HTMLSpanElement>(null);
-  const sublineSlotRef = useRef<HTMLSpanElement>(null);
-  // Set by the rotation-setup effect below, called by the subline's own
-  // CSS entrance animation ending (animationend effect further down) so
-  // the crossfade loop never starts before the subline has finished fading in.
-  const startRotationRef = useRef<() => void>(() => {});
+  const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tabRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [tabSizes, setTabSizes] = useState<{ w: number; h: number }[]>([]);
 
-  // Toggles .sublineWrapped (an 8px top margin) on sublineSlot when it and
-  // sublineMedium have wrapped onto separate lines — plain inline wrapping
-  // has no gap of its own, only whatever the line-height provides.
   useEffect(() => {
-    const medium = sublineMediumRef.current;
-    const slot = sublineSlotRef.current;
-    if (!medium || !slot) return;
-
-    const checkWrap = () => {
-      // Zero-tolerance comparison false-positived: .sublineSlot (inline-grid)
-      // baseline-aligns slightly differently than medium's plain inline text,
-      // so their offsetTops differ by a few px even on the same visual line.
-      // A real wrap moves slot a full line-height down — half that is a safe
-      // cutoff between "baseline mismatch" and "actually wrapped."
-      const wrapped = slot.offsetTop - medium.offsetTop > slot.offsetHeight / 2;
-      slot.classList.toggle(styles.sublineWrapped, wrapped);
-      medium.classList.toggle(styles.sublineMediumWrapped, wrapped);
+    return () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
     };
+  }, []);
 
-    checkWrap();
-    const observer = new ResizeObserver(checkWrap);
-    observer.observe(sublineRef.current!);
-
+  // Tab outlines are drawn from each tab's measured size, so the diagonal
+  // always lands on the container whatever the description's height.
+  useEffect(() => {
+    const els = tabRefs.current.filter((el): el is HTMLDivElement => !!el);
+    const measure = () =>
+      setTabSizes(els.map((el) => ({ w: el.offsetWidth, h: el.offsetHeight })));
+    measure();
+    const observer = new ResizeObserver(measure);
+    els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const els = phraseRefs.current.filter((el): el is HTMLSpanElement => !!el);
-    if (els.length < 2) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const ctx = gsap.context(() => {
-      if (reduceMotion) {
-        gsap.set(els, { autoAlpha: 0, yPercent: 0 });
-        gsap.set(els[0], { autoAlpha: 1 });
-        return;
-      }
-
-      // All phrases start parked one line below, hidden; phrase 0 is pulled
-      // into place immediately (visible once the subline itself has faded
-      // in, no animation needed for it).
-      gsap.set(els, { autoAlpha: 0, yPercent: 100 });
-      gsap.set(els[0], { autoAlpha: 1, yPercent: 0 });
-
-      let index = 0;
-      let cancelled = false;
-      // gsap.context() only tracks animations created during its own
-      // synchronous callback — these later, async (onComplete-triggered)
-      // timelines are NOT auto-tracked, so ctx.revert() alone can't kill
-      // them. Track + kill the in-flight one explicitly on cleanup instead.
-      let currentTl: gsap.core.Timeline | null = null;
-
-      // One transition built at a time (not one big repeating timeline) —
-      // each step is fully self-contained and explicit about start/end
-      // state, so nothing carries over ambiguously between cycles.
-      const advance = () => {
-        if (cancelled) return;
-        const current = els[index];
-        const next = els[(index + 1) % els.length];
-
-        currentTl = gsap
-          .timeline({
-            delay: TIMING.hold,
-            defaults: {
-              duration: TIMING.slideDuration,
-              ease: TIMING.rotateEase,
-            },
-            onComplete: () => {
-              index = (index + 1) % els.length;
-              advance();
-            },
-          })
-          .to(current, { yPercent: TIMING.exitYPercent })
-          .fromTo(
-            next,
-            { autoAlpha: 0, yPercent: 100 },
-            { autoAlpha: 1, yPercent: 0 },
-          );
-      };
-
-      startRotationRef.current = advance;
-
-      return () => {
-        cancelled = true;
-        currentTl?.kill();
-      };
-    });
-
-    return () => ctx.revert();
-  }, []);
-
-  // Replaces the old useTextReveal onComplete beat — the entrance is CSS
-  // now (see Hero.module.css), so the subline's own animation firing
-  // `animationend` is what tells the rotation loop it's safe to start.
-  useEffect(() => {
-    const el = sublineRef.current;
-    if (!el) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    // Reduced motion skips the entrance animation entirely (Hero.module.css
-    // sets animation: none), so animationend never fires — start directly.
-    if (reduceMotion) {
-      startRotationRef.current();
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
       return;
     }
-
-    const handleEntranceEnd = (e: AnimationEvent) => {
-      if (e.target === el) startRotationRef.current();
-    };
-    el.addEventListener("animationend", handleEntranceEnd);
-    return () => el.removeEventListener("animationend", handleEntranceEnd);
-  }, []);
+    setCopied(true);
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setCopied(false), COPIED_RESET_MS);
+  };
 
   return (
     <section className={styles.section}>
-      <div className={styles.content}>
-        <div className={styles.topGroup}>
-          {/* Hidden: "PRODUCT BUILDER" label row
-          <div className={styles.labelRow}>
-            <span className={styles.icon} aria-hidden="true">
-              <Image src="/icons/happy.svg" alt="" width={32} height={32} />
-            </span>
-            <Label size="2xl" color="secondary">
-              PRODUCT BUILDER
-            </Label>
-          </div> */}
+      <div className={styles.row}>
+        <div className={styles.content}>
           <div className={styles.headlineGroup}>
-            <Title size="xl" color="primary" className={styles.headline}>
-              <span>
-                {HEADLINE_LINES.map((line, i) => (
-                  <span key={line.text} data-line={i}>
-                    {i > 0 &&
-                      (line.breakBefore ? (
-                        <>
-                          {" "}
-                          <br className={styles[`break-${line.breakBefore}`]} />
-                        </>
-                      ) : (
-                        " "
-                      ))}
-                    {line.prefix && (
-                      <span className={styles.headlinePrefix}>
-                        {renderWords(line.prefix, `prefix-${i}`)}{" "}
-                      </span>
-                    )}
-                    {renderWords(line.text, `text-${i}`)}
-                  </span>
-                ))}
-              </span>
-            </Title>
-            <Block
-              size="2xl"
-              color="tertiary"
-              ref={sublineRef}
-              className={styles.subline}
-            >
-              <span ref={sublineMediumRef} className={styles.sublineMedium}>
-                Helping startups
-              </span>{" "}
-              <span ref={sublineSlotRef} className={styles.sublineSlot}>
-                {ROTATING_PHRASES.map((phrase, i) => (
-                  <span
-                    key={phrase}
-                    ref={(el) => {
-                      phraseRefs.current[i] = el;
-                    }}
-                    className={`${styles.sublineEmphasis}${i === 0 ? ` ${styles.sublineActive}` : ""}`}
-                  >
-                    {phrase}
-                  </span>
-                ))}
-              </span>
-            </Block>
+            <Label size="md">Senior Product Designer</Label>
+            <h1 className={styles.headline}>
+              {HEADLINE_LINES.map((line, i) => (
+                <span key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
+            </h1>
+          </div>
+
+          <div className={styles.actions}>
+            {/* TEMPORARY: Resume hidden and Work made primary until the RESUME
+                link exists. Next hero pass: restore
+                <MonoButton variant="primary" disabled>Resume</MonoButton>
+                set Work back to variant="secondary", and delete the
+                `.actions > :nth-child(n + 2)` rule in Hero.module.css. */}
+            <MonoButton variant="primary" href="#work">
+              Work
+            </MonoButton>
+
+            <MonoButton variant="link" icon="content_copy.svg" onClick={copyEmail}>
+              <span aria-live="polite">{copied ? "Copied" : "Copy Email"}</span>
+            </MonoButton>
+            <MonoButton variant="link" icon="arrow_outward.svg" href={LINKEDIN_URL} external>
+              LinkedIn
+            </MonoButton>
           </div>
         </div>
-        {/* <div className={styles.buttonRow}>
-          <Button
-            variant="primary"
-            size="large"
-            href="mailto:hello@edgarsanchez.design"
+
+        <div className={styles.blocks}>
+          {BLOCKS.map((block) => (
+            <div key={block.title} className={styles.block}>
+              <Label size="xs">{block.title}</Label>
+              <p className={styles.blockLead}>{block.lead}</p>
+              <p className={styles.blockSupport}>{block.support}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.prototypes}>
+        <p className={styles.prototypesIntro}>
+          Right now, I&rsquo;m rebuilding past projects as working front ends.{" "}
+          Click around or open full view.
+        </p>
+
+        <div className={styles.tabRow}>
+          <div className={styles.tabs}>
+            {PROTOTYPES.map((prototype, i) => {
+              const size = tabSizes[i];
+              return (
+                <div
+                  key={prototype.title}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  className={styles.tab}
+                  // Each tab's diagonal needs its own height of room to the
+                  // right, so the next tab's left edge starts where it ends.
+                  style={size ? { marginRight: size.h } : undefined}
+                >
+                  {size && (
+                    <svg
+                      className={styles.tabOutline}
+                      width={size.w + size.h}
+                      height={size.h}
+                      aria-hidden="true"
+                    >
+                      <path d={tabOutlinePath(size.w, size.h)} />
+                    </svg>
+                  )}
+                  <Label size="xs">{prototype.title}</Label>
+                  {prototype.lead && (
+                    <p className={styles.tabLead}>
+                      {prototype.lead.map((line, j) => (
+                        <span key={line}>
+                          {j > 0 && <br />}
+                          {line}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {prototype.description && (
+                    <p className={styles.tabDescription}>{prototype.description}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <a
+            className={`${styles.link} ${styles.fullViewLink}`}
+            href={PROTOTYPES[0].href}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Let&rsquo;s build together
-          </Button>
-        </div> */}
-        <div className={styles.buttonRow}>
-          <TestButton href="mailto:hello@edgarsanchez.design">
-            Let&rsquo;s build together
-          </TestButton>
+            Open full view
+            <span
+              className={`${styles.linkIcon} ${styles.linkMaskIcon}`}
+              style={{ "--icon-src": "url(/icons/arrow_outward.svg)" } as React.CSSProperties}
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+
+        {/* data-theme scopes the Nexus dark colors to this box only. */}
+        <div
+          className={styles.prototypeContainer}
+          data-theme="dark"
+          style={
+            {
+              "--nexus-shell-height": `${PROTOTYPE_NATIVE_HEIGHT}px`,
+            } as React.CSSProperties
+          }
+        >
+          <LiveEmbed
+            nativeWidth={PROTOTYPE_NATIVE_WIDTH}
+            nativeHeight={PROTOTYPE_NATIVE_HEIGHT}
+          >
+            <ConnectedNavProvider logo={xopsLogo}>
+              <AllRequestsScreen />
+            </ConnectedNavProvider>
+          </LiveEmbed>
         </div>
       </div>
     </section>

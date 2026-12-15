@@ -29,8 +29,11 @@
   display: flex;
   flex-direction: column;
 
-  /* nav outer padding: py=spacing-md (16px), px=spacing-nav-padding (16px) */
-  padding: var(--spacing-md) var(--spacing-nav-padding);
+  /* nav outer padding: py=spacing-md (16px), px=spacing-5xl (128px = the
+     hero's 96px side padding + its 32px column padding, so "EDGAR SANCHEZ"
+     lines up with "Senior Product Designer"); the ≤785px tier below returns
+     px to spacing-nav-padding (16px). */
+  padding: var(--spacing-md) var(--spacing-5xl);
 
   /*
    * Default/fallback collapsed height — without this, .nav has no height of
@@ -79,6 +82,10 @@
 }
 
 @media (max-width: 785px) {
+  .nav {
+    padding-inline: var(--spacing-nav-padding);
+  }
+
   .desktopTrigger {
     display: none;
   }

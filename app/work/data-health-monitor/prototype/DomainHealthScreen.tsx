@@ -206,7 +206,9 @@ const remediationAttributes: RemediationAttributeRow[] = [
   { attribute: "Vendor Name", totalRecords: 110, singleFailure: 20, multiFailure: 90 },
 ];
 
-export function DomainHealthScreen() {
+// `onBack` — set by the Home row's embed so "Back to Overview" swaps screens
+// inside the embed; unset (the real route), it navigates as before.
+export function DomainHealthScreen({ onBack }: { onBack?: () => void } = {}) {
   const router = useRouter();
   const [failureCategory, setFailureCategory] = useState<FailureCategoryKey>("missing-required-data");
   const [attributeSearch, setAttributeSearch] = useState("");
@@ -403,7 +405,7 @@ export function DomainHealthScreen() {
             <Button
               variant="text"
               icon={<Icon name="chevron_backward" color="var(--xops-text-secondary)" />}
-              onClick={() => router.push("/work/data-health-monitor/prototype")}
+              onClick={onBack ?? (() => router.push("/work/data-health-monitor/prototype"))}
             >
               Back to Overview
             </Button>

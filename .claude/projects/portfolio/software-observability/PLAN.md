@@ -4,11 +4,8 @@ Facts for copy: `story-facts.md`. Older plans: `earlier-plans.md`. Below, "this 
 
 ## Finish list
 Remove an item once the user approves it.
-1. Move the final prototype into the What Shipped section
-2. Delete hidden sections (keep Next Steps)
-3. Push to production
-4. After launch: Calculating Cost, shorter copy
-5. Closing: Next Steps with Insights designs (on hold); Impact is done
+1. After launch: Calculating Cost, shorter copy, tooltips
+2. Closing: Next Steps with Insights designs (on hold); Impact is done
 
 ## Ending order (user, 2026-12-08; replaces items 9–10 of "Story order" below)
 Inactive License Distribution → Software Overview Revisit → What Shipped → final design cut down to Microsoft and ServiceNow → Impact.

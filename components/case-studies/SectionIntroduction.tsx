@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Image from "next/image";
 import gsap from "gsap";
-import Block from "@/components/Block";
-import Title from "@/components/Title";
-import TitleBlock from "@/components/TitleBlock";
-import Tooltip from "@/components/Tooltip";
-import CompanyLogo from "@/components/CompanyLogo";
+import HeadingGroup from "@/components/HeadingGroup";
+import CaseStudyMeta from "@/components/CaseStudyMeta";
+import CaseStudyImpact from "@/components/CaseStudyImpact";
 import { isStaticFinal } from "@/components/staticFinalState";
 import type { CaseStudyIntro } from "./caseStudyIntro";
 import styles from "./SectionIntroduction.module.css";
@@ -49,7 +46,7 @@ export default function SectionIntroduction({
   intro,
   visual,
 }: SectionIntroductionProps) {
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
   const impactRef = useRef<HTMLDivElement>(null);
@@ -68,7 +65,7 @@ export default function SectionIntroduction({
     if (!intro.hideDescription && !descriptionEl) return;
 
     const ctx = gsap.context(() => {
-      const titleRows = titleEl.querySelectorAll(`.${styles.titleRow}`);
+      const titleRows = titleEl.querySelectorAll("[data-heading-row]");
 
       // Static final state (Software Observability's design aid): every
       // entrance element shown, no timeline.
@@ -151,94 +148,30 @@ export default function SectionIntroduction({
   return (
     <section className={`cs-grid ${styles.introduction}`}>
       <div className={styles.projectOverview}>
-        <div className={styles.intro}>
-          <h1 ref={titleRef} className={styles.title}>
-            {introTitleLines.map((line, i, arr) => (
-              <span key={line}>
-                <span className={styles.titleRow}>{line}</span>
-                {i < arr.length - 1 && <br />}
-              </span>
-            ))}
-          </h1>
-          {!intro.hideDescription && (
-            <Block size="lg" ref={descriptionRef} className={styles.description}>
-              {introDescription}
-            </Block>
-          )}
-        </div>
+        <HeadingGroup
+          ref={titleRef}
+          label={intro.label}
+          heading={introTitleLines}
+          headingAs="h1"
+          body={intro.hideDescription ? undefined : introDescription}
+          bodyRef={descriptionRef}
+          reveal
+        />
       </div>
 
       <div className={styles.projectImpact}>
-        <div ref={metaRef} className={styles.projectMeta}>
-          {introMeta.map((item) => {
-            if (item.label !== "Company") {
-              return (
-                <TitleBlock
-                  key={item.label}
-                  size="xs"
-                  titleColor="tertiary"
-                  title={item.label}
-                  body={item.body}
-                />
-              );
-            }
-            return (
-              <TitleBlock
-                key={item.label}
-                size="xs"
-                titleColor="tertiary"
-                title={
-                  <span className={styles.companyLabel}>
-                    {item.label}
-                    <Tooltip content={item.body}>
-                      <Image
-                        src="/icons/InfoCircle.svg"
-                        alt=""
-                        width={16}
-                        height={16}
-                      />
-                    </Tooltip>
-                  </span>
-                }
-                body={<CompanyLogo {...companyLogo} />}
-              />
-            );
-          })}
-        </div>
-        <div ref={impactRef} className={styles.impactCards}>
-          {introImpact.map((item) =>
-            item.badge ? (
-              <div key={item.heading} className={styles.impactItem}>
-                <div className={styles.impactHeading}>
-                  <Title size="sm">{item.heading}</Title>
-                  <span className={styles.badge}>{item.badge}</span>
-                </div>
-                <Block size="sm" color="tertiary">
-                  {item.body}
-                </Block>
-              </div>
-            ) : (
-              <TitleBlock
-                key={item.heading}
-                size="sm"
-                title={item.heading}
-                body={item.body}
-              />
-            ),
-          )}
-          {/* Empty slots padding the row out to IMPACT_SLOTS, so a study with
-              fewer impact items keeps the same column widths as a full one —
-              matches WorkCaseStudyRow's own filler pattern on Home. */}
-          {Array.from({
-            length: Math.max(0, IMPACT_SLOTS - introImpact.length),
-          }).map((_, i) => (
-            <div
-              key={`filler-${i}`}
-              className={styles.impactFiller}
-              aria-hidden="true"
-            />
-          ))}
-        </div>
+        <CaseStudyMeta
+          ref={metaRef}
+          className={styles.projectMeta}
+          items={introMeta}
+          companyLogo={companyLogo}
+        />
+        <CaseStudyImpact
+          ref={impactRef}
+          className={styles.impactCards}
+          items={introImpact}
+          slots={IMPACT_SLOTS}
+        />
       </div>
 
       <div className={styles.heroImage}>

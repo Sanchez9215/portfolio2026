@@ -21,17 +21,14 @@
 
 "use client";
 
-import TestButton from "@/components/TestButton";
+import MonoButton from "@/components/MonoButton";
+import HeadingGroup from "@/components/HeadingGroup";
+import CaseStudyMeta from "@/components/CaseStudyMeta";
+import CaseStudyImpact from "@/components/CaseStudyImpact";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import Section from "@/components/Section";
-import Block from "@/components/Block";
-import Title from "@/components/Title";
-import TitleBlock from "@/components/TitleBlock";
-import Tooltip from "@/components/Tooltip";
-import CompanyLogo from "@/components/CompanyLogo";
 import type { CaseStudyIntro } from "@/components/case-studies/caseStudyIntro";
 import styles from "./WorkCaseStudyRow.module.css";
 
@@ -115,7 +112,7 @@ export default function WorkCaseStudyRow({
   // after the entrance settled. Starts false, flips once via the timeline.
   const [entranceReady, setEntranceReady] = useState(false);
   const [visualSettled, setVisualSettled] = useState(false);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const descriptionRef = useRef<HTMLParagraphElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -141,7 +138,7 @@ export default function WorkCaseStudyRow({
       return;
 
     const ctx = gsap.context(() => {
-      const titleRows = titleEl.querySelectorAll(`.${styles.titleRow}`);
+      const titleRows = titleEl.querySelectorAll("[data-heading-row]");
 
       const tl = gsap.timeline({
         paused: true,
@@ -214,25 +211,22 @@ export default function WorkCaseStudyRow({
         ref={leftRef}
         className={`${styles.left}${caseStudyHref ? ` ${styles.leftWithCta}` : ""}`}
       >
-        <div className={styles.intro}>
-          <h2 ref={titleRef} className={styles.title}>
-            {titleLines.map((line, i, arr) => (
-              <span key={line}>
-                <span className={styles.titleRow}>{line}</span>
-                {i < arr.length - 1 && <br />}
-              </span>
-            ))}
-          </h2>
-          {!intro.hideDescription && (
-            <Block size="lg" ref={descriptionRef} className={styles.description}>
-              {description}
-            </Block>
-          )}
-        </div>
+        <HeadingGroup
+          ref={titleRef}
+          className={styles.intro}
+          label={intro.label}
+          heading={titleLines}
+          headingAs="h2"
+          body={intro.hideDescription ? undefined : description}
+          bodyRef={descriptionRef}
+          reveal
+        />
         <div ref={ctaRef} className={styles.ctaRow}>
           {caseStudyHref && (
             <div className={styles.ctaInline}>
-              <TestButton href={caseStudyHref}>View Case Study</TestButton>
+              <MonoButton variant="secondary" href={caseStudyHref}>
+                View Case Study
+              </MonoButton>
             </div>
           )}
           {/* Hidden until the case study is ready to link to publicly.
@@ -256,48 +250,17 @@ export default function WorkCaseStudyRow({
       </div>
 
       <div className={styles.right}>
-        <div ref={metaRef} className={styles.meta}>
-          {meta.map((item) => {
-            // Company's value is the brand logo (CompanyLogo), not text —
-            // its meta.body is only the tooltip's content now, surfaced by
-            // hovering the info icon next to the "Company" label.
-            if (item.label !== "Company") {
-              return (
-                <TitleBlock
-                  key={item.label}
-                  size="xs"
-                  titleColor="tertiary"
-                  title={item.label}
-                  body={item.body}
-                />
-              );
-            }
-            return (
-              <TitleBlock
-                key={item.label}
-                size="xs"
-                titleColor="tertiary"
-                title={
-                  <span className={styles.companyLabel}>
-                    {item.label}
-                    <Tooltip content={item.body}>
-                      <Image
-                        src="/icons/InfoCircle.svg"
-                        alt=""
-                        width={16}
-                        height={16}
-                      />
-                    </Tooltip>
-                  </span>
-                }
-                body={<CompanyLogo {...companyLogo} />}
-              />
-            );
-          })}
-        </div>
-        <div
+        <CaseStudyMeta
+          ref={metaRef}
+          className={styles.meta}
+          items={meta}
+          companyLogo={companyLogo}
+        />
+        <CaseStudyImpact
           ref={impactRef}
           className={styles.impact}
+          items={impact}
+          slots={IMPACT_SLOTS}
           style={
             impactItemHeight !== undefined
               ? ({
@@ -305,35 +268,7 @@ export default function WorkCaseStudyRow({
                 } as React.CSSProperties)
               : undefined
           }
-        >
-          {/* Rendered as Title + Block directly rather than via TitleBlock —
-              TitleBlock hardcodes its body to `tertiary`, and impact bodies
-              are `secondary` here. Badge-less items simply omit the badge. */}
-          {impact.map((item) => (
-            <div key={item.heading} className={styles.impactItem}>
-              <div className={styles.impactHeading}>
-                <Title size="sm">{item.heading}</Title>
-                {item.badge && (
-                  <span className={styles.badge}>{item.badge}</span>
-                )}
-              </div>
-              {item.body && (
-                <Block size="sm" color="secondary">
-                  {item.body}
-                </Block>
-              )}
-            </div>
-          ))}
-          {/* Empty slots padding the row out to IMPACT_SLOTS, so a row with
-              fewer impact items keeps the same column widths as a full one.
-              Hidden at the ≤620px tier, where .impact stacks into a column
-              and an empty item would read as a gap instead of a column. */}
-          {Array.from({
-            length: Math.max(0, IMPACT_SLOTS - impact.length),
-          }).map((_, i) => (
-            <div key={`filler-${i}`} className={styles.impactFiller} aria-hidden="true" />
-          ))}
-        </div>
+        />
         <div
           ref={embedRef}
           className={[

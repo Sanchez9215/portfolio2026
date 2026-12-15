@@ -1,6 +1,15 @@
-/* Disables all interaction with the embedded real screen (clicks, hovers,
-   sort, row navigation) — this is a static preview, nothing clickable yet. */
-.inert {
+.frame {
   width: 100%;
-  pointer-events: none;
+}
+
+/* Fade in on each screen swap (the embed remounts it via key). */
+.screen {
+  width: 100%;
+  height: 100%;
+  animation: screenIn var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+@keyframes screenIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }

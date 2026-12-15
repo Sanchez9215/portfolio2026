@@ -264,6 +264,8 @@
   --nexus-surface-shell: var(--nexus-surface-page);
   --nexus-surface-main: var(--nexus-surface-page);
   --nexus-surface-control: var(--nexus-white);
+  --nexus-surface-card: var(--nexus-white);
+  --nexus-surface-exception-row: var(--nexus-status-danger-tint);
 
   /* Semantic — brand */
   --nexus-brand-primary: var(--nexus-brand-500);
@@ -384,6 +386,8 @@
   --nexus-surface-shell: var(--nexus-dark-975);
   --nexus-surface-main: linear-gradient(321deg, var(--nexus-dark-965) -0.02%, var(--nexus-dark-975) 100.02%);
   --nexus-surface-control: var(--nexus-dark-925);
+  --nexus-surface-card: var(--nexus-dark-925);
+  --nexus-surface-exception-row: var(--nexus-danger-900);
   --nexus-surface-table-row-hover: var(--nexus-dark-800);
   --nexus-surface-selected: var(--nexus-brand-975);
   --nexus-status-danger-text: var(--nexus-danger-700);

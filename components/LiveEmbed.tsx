@@ -190,6 +190,8 @@ export default function LiveEmbed({ children, nativeWidth, className, viewportHe
           transform: scale ? `translateY(${-panPx}px) scale(${scale})` : undefined,
           visibility: scale ? "visible" : "hidden",
           transition: disableCanvasTransition ? "none" : undefined,
+          // Lets contents size something in on-screen px: divide by this.
+          ["--embed-scale" as string]: scale ?? 1,
         }}
       >
         {children}

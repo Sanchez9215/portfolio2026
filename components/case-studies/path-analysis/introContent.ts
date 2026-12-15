@@ -9,10 +9,12 @@
 import type { CaseStudyIntro } from "@/components/case-studies/caseStudyIntro";
 
 export const pathAnalysisIntro: CaseStudyIntro = {
-  titleLines: ["Path Analysis"],
+  label: "Path Analysis",
+
+  titleLines: ["Closing Auryc's feature gap with a user journey mapping tool that 78% of customers adopted."],
 
   description:
-    "A user journey mapping tool that integrated session replay, error identification and frustration signals to reveal actionable friction points for product teams.",
+    "I led the design of a native user journey mapping tool with a chart that connects each path to session replay, errors and frustration signals, replacing Looker reports that customers couldn't use without support.",
 
   meta: [
     {
@@ -21,11 +23,11 @@ export const pathAnalysisIntro: CaseStudyIntro = {
     },
     {
       label: "Role",
-      body: "Lead Product Designer",
+      body: "Lead Designer",
     },
     {
       label: "Timeline",
-      body: "Q2 2021",
+      body: "Q3 2021",
     },
   ],
 
@@ -39,13 +41,16 @@ export const pathAnalysisIntro: CaseStudyIntro = {
 
   impact: [
     {
-      heading: "20% ARR Growth",
+      heading: "78% Customer Adoption",
+      body: "The native tool replaced Looker reports as the way customers ran path analysis.",
     },
     {
-      heading: "78% Account Adoption",
+      heading: "20% ARR Growth",
+      body: "Contributed to 20% ARR growth from the previous quarter.",
     },
     {
       heading: "92% Retention Rate",
+      body: "Contributed to retention rising to 92%.",
     },
   ],
 };

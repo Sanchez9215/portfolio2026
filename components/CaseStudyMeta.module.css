@@ -1,0 +1,15 @@
+/* label over value, 8px */
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* "Company" label + its info-icon tooltip trigger. 6px doesn't match any
+   step in the spacing scale (closest are --spacing-xs 4px / --spacing-sm
+   8px) — user-specified exact value, not derived from a token. */
+.companyLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

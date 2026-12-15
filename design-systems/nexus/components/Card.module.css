@@ -4,7 +4,7 @@
   gap: var(--nexus-spacing-16);
   height: 100%;
   padding: var(--nexus-spacing-16);
-  background-color: var(--nexus-white);
+  background-color: var(--nexus-surface-card);
   border: var(--nexus-border-width-1) solid var(--nexus-border-divider);
   border-radius: var(--nexus-radius-12);
 }

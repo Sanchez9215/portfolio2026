@@ -4,10 +4,22 @@
 
 /* ============================================================
    SELF-HOSTED FONTS
-   Source: /public/fonts/clash-display/ + /public/fonts/cabinet-grotesk/
+   Source: /public/fonts/geist-mono/ + /public/fonts/cabinet-grotesk/
+   (+ /public/fonts/clash-display/, no longer referenced by any token)
    font-display: swap — text renders in fallback until webfont loads,
    then swaps without layout shift (FOUT, not FOIT).
    ============================================================ */
+
+/* Geist Mono — variable, every weight 100–900 in one file (OFL, see
+   /public/fonts/geist-mono/LICENSE.txt). Replaces Clash Display as the
+   display/label family. */
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Clash Display — Regular */
 @font-face {
@@ -171,7 +183,7 @@
      PRIMITIVES — Typography
      ---------------------------------------------------------- */
 
-  --font-family-display:  'Clash Display', system-ui, sans-serif;
+  --font-family-display:  'Geist Mono', system-ui, sans-serif;
   --font-family-body:     'Cabinet Grotesk', system-ui, sans-serif;
   --font-family-upheaval: 'Upheaval', system-ui, sans-serif;
 
@@ -234,6 +246,7 @@
      ---------------------------------------------------------- */
 
   --icon-sm:    16px;
+  --icon-sm-plus: 18px; /* intermediate step — Home hero's link icons (Material Symbols, weight 300) */
   --icon-sm-md: 20px;  /* intermediate step, same naming convention as --spacing-sm-md */
   --icon-md:    24px;
   --icon-lg:  32px;
@@ -252,6 +265,11 @@
      ---------------------------------------------------------- */
 
   --motion-delay-tooltip-close: 250ms;
+
+  /* Hover color changes — first used by the Home hero's mono buttons.
+     200ms matches the plain-number hover transitions already on the site. */
+  --motion-duration-fast: 200ms;
+  --motion-ease-out:      ease-out;
 
   /* ----------------------------------------------------------
      SEMANTIC — Surface
@@ -367,6 +385,19 @@
      icon recolors to yellow-500 on hover; background hover fill is
      --button-bg-text-hover (reused, see .ghost:hover in Button.module.css). */
   --button-content-color-ghost-hover: var(--color-yellow-500);
+
+  /* Mono buttons — new square, Geist Mono button set (Home hero's RESUME /
+     WORK first; basis for the next Button). Separate names so the existing
+     Button's primary/secondary tokens above stay untouched.
+     Primary = solid; secondary = outline. Hover: primary dims, secondary's
+     outline brightens. */
+  --button-mono-border-width:          var(--border-width-sm);  /* 1px */
+  --button-mono-primary-bg:            var(--color-grey-50);
+  --button-mono-primary-bg-hover:      var(--color-grey-500);
+  --button-mono-primary-text:          var(--color-grey-1100);
+  --button-mono-secondary-border:      var(--color-grey-900);
+  --button-mono-secondary-border-hover: var(--color-grey-50);
+  --button-mono-secondary-text:        var(--color-grey-50);
 
   /* ----------------------------------------------------------
      SEMANTIC — State
@@ -555,11 +586,11 @@
   --text-body-xs-lh:          16px;
   --text-body-xs-ls:          0;
 
-  /* label — static, no clamp */
+  /* label — static, no clamp. Geist Mono (via --font-family-display); every
+     step uses normal letter spacing (0) — mono doesn't take negative tracking. */
   /* label-3xl — Nav's menu items, size="large" below the 900px breakpoint only
-     (see .menu's media query in Button.module.css). Line-height/letter-spacing
-     follow label-2xl's pattern (ratio ×1.2, ls:0) rather than the tighter
-     -0.02em used below 2xl. */
+     (see .menu's media query in Button.module.css). Line-height follows
+     label-2xl's pattern (ratio ×1.2). */
   --text-label-3xl-size:      72px;
   --text-label-3xl-lh:        86px;
   --text-label-3xl-ls:        0;
@@ -571,27 +602,34 @@
 
   --text-label-xl-size:       24px;
   --text-label-xl-lh:         30px;
-  --text-label-xl-ls:         -0.02em;
+  --text-label-xl-ls:         0;
 
   --text-label-lg-size:       18px;
   --text-label-lg-lh:         24px;
-  --text-label-lg-ls:         -0.02em;
+  --text-label-lg-ls:         0;
 
   --text-label-md-size:       16px;
   --text-label-md-lh:         22px;
-  --text-label-md-ls:         -0.02em;
+  --text-label-md-ls:         0;
 
   --text-label-sm-size:       14px;
   --text-label-sm-lh:         20px;
-  --text-label-sm-ls:         -0.02em;
+  --text-label-sm-ls:         0;
 
   --text-label-xs-size:       12px;
   --text-label-xs-lh:         16px;
-  --text-label-xs-ls:         -0.02em;
+  --text-label-xs-ls:         0;
 
   --text-label-2xs-size:      11px;
   --text-label-2xs-lh:        16px;
-  --text-label-2xs-ls:        -0.02em;
+  --text-label-2xs-ls:        0;
+
+  /* headline — Cabinet Grotesk Medium (600 file). New set; case study titles
+     move in here later and the display-* steps get retired.
+     headline-lg — Home hero headline. Line-height 1.2, normal letter spacing. */
+  --text-headline-lg-size:    48px;
+  --text-headline-lg-lh:      1.2;
+  --text-headline-lg-ls:      0;
 
   /* title — Cabinet Grotesk Bold, static, no clamp */
   /* title-xl — hero headline (Hero.tsx), Figma node 214:7415. Figma source is

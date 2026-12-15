@@ -170,7 +170,7 @@ const IMPACT_STEPS = [
   },
   {
     label: "A New Revenue Line",
-    body: "XOPS gained a new source of revenue, a product showing customers what software they own, what it costs, who has it and how it connects to their other assets across its lifecycle.",
+    body: "This work became XOPS's entry into software asset lifecycle management.",
   },
 ];
 

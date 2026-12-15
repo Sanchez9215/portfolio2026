@@ -388,8 +388,11 @@ const insightsTabs: FilterTabOption<InsightsTabKey>[] = [
   { value: "data-health", label: "Data Health" },
 ];
 
-export function DataHealthScreen() {
+// `onOpenDomain` — set by the Home row's embed so the Infrastructure row swaps
+// screens inside the embed; unset (the real route), it navigates as before.
+export function DataHealthScreen({ onOpenDomain }: { onOpenDomain?: () => void } = {}) {
   const router = useRouter();
+  const openDomain = onOpenDomain ?? (() => router.push("/work/data-health-monitor/prototype/domain"));
   const [insightsTab, setInsightsTab] = useState<InsightsTabKey>("data-health");
   const [domainSortKey, setDomainSortKey] = useState<string | undefined>(undefined);
   const [domainSortDirection, setDomainSortDirection] = useState<"asc" | "desc">("asc");
@@ -585,7 +588,7 @@ export function DataHealthScreen() {
                 onSortChange={handleDomainSortChange}
                 headerLabelSize="subheading-12"
                 onRowClick={(row) => {
-                  if (row.domain === "Infrastructure") router.push("/work/data-health-monitor/prototype/domain");
+                  if (row.domain === "Infrastructure") openDomain();
                 }}
                 showChevron
                 chrome={false}
@@ -669,7 +672,7 @@ export function DataHealthScreen() {
                 sortDirection={certificationSortDirection}
                 onSortChange={handleCertificationSortChange}
                 onRowClick={(row) => {
-                  if (row.domain === "Infrastructure") router.push("/work/data-health-monitor/prototype/domain");
+                  if (row.domain === "Infrastructure") openDomain();
                 }}
                 headerLabelSize="subheading-12"
                 showChevron

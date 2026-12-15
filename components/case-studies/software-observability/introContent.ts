@@ -9,12 +9,12 @@
 import type { CaseStudyIntro } from "@/components/case-studies/caseStudyIntro";
 
 export const softwareObservabilityIntro: CaseStudyIntro = {
-  titleLines: ["Reclaiming millions in unused software at Fortune 500 scale"],
+  label: "Software Observability",
 
-  hideDescription: true,
+  titleLines: ["Reclaiming millions in unused software for Fortune 500 organizations."],
 
   description:
-    "Real-time visibility into license ownership, spend, and utilization to identify waste and drive cost optimization for the Fortune 500.",
+    "I led the design of a new platform module that gave customers cross-system visibility into license ownership, spend and utilization, so teams could act on waste.",
 
   meta: [
     {
@@ -49,7 +49,7 @@ export const softwareObservabilityIntro: CaseStudyIntro = {
     },
     {
       heading: "A New Revenue Line",
-      body: "XOPS gained a new source of revenue, a product showing customers what software they own, what it costs, who has it and how it connects to their other assets across its lifecycle.",
+      body: "This work became XOPS's entry into software asset lifecycle management.",
     },
   ],
 };

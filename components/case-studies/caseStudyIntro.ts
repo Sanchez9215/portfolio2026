@@ -43,6 +43,8 @@ import type { ReactNode } from "react";
 export interface CaseStudyIntro {
   /** Title, pre-broken into the lines it should render as. */
   titleLines: string[];
+  /** Small label above the title, on both the case study intro and the Home row. */
+  label?: string;
   /** Usually a plain string — ReactNode so a case study can link a phrase
    *  inline (e.g. Session Replay's link to Heap's own product page). */
   description: ReactNode;

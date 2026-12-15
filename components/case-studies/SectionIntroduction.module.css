@@ -10,6 +10,14 @@
      padding without touching the other case studies. */
   padding-block: var(--spacing-3xl) var(--intro-padding-bottom, var(--spacing-5xl));
   row-gap: var(--spacing-5xl);
+
+  /* HeadingGroup's title type: display-md bold (Figma node 641:7270) by
+     default. --intro-title-*: opt-in hooks so one page can restyle its title
+     without touching the other case studies. */
+  --heading-group-weight: var(--intro-title-weight, var(--font-weight-bold));
+  --heading-group-size: var(--intro-title-size, var(--text-display-md-size));
+  --heading-group-lh: var(--intro-title-lh, var(--text-display-md-lh));
+  --heading-group-ls: var(--intro-title-ls, var(--text-display-md-ls));
 }
 
 /* full-width hero wrapper */
@@ -41,38 +49,6 @@
   grid-column: 1 / 6;
 }
 
-/* div.intro — title + description */
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-}
-
-/* h1 — display-md, Cabinet Grotesk bold, sentence case (Figma node 641:7270).
-   --intro-title-*: opt-in hooks so one page can restyle its title without
-   touching the other case studies. */
-.title {
-  font-family: var(--font-family-body);
-  font-weight: var(--intro-title-weight, var(--font-weight-bold));
-  font-size: var(--intro-title-size, var(--text-display-md-size));
-  line-height: var(--intro-title-lh, var(--text-display-md-lh));
-  letter-spacing: var(--intro-title-ls, var(--text-display-md-ls));
-  color: var(--text-primary);
-}
-
-/* each title line — entrance-animation target, staggered in */
-.titleRow {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-/* description Block — entrance-animation hidden state */
-.description {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
 /* div.project-impact — cols 6–12; meta row stacked above impact cards */
 .projectImpact {
   grid-column: 6 / 13;
@@ -81,15 +57,12 @@
   gap: var(--spacing-xl);
 }
 
-/* div.project-meta — Company / Role / Timeline, divider below */
+/* div.project-meta — Company / Role / Timeline */
 .projectMeta {
   display: flex;
   gap: var(--spacing-xl);
   padding-bottom: var(--spacing-md);
-  border-bottom: 1px solid var(--surface-card-border);
-  /* entrance-animation hidden state — the border lives on this container
-     itself, not just its children, so it needs its own hidden state or it
-     renders immediately while its content fades in separately */
+  /* entrance-animation hidden state */
   opacity: 0;
 }
 
@@ -98,14 +71,6 @@
   /* entrance-animation hidden state */
   opacity: 0;
   transform: translateY(24px);
-}
-
-/* "Company" label + info-icon tooltip trigger, matches WorkCaseStudyRow's
-   own .companyLabel treatment on Home */
-.companyLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 /* div.impact-cards */
@@ -120,42 +85,4 @@
   /* entrance-animation hidden state */
   opacity: 0;
   transform: translateY(24px);
-}
-
-/* Holds width in the row for a study with fewer than IMPACT_SLOTS items —
-   see SectionIntroduction.tsx's filler-slot rendering. */
-.impactFiller {
-  flex: 1;
-  min-width: 0;
-}
-
-.impactItem {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
-.impactHeading {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-
-/* "0 → 1" pill badge */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border-radius: var(--radius-pill);
-  background: var(--surface-card);
-  color: var(--badge-text);
-  font-family: var(--font-family-body);
-  font-weight: var(--font-weight-bold);
-  font-size: var(--text-label-xs-size);
-  line-height: var(--text-label-xs-lh);
-  letter-spacing: var(--text-label-xs-ls);
-  padding-inline: var(--spacing-sm);
-  padding-block: var(--spacing-xs);
-  white-space: nowrap;
 }

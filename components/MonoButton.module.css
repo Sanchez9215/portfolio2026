@@ -1,0 +1,78 @@
+/* MonoButton — moved from Hero.module.css (RESUME / WORK / COPY EMAIL / LINKEDIN). */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-height-large);
+  padding-inline: var(--button-padding-x);
+  border-width: var(--button-mono-border-width);
+  border-style: solid;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-label-md-size);
+  line-height: var(--text-label-md-lh);
+  letter-spacing: var(--text-label-md-ls);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+.primary {
+  background: var(--button-mono-primary-bg);
+  border-color: var(--button-mono-primary-bg);
+  color: var(--button-mono-primary-text);
+}
+
+.primary:hover {
+  background: var(--button-mono-primary-bg-hover);
+  border-color: var(--button-mono-primary-bg-hover);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--button-mono-secondary-border);
+  color: var(--button-mono-secondary-text);
+}
+
+.secondary:hover {
+  border-color: var(--button-mono-secondary-border-hover);
+}
+
+.link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-label-xs-size);
+  line-height: var(--text-label-xs-lh);
+  letter-spacing: var(--text-label-xs-ls);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-subtle);
+  cursor: pointer;
+}
+
+/* Hover: grey-50 (--text-primary-strong) for text and icon. */
+.link:hover {
+  color: var(--text-primary-strong);
+}
+
+/* The icon file is only a shape, painted in the text color so it follows the
+   hover color. --icon-src is set to the file's url(). */
+.icon {
+  width: var(--icon-sm-plus);
+  height: var(--icon-sm-plus);
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-src) center / contain no-repeat;
+  mask: var(--icon-src) center / contain no-repeat;
+}

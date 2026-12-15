@@ -20,11 +20,15 @@
   padding-bottom: var(--nexus-spacing-8);
   border: var(--nexus-border-width-1) solid var(--nexus-border-main);
   border-top-left-radius: var(--nexus-radius-12);
+  /* Square unless a host (e.g. the home hero's embed) sets it, in on-screen px;
+     divided by the embed's scale (1 outside an embed) so it stays that size when shrunk. */
+  border-top-right-radius: var(--nexus-main-top-right-radius, 0);
+  border-bottom-right-radius: calc(var(--nexus-main-bottom-right-radius, 0px) / var(--embed-scale, 1));
   background: var(--nexus-surface-main);
 }
 
 .fillViewport {
-  height: 100vh;
+  height: var(--nexus-shell-height, 100vh);
   overflow: hidden;
 }
 

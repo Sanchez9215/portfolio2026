@@ -34,8 +34,7 @@ export default function WorkSection() {
     <main id="work">
       <WorkCaseStudyRow
         intro={softwareObservabilityIntro}
-        caseStudyHref="/work/software-observability"
-        visual={(entranceReady) => (
+        caseStudyHref="/work/software-observability"        visual={(entranceReady) => (
           <SoftwareExperienceEmbed
             entranceReady={entranceReady}
             cursorFadeInMarkMs={SW_OBSERVABILITY_EMBED_TIMING.cursorFadeInMarkMs}

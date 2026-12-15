@@ -31,6 +31,17 @@
   border-radius: 0;
 }
 
+/* No fill of its own: it sits straight on the section behind it. */
+.detail .employeeCard {
+  background: none;
+}
+
+/* Same for the device card, and its table's header row has no fill either. */
+.detail .deviceCard,
+.detail .deviceCard th {
+  background: none;
+}
+
 /* The header runs straight into the graph: no divider under it, and a negative margin cancels the stack's 16px gap after it.
    Specific enough to beat SectionStack's bottom-edge rule. */
 .detail .headerSection:not(:last-child) {

@@ -80,7 +80,7 @@
 }
 
 .exception {
-  background-color: var(--nexus-status-danger-tint);
+  background-color: var(--nexus-surface-exception-row);
 }
 
 .warning {
