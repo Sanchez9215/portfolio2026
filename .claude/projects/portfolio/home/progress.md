@@ -33,6 +33,9 @@
 ### Footer
 - Not yet built/started.
 
+### About — HIDDEN until redesigned (user, 2026-12-15)
+- About needs a redesign. Hidden two ways: its link is commented out in `components/Nav.tsx` (`NAV_LINKS`), and `/about` redirects to Home (temporary, in `next.config.mjs`). The page code in `app/about/` is untouched. To bring it back: delete the redirect and restore the link.
+
 ### About — Deferred (Roadmap)
 _none yet_
 

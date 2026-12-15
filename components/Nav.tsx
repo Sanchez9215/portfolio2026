@@ -53,7 +53,8 @@ const CLOSE_PATH_D =
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work" },
-  { label: "About", href: "/about" },
+  // TEMPORARY: About hidden until it is redesigned (see next.config.mjs).
+  // { label: "About", href: "/about" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "mailto:edgar.sanchez9215@gmail.com" },
 ] as const;
