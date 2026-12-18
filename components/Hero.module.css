@@ -61,13 +61,6 @@
   row-gap: var(--spacing-xl);
 }
 
-/* TEMPORARY (with Resume hidden in Hero.tsx): Work takes the left column of
-   the first row, and Copy Email and LinkedIn stay on the second row where
-   they were. Delete this rule when Resume comes back. */
-.actions > :nth-child(n + 2) {
-  grid-row: 2;
-}
-
 /* RESUME / WORK / COPY EMAIL / LINKEDIN are MonoButton (components/MonoButton). */
 
 /* ── "Open full view" link (its own look, not MonoButton yet) ── */
@@ -280,6 +273,12 @@
      border), in on-screen px; the shell divides it by the embed's scale. */
   --nexus-main-top-right-radius: var(--nexus-radius-12); /* same as its top-left */
   --nexus-main-bottom-right-radius: calc(var(--border-radius-md) - var(--border-card));
+}
+
+/* The prototype's side nav is not clickable here (the user can still click
+   inside the main area). */
+.prototypeContainer nav[aria-label="Primary"] {
+  pointer-events: none;
 }
 
 .blockSupport {

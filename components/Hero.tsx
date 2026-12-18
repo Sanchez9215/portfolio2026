@@ -25,7 +25,9 @@ import { AllRequestsScreen } from "@/app/work/nexus/all-requests/AllRequestsScre
 import styles from "./Hero.module.css";
 
 const EMAIL = "hello@edgarsanchez.design";
-const LINKEDIN_URL = "https://www.linkedin.com/in/edgar-sanchez-a19b53131";
+// The PDF lives in public/.
+const RESUME_URL = "/EdgarSanchez_Resume.pdf";
+const LINKEDIN_URL ="https://www.linkedin.com/in/edgar-sanchez-a19b53131";
 
 // How long "COPIED" shows after COPY EMAIL is clicked, before it reverts.
 const COPIED_RESET_MS = 2000;
@@ -156,12 +158,10 @@ export default function Hero() {
           </div>
 
           <div className={styles.actions}>
-            {/* TEMPORARY: Resume hidden and Work made primary until the RESUME
-                link exists. Next hero pass: restore
-                <MonoButton variant="primary" disabled>Resume</MonoButton>
-                set Work back to variant="secondary", and delete the
-                `.actions > :nth-child(n + 2)` rule in Hero.module.css. */}
-            <MonoButton variant="primary" href="#work">
+            <MonoButton variant="primary" href={RESUME_URL} external>
+              Resume
+            </MonoButton>
+            <MonoButton variant="secondary" href="#work">
               Work
             </MonoButton>
 
